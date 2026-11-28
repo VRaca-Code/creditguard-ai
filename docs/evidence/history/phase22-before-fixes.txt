@@ -1,0 +1,7 @@
+# scripts/reproduce_phase22.py against main@b5ea64e (before the Phase 2.2 fixes), 2026-11-26
+3.1 retrieve_document altered to a nonexistent document: validator status PASS, gateway PASS/continue_to_review, releasable=True
+3.2.1 finding category is a list: UNHANDLED TypeError: unhashable type: 'list'
+3.2.2 extra finding with a non-object subject: PASS/continue_to_review, releasable=True
+3.2.3 WARN finding without finding_id: WARNING/continue_to_review, warnings_to_acknowledge=[None]
+3.2.4 gap of a mandatory check: PASS/continue_to_review, releasable=True, mandatory_gaps=not classified
+3.3 concurrent reads during release: 73 background-thread exceptions in 15 rounds ['IndexError', 'InterfaceError']

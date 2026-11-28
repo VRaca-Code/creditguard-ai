@@ -1,0 +1,8 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Coastal Ceramics Ltd
+Debt schedule
+Period: FY2025
+Amounts in EUR thousands
+Existing debt service FY2025: 1,700
+Proposed facility debt service FY2025 (EUR 2.5M loan, 5 years, 6.0% fixed): 593
+Total debt service FY2025 including proposed facility: 2,293

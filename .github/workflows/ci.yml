@@ -1,0 +1,165 @@
+name: ci
+on: [push, pull_request]
+
+# Every job installs from the committed, hash-pinned lockfiles (scripts/lock.sh). The "locked" job fails while they
+# are missing. No job needs UAAS: independent validation is deferred by design (VALIDATOR_MODE=not_performed).
+
+jobs:
+  locked:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in requirements.lock requirements-langgraph.lock web/package-lock.json frontend/package-lock.json; do
+            test -f "$f" || { echo "::error::$f is missing: run scripts/lock.sh and commit it"; exit 1; }
+          done
+
+  lockfiles:
+    # Produces the lockfiles as an artifact (for environments that cannot reach the registries).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: sh scripts/lock.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lockfiles
+          path: |
+            requirements.lock
+            requirements-langgraph.lock
+            web/package-lock.json
+            frontend/package-lock.json
+
+  lint-and-scan:
+    needs: locked
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --require-hashes -r requirements-langgraph.lock && pip install ruff pip-audit
+      - run: ruff check --select E9,F63,F7,F82 creditguard tests scripts migrations
+      - run: pip-audit -r requirements-langgraph.lock
+      - run: npm ci && npm audit --audit-level=high
+        working-directory: web
+
+  backend-sqlite:
+    needs: locked
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --require-hashes -r requirements.lock
+      - run: python -m pytest -q -rs tests --ignore=tests/e2e
+
+  backend-postgres:
+    # The whole backend suite on PostgreSQL with pgvector, plus the PostgreSQL-specific tests (multi-process
+    # concurrency, crash atomicity, pgvector retrieval, models vs catalogue). Nothing PostgreSQL-related may skip.
+    needs: locked
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_USER: cg, POSTGRES_PASSWORD: cg, POSTGRES_DB: postgres}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U cg" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PG_TEST_URL: postgresql://cg:cg@localhost:5432/postgres
+      CREDITGUARD_TEST_BACKEND: postgres
+      CREDITGUARD_REQUIRE_POSTGRES: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --require-hashes -r requirements-langgraph.lock
+      - run: python -m pytest -q -rs tests --ignore=tests/e2e --ignore=tests/live | tee pg.log
+      - run: "! grep -E 'SKIPPED.*(postgres|pgvector)' pg.log"
+      - run: alembic upgrade head && alembic check
+        env: {DATABASE_URL: "postgresql://cg:cg@localhost:5432/postgres"}
+
+  langgraph:
+    # Genuine LangGraph and LangChain: the case graph, interrupts, durable checkpoints, standalone acceptance A-H.
+    needs: locked
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_PASSWORD: cg, POSTGRES_DB: checkpoints}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CREDITGUARD_REQUIRE_LANGGRAPH: "1"
+      CREDITGUARD_REQUIRE_POSTGRES: "1"
+      CHECKPOINT_DATABASE_URL: postgresql://postgres:cg@localhost:5432/checkpoints
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --require-hashes -r requirements-langgraph.lock
+      - run: python -m pytest -q -rs tests/lg_workflow tests/acceptance | tee lg.log
+      - run: python -m pytest -q -rs tests --ignore=tests/e2e --ignore=tests/live | tee all.log
+      - run: "! grep -E 'SKIPPED.*(lg_workflow|_require|BLOCKED)' lg.log"
+
+  browser:
+    # Playwright: the existing React workspaces and the Next.js page harness against a real backend.
+    needs: locked
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install --require-hashes -r requirements.lock && pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: npm ci
+        working-directory: web
+      - run: python -m pytest -q -rs tests/e2e | tee e2e.log
+        env: {CREDITGUARD_REQUIRE_E2E: "1", HARNESS_NODE_PATH: web/node_modules}
+      - run: "! grep -E '[0-9]+ skipped' e2e.log"
+
+  web:
+    needs: locked
+    runs-on: ubuntu-latest
+    defaults:
+      run: {working-directory: web}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test            # Vitest component tests
+      - run: npm run test:lib    # SSE parser, live-run reducer, topology, formatting
+      - run: npm run build       # production build
+
+  docker:
+    # The deployed application: compose up (PostgreSQL + pgvector, migrations, FastAPI, Next.js), one complete
+    # underwriting through the LangGraph workflow, then the real Next.js Playwright suite.
+    needs: [locked, web]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Per-run credentials (random, never stored) and the labelled offline provider
+        run: |
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+          echo "CREDITGUARD_UAAS_TOKEN=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+          echo "LLM_PROVIDER=deterministic" >> "$GITHUB_ENV"
+          echo "LLM_MODEL=deterministic-offline-v1" >> "$GITHUB_ENV"
+      - run: docker compose up --build -d --wait
+      - run: pip install reportlab && python scripts/smoke_underwriting.py --base http://localhost:8000 --mode langgraph
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: npm ci && npx playwright install --with-deps chromium && WEB_URL=http://localhost:3000 npx playwright test
+        working-directory: web
+      - if: always()
+        run: docker compose logs --no-color > compose.log; docker compose down -v
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: docker-smoke, path: "compose.log\ndocs/evidence/smoke-underwriting.json"}

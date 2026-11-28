@@ -1,0 +1,8 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Lakeside Printing Ltd
+Debt schedule
+Period: FY2025
+Amounts in EUR thousands
+Existing debt service FY2025: 600
+Proposed facility debt service FY2025 (EUR 1.0M loan, 5 years, 5.0% fixed): 231
+Total debt service FY2025 including proposed facility: 831

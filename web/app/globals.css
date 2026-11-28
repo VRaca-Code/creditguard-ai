@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* CreditGuard enterprise palette. Teal is reserved for a real, bound UAAS validation: it never appears in
+   standalone mode. Figures use a monospaced face with tabular numerals so columns of financials line up. */
+@theme {
+  --color-rail: #0f1f3a;
+  --color-rail-2: #1b3157;
+  --color-rail-ink: #d7deea;
+  --color-ground: #eef1f5;
+  --color-sheet: #ffffff;
+  --color-ink: #1f2a37;
+  --color-ink-2: #566272;
+  --color-ink-3: #8592a3;
+  --color-rule: #d3d9e0;
+  --color-rule-soft: #e7ebef;
+  --color-action: #1d4e89;
+  --color-verified: #0b7f74;
+  --color-verified-bg: #e3f4f1;
+  --color-warn: #a15c00;
+  --color-warn-bg: #fff1d6;
+  --color-bad: #b3261e;
+  --color-bad-bg: #fbecea;
+  --font-sans: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius-card: 6px;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-ground text-ink font-sans antialiased; font-size: 15px; line-height: 1.5; }
+  :focus-visible { outline: 2px solid var(--color-action); outline-offset: 2px; }
+  .figure, td.num, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+}
+
+/* the standalone validation band: a neutral, dashed fact, never a colour of success */
+.validation-band {
+  @apply border-y border-dashed border-ink-3 bg-sheet text-ink-2 text-sm px-6 py-1.5;
+}

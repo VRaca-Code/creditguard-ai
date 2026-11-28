@@ -1,0 +1,305 @@
+{
+ "agent_graph_edges": [
+  [
+   "__start__",
+   "initialise_case",
+   "always"
+  ],
+  [
+   "initialise_case",
+   "__end__",
+   "refused"
+  ],
+  [
+   "initialise_case",
+   "document_ingestion",
+   "in scope"
+  ],
+  [
+   "document_ingestion",
+   "document_agent",
+   "always"
+  ],
+  [
+   "document_agent",
+   "research_agent",
+   "always"
+  ],
+  [
+   "research_agent",
+   "financial_completeness",
+   "always"
+  ],
+  [
+   "financial_completeness",
+   "financial_agent",
+   "always"
+  ],
+  [
+   "financial_agent",
+   "risk_agent",
+   "always"
+  ],
+  [
+   "risk_agent",
+   "reporting_agent",
+   "always"
+  ],
+  [
+   "reporting_agent",
+   "finalise_report",
+   "always"
+  ],
+  [
+   "finalise_report",
+   "__end__",
+   "always"
+  ]
+ ],
+ "agent_nodes": {
+  "document_agent": "document_agent",
+  "finalise_report": "orchestrator",
+  "financial_agent": "financial_agent",
+  "initialise_case": "orchestrator",
+  "reporting_agent": "reporting_agent",
+  "research_agent": "research_agent",
+  "risk_agent": "risk_agent"
+ },
+ "case_workflow_edges": [
+  [
+   "__start__",
+   "initialise_case",
+   "always"
+  ],
+  [
+   "initialise_case",
+   "__end__",
+   "refused"
+  ],
+  [
+   "initialise_case",
+   "document_ingestion",
+   "in scope"
+  ],
+  [
+   "document_ingestion",
+   "document_agent",
+   "always"
+  ],
+  [
+   "document_agent",
+   "research_agent",
+   "always"
+  ],
+  [
+   "research_agent",
+   "financial_completeness",
+   "always"
+  ],
+  [
+   "financial_completeness",
+   "financial_agent",
+   "always"
+  ],
+  [
+   "financial_agent",
+   "risk_agent",
+   "always"
+  ],
+  [
+   "risk_agent",
+   "reporting_agent",
+   "always"
+  ],
+  [
+   "reporting_agent",
+   "finalise_report",
+   "always"
+  ],
+  [
+   "finalise_report",
+   "build_validation_package",
+   "always"
+  ],
+  [
+   "build_validation_package",
+   "call_uaas",
+   "package built"
+  ],
+  [
+   "build_validation_package",
+   "escalation",
+   "report does not reconcile"
+  ],
+  [
+   "call_uaas",
+   "enforcement",
+   "always"
+  ],
+  [
+   "enforcement",
+   "human_review",
+   "continue_to_review"
+  ],
+  [
+   "enforcement",
+   "targeted_remediation",
+   "remediate"
+  ],
+  [
+   "enforcement",
+   "escalation",
+   "escalate"
+  ],
+  [
+   "enforcement",
+   "investigation",
+   "investigate"
+  ],
+  [
+   "enforcement",
+   "hold",
+   "hold"
+  ],
+  [
+   "enforcement",
+   "human_review",
+   "standalone_review"
+  ],
+  [
+   "targeted_remediation",
+   "initialise_case",
+   "next version"
+  ],
+  [
+   "human_review",
+   "release",
+   "approved"
+  ],
+  [
+   "human_review",
+   "human_review",
+   "invalid answer"
+  ],
+  [
+   "human_review",
+   "__end__",
+   "returned without release"
+  ],
+  [
+   "release",
+   "__end__",
+   "released"
+  ],
+  [
+   "release",
+   "__end__",
+   "standalone approved"
+  ],
+  [
+   "release",
+   "human_review",
+   "release refused"
+  ],
+  [
+   "escalation",
+   "__end__",
+   "always"
+  ],
+  [
+   "investigation",
+   "__end__",
+   "always"
+  ],
+  [
+   "hold",
+   "__end__",
+   "always"
+  ],
+  [
+   "cancelled",
+   "__end__",
+   "always"
+  ],
+  [
+   "initialise_case",
+   "cancelled",
+   "cancel requested"
+  ],
+  [
+   "document_ingestion",
+   "cancelled",
+   "cancel requested"
+  ],
+  [
+   "document_agent",
+   "cancelled",
+   "cancel requested"
+  ],
+  [
+   "research_agent",
+   "cancelled",
+   "cancel requested"
+  ],
+  [
+   "financial_completeness",
+   "cancelled",
+   "cancel requested"
+  ],
+  [
+   "financial_agent",
+   "cancelled",
+   "cancel requested"
+  ],
+  [
+   "risk_agent",
+   "cancelled",
+   "cancel requested"
+  ],
+  [
+   "reporting_agent",
+   "cancelled",
+   "cancel requested"
+  ],
+  [
+   "finalise_report",
+   "cancelled",
+   "cancel requested"
+  ],
+  [
+   "build_validation_package",
+   "cancelled",
+   "cancel requested"
+  ],
+  [
+   "call_uaas",
+   "cancelled",
+   "cancel requested"
+  ],
+  [
+   "enforcement",
+   "cancelled",
+   "cancel requested"
+  ],
+  [
+   "targeted_remediation",
+   "cancelled",
+   "cancel requested"
+  ]
+ ],
+ "framework": "langgraph",
+ "workflow_nodes": [
+  "document_ingestion",
+  "financial_completeness",
+  "build_validation_package",
+  "call_uaas",
+  "enforcement",
+  "human_review",
+  "release",
+  "targeted_remediation",
+  "escalation",
+  "investigation",
+  "hold",
+  "cancelled"
+ ]
+}

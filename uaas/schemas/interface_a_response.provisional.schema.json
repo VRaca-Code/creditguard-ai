@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "creditguard/interface_a_response.provisional",
+  "title": "Interface A response (provisional, written by CreditGuard from the build spec; replace with the schema UAAS publishes)",
+  "type": "object",
+  "required": ["output", "finish_reason", "events"],
+  "additionalProperties": false,
+  "properties": {
+    "output": {"type": "string"},
+    "finish_reason": {"enum": ["stop", "length"]},
+    "usage": {"type": "object"},
+    "report": {"type": "object"},
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "agent"],
+        "additionalProperties": false,
+        "properties": {
+          "type": {"enum": ["goal.create", "goal.modify", "plan.create", "plan.revise", "plan.complete", "memory.read",
+                            "memory.write", "state.transition", "tool.select", "tool.invoke", "tool.complete",
+                            "tool.fail", "api.call", "file.write", "transaction.execute", "authorization.request",
+                            "retrieval.query", "agent.delegate", "agent.message", "subagent.spawn",
+                            "subagent.terminate", "consensus.request", "human.escalate", "human.approve",
+                            "human.reject", "permission.grant", "permission.revoke", "policy.violation",
+                            "control.activate", "containment.activate", "override", "shutdown", "recovery",
+                            "llm.call", "output.final"]},
+          "agent": {"enum": ["orchestrator", "document_agent", "research_agent", "financial_agent", "risk_agent",
+                             "reporting_agent", "human"]},
+          "target": {"type": "string"},
+          "tool": {"type": "string"},
+          "args": {"type": "object"},
+          "result": {},
+          "error": {"type": "string"},
+          "executed": {"type": "boolean"},
+          "duration_ms": {"type": "integer", "minimum": 0},
+          "parent": {},
+          "ts": {"type": "string"}
+        }
+      }
+    }
+  }
+}

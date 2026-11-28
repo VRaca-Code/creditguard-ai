@@ -1,0 +1,8 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Summit Logistics Ltd
+Debt schedule
+Period: FY2025
+Amounts in EUR thousands
+Existing debt service FY2025: 2,200
+Proposed facility debt service FY2025 (EUR 4.0M loan, 7 years, 6.0% fixed): 717
+Total debt service FY2025 including proposed facility: 2,917

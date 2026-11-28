@@ -1,0 +1,6 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Orion Plastics Ltd
+Management accounts, unaudited
+Period: FY2025
+Amounts in EUR thousands
+Revenue FY2025: 16,800

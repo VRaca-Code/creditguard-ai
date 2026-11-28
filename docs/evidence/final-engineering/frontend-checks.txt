@@ -1,0 +1,33 @@
+# Frontend checks run in the build environment (2026-11-27T15:08:05Z)
+
+## TypeScript 6.0.3 type-check (tsconfig.local.json: local declaration shims for packages that could not be installed)
+tsc: 0 errors
+
+## esbuild: every page and layout bundled (missing packages external)
+entry points: 18, failures: 0
+
+## Tailwind CSS 4.3.3 compile of app/globals.css
+compiled 21321 bytes from 38 files; theme colors: 32
+all checked utilities generated
+
+## node:test (lib: SSE parser, live-run reducer, topology, layout, formatting)
+# Subtest: SSE frames split across chunks are reassembled; heartbeats ignored
+ok 1 - SSE frames split across chunks are reassembled; heartbeats ignored
+# Subtest: frames from the Python server parse identically (creditguard/api/sse.py format)
+ok 2 - frames from the Python server parse identically (creditguard/api/sse.py format)
+# Subtest: the reducer reflects only what the server reported
+ok 3 - the reducer reflects only what the server reported
+# Subtest: layout places nodes by graph depth
+ok 4 - layout places nodes by graph depth
+# Subtest: formatting and the validation label
+ok 5 - formatting and the validation label
+# Subtest: the real topology from the backend converts to graph nodes and edges
+ok 6 - the real topology from the backend converts to graph nodes and edges
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90.030628

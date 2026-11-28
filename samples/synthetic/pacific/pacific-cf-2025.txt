@@ -1,0 +1,10 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Pacific Instruments Inc
+Cash flow statement
+Period: FY2025
+Amounts in USD thousands
+=== Page 2 ===
+Operating cash flow FY2025: 6,556
+Capital expenditure FY2025: 1,100
+Free cash flow FY2025: 5,456
+Cash flow available for debt service FY2025: 5,456

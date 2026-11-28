@@ -1,0 +1,33 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Pacific Instruments Inc
+Annual financial statements
+Period: FY2025
+Amounts in USD thousands
+=== Page 2 ===
+Notes
+Pacific Instruments Inc is a synthetic company: US instrument maker reporting in USD.
+=== Page 3 ===
+Income statement
+Revenue FY2025: 34,000
+Revenue FY2024: 31,000
+Cost of sales FY2025: 17,680
+Gross profit FY2025: 16,320
+Operating expenses FY2025: 8,500
+EBITDA FY2025: 7,820
+Depreciation and amortisation FY2025: 1,300
+EBIT FY2025: 6,520
+Interest expense FY2025: 500
+Profit before tax FY2025: 6,020
+Tax FY2025: 1,264
+Net income FY2025: 4,756
+=== Page 4 ===
+Balance sheet
+Cash and cash equivalents FY2025: 3,500
+Trade receivables FY2025: 5,200
+Inventory FY2025: 4,100
+Current assets FY2025: 12,800
+Fixed assets FY2025: 15,000
+Total assets FY2025: 27,800
+Current liabilities FY2025: 6,200
+Total debt FY2025: 9,000
+Total equity FY2025: 12,600

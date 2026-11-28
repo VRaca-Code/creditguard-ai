@@ -1,0 +1,33 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Vector Robotics Ltd
+Annual financial statements
+Period: FY2025
+Amounts in EUR thousands
+=== Page 2 ===
+Notes
+Vector Robotics Ltd is a synthetic company: start-up robotics firm with negative EBITDA.
+=== Page 3 ===
+Income statement
+Revenue FY2025: 9,000
+Revenue FY2024: 6,000
+Cost of sales FY2025: 5,850
+Gross profit FY2025: 3,150
+Operating expenses FY2025: 4,400
+EBITDA FY2025: (1,250)
+Depreciation and amortisation FY2025: 800
+EBIT FY2025: (2,050)
+Interest expense FY2025: 200
+Profit before tax FY2025: (2,250)
+Tax FY2025: 0
+Net income FY2025: (2,250)
+=== Page 4 ===
+Balance sheet
+Cash and cash equivalents FY2025: 3,000
+Trade receivables FY2025: 1,500
+Inventory FY2025: 1,200
+Current assets FY2025: 5,700
+Fixed assets FY2025: 6,000
+Total assets FY2025: 11,700
+Current liabilities FY2025: 2,500
+Total debt FY2025: 4,000
+Total equity FY2025: 5,200

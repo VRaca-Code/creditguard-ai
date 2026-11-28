@@ -1,0 +1,141 @@
+{
+  "base": "http://localhost:8091",
+  "mode": "direct",
+  "steps": [
+    {
+      "step": "server ready",
+      "ok": true,
+      "at": 1795791892.041135,
+      "ready": {
+        "ready": true,
+        "checks": {
+          "database": "ok",
+          "identity": "ok",
+          "frontend": "ok"
+        }
+      }
+    },
+    {
+      "step": "demo sign-in",
+      "ok": true,
+      "at": 1795791892.0496984
+    },
+    {
+      "step": "independent validation not performed",
+      "ok": true,
+      "at": 1795791892.0535243,
+      "cfg": {
+        "app_env": "staging",
+        "validator_mode": "not_performed",
+        "llm_provider": "deterministic",
+        "llm_model": "deterministic-offline-v1",
+        "max_agent_retries": 2,
+        "fault_injection_allowed": true,
+        "agents": [
+          "orchestrator",
+          "document_agent",
+          "research_agent",
+          "financial_agent",
+          "risk_agent",
+          "reporting_agent"
+        ],
+        "auth_required": true,
+        "auth_mode": "demo",
+        "reviewer_auth_required": false,
+        "execution_mode": "deterministic",
+        "orchestrator": "legacy",
+        "case_workflow_available": false,
+        "checkpointer": "memory",
+        "text_editing": false,
+        "independent_validation": "NOT_PERFORMED",
+        "product_subtitle": "Intelligent Corporate Credit Underwriting Platform",
+        "observability": {
+          "enabled": false,
+          "tracing_flag": false,
+          "api_key_configured": false,
+          "project": "default",
+          "role": "observability only; not a validator; traces are not validation evidence"
+        },
+        "database": "sqlite"
+      }
+    },
+    {
+      "step": "documents uploaded and extracted (one real PDF)",
+      "ok": true,
+      "at": 1795791892.2367396,
+      "count": 4
+    },
+    {
+      "step": "agents completed",
+      "ok": true,
+      "at": 1795791892.2850716,
+      "seconds": 0.05,
+      "report_id": "rpt_49e96173f629"
+    },
+    {
+      "step": "deterministic calculations",
+      "ok": true,
+      "at": 1795791892.2904277,
+      "calcs": {
+        "dscr": "1.25",
+        "debt_to_ebitda": "1.60",
+        "current_ratio": "1.60",
+        "ebitda_margin": "19.2",
+        "revenue_growth": "18.2"
+      }
+    },
+    {
+      "step": "every figure cites a source excerpt",
+      "ok": true,
+      "at": 1795791892.2904487,
+      "claims": 8
+    },
+    {
+      "step": "model usage recorded",
+      "ok": true,
+      "at": 1795791892.2904515,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "llm_provider": "deterministic",
+        "llm_model": "deterministic-offline-v1",
+        "llm_calls": 2,
+        "execution_mode": "deterministic",
+        "orchestrator": "legacy",
+        "prompt_version": "prompts-sha256:8f6ac13ee623e915",
+        "started_at": "2026-11-27T15:04:52.238Z",
+        "completed_at": "2026-11-27T15:04:52.247Z",
+        "duration_ms": 8.886,
+        "attempt": 1,
+        "validation_call": {
+          "mode": "not_performed",
+          "call_made": false,
+          "duration_ms": 0.599,
+          "error": null
+        }
+      }
+    },
+    {
+      "step": "authenticated standalone review",
+      "ok": true,
+      "at": 1795791892.2986362
+    },
+    {
+      "step": "PDF report",
+      "ok": true,
+      "at": 1795791892.3859265,
+      "bytes": 6136
+    },
+    {
+      "step": "JSON report states not performed",
+      "ok": true,
+      "at": 1795791892.3859472
+    },
+    {
+      "step": "execution evidence export",
+      "ok": true,
+      "at": 1795791892.3941677,
+      "tools": 32
+    }
+  ]
+}

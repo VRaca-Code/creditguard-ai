@@ -1,0 +1,10 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Danube Machinery Ltd
+Cash flow statement
+Period: FY2025
+Amounts in EUR thousands
+=== Page 2 ===
+Operating cash flow FY2025: 4,170
+Capital expenditure FY2025: 700
+Free cash flow FY2025: 3,470
+Cash flow available for debt service FY2025: 3,470

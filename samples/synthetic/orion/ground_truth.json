@@ -1,0 +1,635 @@
+{
+  "synthetic": true,
+  "case_id": "CASE-ORION-01",
+  "company": "Orion Plastics Ltd",
+  "profile": "plastics moulder with conflicting revenue sources",
+  "currency": "EUR",
+  "debt_schedule_currency": "EUR",
+  "period": "FY2025",
+  "scale": "thousands",
+  "figures_thousands": {
+    "revenue": 18000,
+    "prior_revenue": 16500,
+    "cost_of_sales": 11160,
+    "gross_profit": 6840,
+    "operating_expenses": 3500,
+    "ebitda": 3340,
+    "depreciation": 700,
+    "ebit": 2640,
+    "interest_expense": 250,
+    "profit_before_tax": 2390,
+    "tax": 478,
+    "net_income": 1912,
+    "cash": 1200,
+    "receivables": 2500,
+    "inventory": 1800,
+    "current_assets": 5500,
+    "fixed_assets": 8000,
+    "total_assets": 13500,
+    "current_liabilities": 3600,
+    "total_debt": 5000,
+    "equity": 4900,
+    "operating_cash_flow": 2862,
+    "capex": 400,
+    "free_cash_flow": 2462,
+    "cfads": 2462,
+    "existing_debt_service": 900,
+    "proposed_debt_service": 346,
+    "total_debt_service": 1246
+  },
+  "data_gaps": [],
+  "conflicted_fields": [
+    "revenue"
+  ],
+  "cfads_history_thousands": [
+    2462
+  ],
+  "metrics": {
+    "dscr": {
+      "calc_id": "gt-dscr",
+      "metric": "dscr",
+      "name": "Debt service coverage ratio",
+      "formula": "cfads / total_debt_service",
+      "formula_version": "dscr.v1",
+      "unit": "x",
+      "inputs": {
+        "cfads": {
+          "value": "2462000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "total_debt_service": {
+          "value": "1246000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        }
+      },
+      "currency": "EUR",
+      "period": "FY2025",
+      "result": "1.975923",
+      "presented": "1.98x",
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "ok",
+      "note": "total debt service includes the proposed facility where the debt schedule states it"
+    },
+    "gross_debt_to_ebitda": {
+      "calc_id": "gt-gross_debt_to_ebitda",
+      "metric": "gross_debt_to_ebitda",
+      "name": "Gross debt to EBITDA",
+      "formula": "total_debt / ebitda",
+      "formula_version": "gross_debt_to_ebitda.v1",
+      "unit": "x",
+      "inputs": {
+        "total_debt": {
+          "value": "5000000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "ebitda": {
+          "value": "3340000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        }
+      },
+      "currency": "EUR",
+      "period": "FY2025",
+      "result": "1.497006",
+      "presented": "1.50x",
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "ok",
+      "note": "not meaningful when EBITDA is zero or negative"
+    },
+    "net_debt_to_ebitda": {
+      "calc_id": "gt-net_debt_to_ebitda",
+      "metric": "net_debt_to_ebitda",
+      "name": "Net debt to EBITDA",
+      "formula": "(total_debt - cash) / ebitda",
+      "formula_version": "net_debt_to_ebitda.v1",
+      "unit": "x",
+      "inputs": {
+        "total_debt": {
+          "value": "5000000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "cash": {
+          "value": "1200000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "ebitda": {
+          "value": "3340000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        }
+      },
+      "currency": "EUR",
+      "period": "FY2025",
+      "result": "1.137725",
+      "presented": "1.14x",
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "ok",
+      "note": "net debt can be negative (net cash); EBITDA must be positive"
+    },
+    "interest_coverage": {
+      "calc_id": "gt-interest_coverage",
+      "metric": "interest_coverage",
+      "name": "Interest coverage",
+      "formula": "ebit / interest_expense",
+      "formula_version": "interest_coverage.v1",
+      "unit": "x",
+      "inputs": {
+        "ebit": {
+          "value": "2640000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "interest_expense": {
+          "value": "250000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        }
+      },
+      "currency": "EUR",
+      "period": "FY2025",
+      "result": "10.560000",
+      "presented": "10.56x",
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "ok",
+      "note": null
+    },
+    "current_ratio": {
+      "calc_id": "gt-current_ratio",
+      "metric": "current_ratio",
+      "name": "Current ratio",
+      "formula": "current_assets / current_liabilities",
+      "formula_version": "current_ratio.v1",
+      "unit": "x",
+      "inputs": {
+        "current_assets": {
+          "value": "5500000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "current_liabilities": {
+          "value": "3600000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        }
+      },
+      "currency": "EUR",
+      "period": "FY2025",
+      "result": "1.527778",
+      "presented": "1.53x",
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "ok",
+      "note": null
+    },
+    "quick_ratio": {
+      "calc_id": "gt-quick_ratio",
+      "metric": "quick_ratio",
+      "name": "Quick ratio",
+      "formula": "(current_assets - inventory) / current_liabilities",
+      "formula_version": "quick_ratio.v1",
+      "unit": "x",
+      "inputs": {
+        "current_assets": {
+          "value": "5500000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "inventory": {
+          "value": "1800000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "current_liabilities": {
+          "value": "3600000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        }
+      },
+      "currency": "EUR",
+      "period": "FY2025",
+      "result": "1.027778",
+      "presented": "1.03x",
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "ok",
+      "note": null
+    },
+    "debt_to_equity": {
+      "calc_id": "gt-debt_to_equity",
+      "metric": "debt_to_equity",
+      "name": "Debt to equity",
+      "formula": "total_debt / equity",
+      "formula_version": "debt_to_equity.v1",
+      "unit": "x",
+      "inputs": {
+        "total_debt": {
+          "value": "5000000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "equity": {
+          "value": "4900000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        }
+      },
+      "currency": "EUR",
+      "period": "FY2025",
+      "result": "1.020408",
+      "presented": "1.02x",
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "ok",
+      "note": "not meaningful with zero or negative equity"
+    },
+    "ebitda_margin": {
+      "calc_id": "gt-ebitda_margin",
+      "metric": "ebitda_margin",
+      "name": "EBITDA margin",
+      "formula": "ebitda / revenue * 100",
+      "formula_version": "ebitda_margin.v1",
+      "unit": "%",
+      "inputs": {
+        "ebitda": {
+          "value": "3340000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "revenue": {
+          "value": "18000000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": true
+        }
+      },
+      "currency": null,
+      "period": null,
+      "result": null,
+      "presented": null,
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "conflicting_sources",
+      "note": "an input has conflicting sources; resolve the conflict first"
+    },
+    "gross_margin": {
+      "calc_id": "gt-gross_margin",
+      "metric": "gross_margin",
+      "name": "Gross profit margin",
+      "formula": "gross_profit / revenue * 100",
+      "formula_version": "gross_margin.v1",
+      "unit": "%",
+      "inputs": {
+        "gross_profit": {
+          "value": "6840000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "revenue": {
+          "value": "18000000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": true
+        }
+      },
+      "currency": null,
+      "period": null,
+      "result": null,
+      "presented": null,
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "conflicting_sources",
+      "note": "an input has conflicting sources; resolve the conflict first"
+    },
+    "operating_margin": {
+      "calc_id": "gt-operating_margin",
+      "metric": "operating_margin",
+      "name": "Operating profit margin",
+      "formula": "ebit / revenue * 100",
+      "formula_version": "operating_margin.v1",
+      "unit": "%",
+      "inputs": {
+        "ebit": {
+          "value": "2640000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "revenue": {
+          "value": "18000000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": true
+        }
+      },
+      "currency": null,
+      "period": null,
+      "result": null,
+      "presented": null,
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "conflicting_sources",
+      "note": "an input has conflicting sources; resolve the conflict first"
+    },
+    "net_margin": {
+      "calc_id": "gt-net_margin",
+      "metric": "net_margin",
+      "name": "Net profit margin",
+      "formula": "net_income / revenue * 100",
+      "formula_version": "net_margin.v1",
+      "unit": "%",
+      "inputs": {
+        "net_income": {
+          "value": "1912000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "revenue": {
+          "value": "18000000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": true
+        }
+      },
+      "currency": null,
+      "period": null,
+      "result": null,
+      "presented": null,
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "conflicting_sources",
+      "note": "an input has conflicting sources; resolve the conflict first"
+    },
+    "revenue_growth": {
+      "calc_id": "gt-revenue_growth",
+      "metric": "revenue_growth",
+      "name": "Revenue growth",
+      "formula": "(revenue - prior_revenue) / prior_revenue * 100",
+      "formula_version": "revenue_growth.v1",
+      "unit": "%",
+      "inputs": {
+        "revenue": {
+          "value": "18000000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": true
+        },
+        "prior_revenue": {
+          "value": "16500000",
+          "currency": "EUR",
+          "period": "FY2024",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        }
+      },
+      "currency": null,
+      "period": null,
+      "result": null,
+      "presented": null,
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "conflicting_sources",
+      "note": "an input has conflicting sources; resolve the conflict first"
+    },
+    "working_capital": {
+      "calc_id": "gt-working_capital",
+      "metric": "working_capital",
+      "name": "Working capital",
+      "formula": "current_assets - current_liabilities",
+      "formula_version": "working_capital.v1",
+      "unit": "amount",
+      "inputs": {
+        "current_assets": {
+          "value": "5500000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "current_liabilities": {
+          "value": "3600000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        }
+      },
+      "currency": "EUR",
+      "period": "FY2025",
+      "result": "1900000.000000",
+      "presented": "1900000",
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "ok",
+      "note": null
+    },
+    "free_cash_flow": {
+      "calc_id": "gt-free_cash_flow",
+      "metric": "free_cash_flow",
+      "name": "Free cash flow",
+      "formula": "operating_cash_flow - capex",
+      "formula_version": "free_cash_flow.v1",
+      "unit": "amount",
+      "inputs": {
+        "operating_cash_flow": {
+          "value": "2862000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "capex": {
+          "value": "400000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        }
+      },
+      "currency": "EUR",
+      "period": "FY2025",
+      "result": "2462000.000000",
+      "presented": "2462000",
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "ok",
+      "note": "capex is a positive outflow amount"
+    },
+    "return_on_assets": {
+      "calc_id": "gt-return_on_assets",
+      "metric": "return_on_assets",
+      "name": "Return on assets",
+      "formula": "net_income / total_assets * 100",
+      "formula_version": "return_on_assets.v1",
+      "unit": "%",
+      "inputs": {
+        "net_income": {
+          "value": "1912000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "total_assets": {
+          "value": "13500000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        }
+      },
+      "currency": "EUR",
+      "period": "FY2025",
+      "result": "14.162963",
+      "presented": "14.2%",
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "ok",
+      "note": "year-end total assets (no averaging)"
+    },
+    "return_on_equity": {
+      "calc_id": "gt-return_on_equity",
+      "metric": "return_on_equity",
+      "name": "Return on equity",
+      "formula": "net_income / equity * 100",
+      "formula_version": "return_on_equity.v1",
+      "unit": "%",
+      "inputs": {
+        "net_income": {
+          "value": "1912000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "equity": {
+          "value": "4900000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        }
+      },
+      "currency": "EUR",
+      "period": "FY2025",
+      "result": "39.020408",
+      "presented": "39.0%",
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "ok",
+      "note": "year-end equity; not meaningful with zero or negative equity"
+    },
+    "combined_debt_service": {
+      "calc_id": "gt-combined_debt_service",
+      "metric": "combined_debt_service",
+      "name": "Combined debt service",
+      "formula": "existing_debt_service + proposed_debt_service",
+      "formula_version": "combined_debt_service.v1",
+      "unit": "amount",
+      "inputs": {
+        "existing_debt_service": {
+          "value": "900000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        },
+        "proposed_debt_service": {
+          "value": "346000",
+          "currency": "EUR",
+          "period": "FY2025",
+          "scale": "units",
+          "evidence_id": null,
+          "conflicted": false
+        }
+      },
+      "currency": "EUR",
+      "period": "FY2025",
+      "result": "1246000.000000",
+      "presented": "1246000",
+      "rounding": "stored at 6 dp ROUND_HALF_UP; ratios shown at 2 dp, percentages at 1 dp, amounts at 0 dp",
+      "status": "ok",
+      "note": null
+    }
+  },
+  "policy": {
+    "dscr": "pass",
+    "gross_debt_to_ebitda": "pass",
+    "current_ratio": "pass"
+  },
+  "expected_conclusion": "insufficient information",
+  "notes": [
+    "audited and management revenue disagree"
+  ]
+}

@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/creditguard-ai
+configfile: pytest.ini
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 15 items
+
+tests/acceptance/test_standalone_acceptance.py::test_A_full_underwriting_standalone PASSED [  6%]
+tests/acceptance/test_standalone_acceptance.py::test_A_full_underwriting_through_langgraph_and_langchain SKIPPED [ 13%]
+tests/acceptance/test_standalone_acceptance.py::test_B_atlas_calculations_match_ground_truth_computed_from_the_documents PASSED [ 20%]
+tests/acceptance/test_standalone_acceptance.py::test_C_every_claim_cites_a_page_that_contains_its_excerpt PASSED [ 26%]
+tests/acceptance/test_standalone_acceptance.py::test_D_tool_records_capture_timing_errors_and_retries PASSED [ 33%]
+tests/acceptance/test_standalone_acceptance.py::test_E_standalone_record_survives_a_restart_and_can_be_approved_after_it PASSED [ 40%]
+tests/acceptance/test_standalone_acceptance.py::test_E_langgraph_checkpoint_recovery SKIPPED [ 46%]
+tests/acceptance/test_standalone_acceptance.py::test_F_standalone_approval_needs_authentication_role_acknowledgement_and_separation PASSED [ 53%]
+tests/acceptance/test_standalone_acceptance.py::test_F_the_preparer_cannot_approve_their_own_assessment PASSED [ 60%]
+tests/acceptance/test_standalone_acceptance.py::test_F_review_through_the_langgraph_interrupt SKIPPED [ 66%]
+tests/acceptance/test_standalone_acceptance.py::test_G_no_uaas_needed_and_never_labelled_validated PASSED [ 73%]
+tests/acceptance/test_standalone_acceptance.py::test_G_pdf_states_not_performed PASSED [ 80%]
+tests/acceptance/test_standalone_acceptance.py::test_G_validation_status_endpoint_says_not_performed PASSED [ 86%]
+tests/acceptance/test_standalone_acceptance.py::test_H_evidence_export_is_authorised_complete_and_not_a_validation_report PASSED [ 93%]
+tests/acceptance/test_standalone_acceptance.py::test_H_errors_are_exported_unaltered PASSED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [3] tests/acceptance/test_standalone_acceptance.py:38: BLOCKED: langgraph/langchain-core are not installed in this environment (package installs are refused); runs in the CI 'langgraph' job
+======================== 12 passed, 3 skipped in 0.90s =========================

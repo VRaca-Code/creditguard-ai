@@ -1,0 +1,33 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "plugins": [],
+    "incremental": false,
+    "types": [],
+    "typeRoots": [],
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "clsx": [
+        "/opt/npm-tools/node_modules/clsx/clsx.d.mts"
+      ],
+      "tailwind-merge": [
+        "/opt/npm-tools/node_modules/tailwind-merge/dist/types.d.ts"
+      ]
+    },
+    "noImplicitAny": false
+  },
+  "include": [
+    "types/local-shims/*.d.ts",
+    "app/**/*.tsx",
+    "app/**/*.ts",
+    "components/**/*.tsx",
+    "components/**/*.ts",
+    "lib/**/*.ts",
+    "tests/unit/lib.test.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

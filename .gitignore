@@ -1,0 +1,62 @@
+# ---- Secrets: never commit ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+creditguard-demo-signing-key.pem
+secrets/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.venv/
+venv/
+*.egg-info/
+/build/
+/dist/
+
+# ---- Runtime data (local databases, checkpoints, logs) ----
+*.sqlite3
+*.sqlite3-journal
+*.db
+*.log
+/uploads/
+/data/
+
+# ---- Frontends ----
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+*.map
+web/.cache/
+web/.harness/
+playwright-report/
+test-results/
+# frontend/ build output is committed on purpose as creditguard/static/app (the served legacy UI)
+
+# ---- Archives and local artefacts ----
+*.zip
+*.tar.gz
+compose.log
+
+# ---- Live evidence is written locally; commit it deliberately after review ----
+docs/evidence/live-llm/
+docs/evidence/live-standalone/
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

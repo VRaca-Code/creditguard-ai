@@ -1,0 +1,8 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Pacific Instruments Inc
+Debt schedule
+Period: FY2025
+Amounts in USD thousands
+Existing debt service FY2025: 1,700
+Proposed facility debt service FY2025 (USD 4.0M loan, 5 years, 6.5% fixed): 963
+Total debt service FY2025 including proposed facility: 2,663

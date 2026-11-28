@@ -1,0 +1,8 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Vector Robotics Ltd
+Debt schedule
+Period: FY2025
+Amounts in EUR thousands
+Existing debt service FY2025: 500
+Proposed facility debt service FY2025 (EUR 1.0M loan, 4 years, 8.0% fixed): 302
+Total debt service FY2025 including proposed facility: 802

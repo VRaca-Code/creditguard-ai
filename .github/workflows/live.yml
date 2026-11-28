@@ -1,0 +1,39 @@
+name: live
+# Manual: live LLM runs need provider credentials (repository secrets). No UAAS.
+on: workflow_dispatch
+
+jobs:
+  standalone-live:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_PASSWORD: cg, POSTGRES_DB: creditguard}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LIVE_LLM: "1"
+      CREDITGUARD_REQUIRE_LIVE: "1"
+      LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'langchain_openai' }}
+      LLM_MODEL: ${{ vars.LLM_MODEL || 'gpt-6.2-sol' }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      DATABASE_URL: postgresql://postgres:cg@localhost:5432/creditguard
+      CHECKPOINT_DATABASE_URL: postgresql://postgres:cg@localhost:5432/creditguard
+      LANGSMITH_TRACING: ${{ vars.LANGSMITH_TRACING || 'false' }}
+      LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --require-hashes -r requirements-langgraph.lock
+      - name: Provider tests (OpenAI primary by default; add langchain_anthropic in vars.LIVE_LLM_PROVIDERS)
+        env:
+          LIVE_LLM_PROVIDERS: ${{ vars.LIVE_LLM_PROVIDERS || 'langchain_openai' }}
+          LIVE_OPENAI_MODEL: ${{ vars.LIVE_OPENAI_MODEL || 'gpt-6.2-sol' }}
+          LIVE_ANTHROPIC_MODEL: ${{ vars.LIVE_ANTHROPIC_MODEL || 'claude-sonnet-5-5' }}
+        run: python -m pytest -q -rs tests/live/test_live_llm.py
+      - run: python -m pytest -q -rs tests/live/test_standalone_live.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: live-evidence, path: "docs/evidence/live-standalone/\ndocs/evidence/live-llm/"}

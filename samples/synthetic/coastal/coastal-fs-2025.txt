@@ -1,0 +1,33 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Coastal Ceramics Ltd
+Annual financial statements
+Period: FY2025
+Amounts in EUR thousands
+=== Page 2 ===
+Notes
+Coastal Ceramics Ltd is a synthetic company: ceramics maker with deteriorating cash flow.
+=== Page 3 ===
+Income statement
+Revenue FY2025: 20,000
+Revenue FY2024: 21,500
+Cost of sales FY2025: 13,200
+Gross profit FY2025: 6,800
+Operating expenses FY2025: 4,300
+EBITDA FY2025: 2,500
+Depreciation and amortisation FY2025: 900
+EBIT FY2025: 1,600
+Interest expense FY2025: 450
+Profit before tax FY2025: 1,150
+Tax FY2025: 230
+Net income FY2025: 920
+=== Page 4 ===
+Balance sheet
+Cash and cash equivalents FY2025: 600
+Trade receivables FY2025: 3,200
+Inventory FY2025: 2,600
+Current assets FY2025: 6,400
+Fixed assets FY2025: 10,000
+Total assets FY2025: 16,400
+Current liabilities FY2025: 5,000
+Total debt FY2025: 9,000
+Total equity FY2025: 2,400

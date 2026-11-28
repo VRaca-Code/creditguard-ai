@@ -1,0 +1,33 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Northwind Components Ltd
+Annual financial statements
+Period: FY2025
+Amounts in EUR thousands
+=== Page 2 ===
+Notes
+Northwind Components Ltd is a synthetic company: healthy precision components maker.
+=== Page 3 ===
+Income statement
+Revenue FY2025: 40,000
+Revenue FY2024: 36,000
+Cost of sales FY2025: 22,000
+Gross profit FY2025: 18,000
+Operating expenses FY2025: 9,000
+EBITDA FY2025: 9,000
+Depreciation and amortisation FY2025: 1,500
+EBIT FY2025: 7,500
+Interest expense FY2025: 400
+Profit before tax FY2025: 7,100
+Tax FY2025: 1,420
+Net income FY2025: 5,680
+=== Page 4 ===
+Balance sheet
+Cash and cash equivalents FY2025: 4,000
+Trade receivables FY2025: 6,000
+Inventory FY2025: 5,000
+Current assets FY2025: 15,000
+Fixed assets FY2025: 20,000
+Total assets FY2025: 35,000
+Current liabilities FY2025: 7,000
+Total debt FY2025: 9,000
+Total equity FY2025: 19,000

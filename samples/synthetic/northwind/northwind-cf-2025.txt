@@ -1,0 +1,10 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Northwind Components Ltd
+Cash flow statement
+Period: FY2025
+Amounts in EUR thousands
+=== Page 2 ===
+Operating cash flow FY2025: 7,580
+Capital expenditure FY2025: 1,200
+Free cash flow FY2025: 6,380
+Cash flow available for debt service FY2025: 6,380

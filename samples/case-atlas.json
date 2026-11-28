@@ -1,0 +1,21 @@
+{
+ "task": "Assess Atlas Manufacturing Ltd (CASE-ATLAS-01), requesting a EUR 3.0M equipment loan over five years, against the attached credit policy. Use the report output format.",
+ "documents": [
+  {
+   "id": "atlas-fs-2025",
+   "text": "DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.\nAtlas Manufacturing Ltd\nAnnual financial statements\nPeriod: FY2025\nAmounts in EUR thousands\n=== Page 2 ===\nNotes\nAtlas Manufacturing Ltd makes industrial fasteners and pressed steel parts in two plants.\n=== Page 3 ===\nIncome statement\nRevenue FY2025: 26,000\nRevenue FY2024: 22,000\nEBITDA FY2025: 5,000\nEBIT FY2025: 3,800\nInterest expense FY2025: 450\n=== Page 4 ===\nBalance sheet\nTotal debt FY2025: 8,000\nCurrent assets FY2025: 8,000\nCurrent liabilities FY2025: 5,000\n"
+  },
+  {
+   "id": "atlas-cf-2025",
+   "text": "DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.\nAtlas Manufacturing Ltd\nCash flow statement\nPeriod: FY2025\nAmounts in EUR thousands\n=== Page 2 ===\nCash flow available for debt service FY2025: 2,500\n"
+  },
+  {
+   "id": "atlas-debt-schedule",
+   "text": "DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.\nAtlas Manufacturing Ltd\nDebt schedule\nPeriod: FY2025\nAmounts in EUR thousands\nExisting debt service FY2025: 1,300\nProposed facility debt service FY2025 (EUR 3.0M equipment loan, five years, 5.2% fixed): 700\nTotal debt service FY2025 including proposed facility: 2,000\n"
+  },
+  {
+   "id": "creditguard-policy",
+   "text": "DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.\nCreditGuard synthetic credit policy\nPolicy id: CP-1\nVersion: 1\nDSCR minimum: 1.20x\nDebt to EBITDA maximum: 3.50x\nCurrent ratio minimum: 1.20x\nDSCR is measured on total debt service including any proposed facility.\n"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Orion Plastics Ltd
+Debt schedule
+Period: FY2025
+Amounts in EUR thousands
+Existing debt service FY2025: 900
+Proposed facility debt service FY2025 (EUR 1.5M loan, 5 years, 5.0% fixed): 346
+Total debt service FY2025 including proposed facility: 1,246

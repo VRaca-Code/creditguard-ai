@@ -1,0 +1,8 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+Danube Machinery Ltd
+Debt schedule
+Period: FY2025
+Amounts in USD thousands
+Existing debt service FY2025: 1,300
+Proposed facility debt service FY2025 (EUR 3.0M loan, 5 years, 5.0% fixed): 693
+Total debt service FY2025 including proposed facility: 1,993

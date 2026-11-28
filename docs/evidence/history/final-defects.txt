@@ -1,0 +1,6 @@
+# before (main@7bae6b6)
+D1 figures read from 'EBITDA FY2025: (1,200)': none (figure missing)
+D2 debt to EBITDA with EBITDA -1.25M: -3.200000 (compares as within a 3.50x maximum)
+# after (branch final/verified-increment)
+D1 figures read from 'EBITDA FY2025: (1,200)': {'ebitda': '-1200000'}
+D2 debt to EBITDA with EBITDA -1.25M: refused: calculate_debt_to_ebitda: ebitda is negative; debt_to_ebitda is not meaningful

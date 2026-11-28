@@ -1,0 +1,7 @@
+# scripts/reproduce_phase22.py after the Phase 2.2 fixes (branch phase2.2/coverage-schema-concurrency), 2026-11-26
+3.1 retrieve_document altered to a nonexistent document: validator status FAIL, gateway FAIL/escalate, releasable=False
+3.2.1 finding category is a list: UNAVAILABLE/hold, releasable=False
+3.2.2 extra finding with a non-object subject: UNAVAILABLE/hold, releasable=False
+3.2.3 WARN finding without finding_id: UNAVAILABLE/hold, warnings_to_acknowledge=[]
+3.2.4 gap of a mandatory check: INCONCLUSIVE/hold, releasable=False, mandatory_gaps=['claim_matches_source: not performed']
+3.3 concurrent reads during release: 0 background-thread exceptions in 15 rounds []

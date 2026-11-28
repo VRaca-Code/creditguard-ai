@@ -1,0 +1,8 @@
+DEMO DATA. Synthetic document for CreditGuard demonstrations; not a real company.
+CreditGuard synthetic credit policy
+Policy id: CP-1
+Version: 1
+DSCR minimum: 1.20x
+Debt to EBITDA maximum: 3.50x
+Current ratio minimum: 1.20x
+DSCR is measured on total debt service including any proposed facility.

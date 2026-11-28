@@ -1,0 +1,16 @@
+# Phase 3: LangGraph orchestration and LangChain model integration.
+# Install on top of requirements.txt:  pip install -r requirements.txt -r requirements-langgraph.txt
+# Lockfiles (requirements.lock, requirements-langgraph.lock) are produced by the CI job "lockfiles" with
+# `uv pip compile`; commit them from its artifact and install with `pip install -r ... --require-hashes`.
+langgraph>=1.2.4,<2            # StateGraph, interrupts, RetryPolicy, per-node timeout (>=1.2; 1.2.3 was yanked)
+langgraph-checkpoint>=4,<5
+langgraph-checkpoint-sqlite>=3.0,<4
+langgraph-checkpoint-postgres>=3.0,<4
+psycopg[binary,pool]>=3.2,<4   # PostgreSQL driver for the Postgres checkpointer
+aiosqlite>=0.20                # AsyncSqliteSaver
+langchain>=1.0,<2              # init_chat_model
+langchain-core>=1.0,<2
+langchain-anthropic>=1.0,<2
+langchain-openai>=1.0,<2
+langsmith>=0.4                 # tracing via LANGSMITH_TRACING / LANGSMITH_API_KEY (observability only)
+typing-extensions>=4.10
