@@ -40,8 +40,11 @@ def needs_langgraph():
 
 
 @pytest.fixture
-def demo_app(tmp_path):
-    app = create_app(standalone(tmp_path, auth_mode="demo", demo_key_path=str(tmp_path / "k.pem")))
+def demo_app(tmp_path, request):
+    orchestrator = getattr(request, "param", "auto")
+    if orchestrator == "langgraph":
+        needs_langgraph()
+    app = create_app(standalone(tmp_path, auth_mode="demo", demo_key_path=str(tmp_path / "k.pem"), orchestrator=orchestrator))
 
     def tok(u):
         return {"authorization": "Bearer " + call(app, "POST", "/oidc/token", {"user": u}).json()["access_token"]}
@@ -274,7 +277,8 @@ def test_G_validation_status_endpoint_says_not_performed(demo_app):
 
 # -- H. execution evidence export ---------------------------------------------------------------------------------
 
-def test_H_evidence_export_is_authorised_complete_and_not_a_validation_report(demo_app):
+@pytest.mark.parametrize("demo_app", ["legacy", "langgraph"], indirect=True)
+def test_H_evidence_export_is_authorised_complete_and_not_a_validation_report(demo_app, request):
     app, tok = demo_app
     r = assess(app, tok, demo_fault={"node": "reporting_agent", "type": "unauthorised_tool"})
     url = f"/api/v1/evidence-exports/{r['report_id']}"
@@ -292,7 +296,11 @@ def test_H_evidence_export_is_authorised_complete_and_not_a_validation_report(de
                 "retry_history", "timing"):
         assert key in e, key
     assert e["model"]["prompt_version"].startswith("prompts-sha256:") and e["model"]["live_llm_execution"] is False
-    assert e["thread_id"] is None and "legacy" in e["thread_id_note"]
+    expected = request.node.callspec.params["demo_app"]
+    assert r["usage"]["orchestrator"] == expected
+    assert e["agent_topology"]["executed_by_orchestrator"] == expected
+    assert e["thread_id"] is None
+    assert e["thread_id_note"] == f"no LangGraph thread: this version was executed by the {expected} orchestrator"
     assert all("excerpt" in c["citation"] for c in e["claims"])
     blocked = [t for t in e["tool_executions"] if t["status"] == "blocked"]
     assert blocked and {x["execution_id"] for x in e["errors"] if x["source"] == "tool_execution"} == \

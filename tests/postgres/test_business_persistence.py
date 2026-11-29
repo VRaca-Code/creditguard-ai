@@ -4,7 +4,6 @@ The whole existing suite also runs on PostgreSQL with CREDITGUARD_TEST_BACKEND=p
 specific to PostgreSQL: migrations, normalised rows, database constraints, multi-process concurrency, crash
 atomicity, retrieval and the SQLAlchemy model / catalogue match.
 """
-import ast
 import json
 import os
 import subprocess
@@ -189,23 +188,50 @@ def test_semantic_retrieval_reports_honestly_when_pgvector_is_missing(pg_url):
     assert out["hits"]  # the keyword half still answers
 
 
-def _model_columns() -> dict[str, set[str]]:
-    tree = ast.parse((ROOT / "creditguard/persistence/models.py").read_text())
-    out = {}
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and getattr(node.func, "id", None) == "Table":
-            name = node.args[0].value
-            out[name] = {a.args[0].value for a in node.args[2:]
-                         if isinstance(a, ast.Call) and getattr(a.func, "id", None) == "Column"}
-    return out
+def _assert_models_match_catalogue(db, *, with_pgvector):
+    from creditguard.persistence.models import metadata
+
+    live = {}
+    for r in db.execute(
+        "SELECT table_name, column_name "
+        "FROM information_schema.columns "
+        "WHERE table_schema='public'"
+    ):
+        live.setdefault(r["table_name"], set()).add(r["column_name"])
+
+    models = {
+        name: set(table.columns.keys())
+        for name, table in metadata.tables.items()
+    }
+
+    if not with_pgvector:
+        models["document_chunks"] -= {"embedding", "embedding_model"}
+
+    assert set(models) == set(live)
+
+    for name, columns in models.items():
+        assert columns == live[name], name
 
 
 def test_sqlalchemy_models_match_the_migrated_catalogue(pg_url):
     db = PgDatabase.for_url(pg_url)
-    live = {}
-    for r in db.execute("SELECT table_name, column_name FROM information_schema.columns WHERE table_schema='public'"):
-        live.setdefault(r["table_name"], set()).add(r["column_name"])
-    models = _model_columns()
-    assert set(models) == set(live)
-    for t, cols in models.items():
-        assert cols == live[t] - {"embedding", "embedding_model"}, t
+    _assert_models_match_catalogue(db, with_pgvector=False)
+
+
+def test_sqlalchemy_models_match_pgvector_catalogue(pg_url):
+    db = PgDatabase.for_url(pg_url)
+
+    if not pgvector_available(db):
+        if os.environ.get("CREDITGUARD_REQUIRE_POSTGRES") == "1":
+            pytest.fail("Required pgvector extension is unavailable")
+        pytest.skip("BLOCKED: pgvector extension unavailable")
+
+    migrate(db, with_pgvector=True)
+    _assert_models_match_catalogue(db, with_pgvector=True)
+
+    from creditguard.persistence.models import document_chunks
+
+    assert document_chunks.c.embedding.type.dim == 384
+    assert "chunks_embedding_hnsw" in {
+        index.name for index in document_chunks.indexes
+    }

@@ -4,6 +4,10 @@ on: [push, pull_request]
 # Every job installs from the committed, hash-pinned lockfiles (scripts/lock.sh). The "locked" job fails while they
 # are missing. No job needs UAAS: independent validation is deferred by design (VALIDATOR_MODE=not_performed).
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   locked:
     runs-on: ubuntu-latest

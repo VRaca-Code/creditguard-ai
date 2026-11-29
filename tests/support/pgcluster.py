@@ -12,7 +12,8 @@ from __future__ import annotations
 import atexit
 import glob
 import os
-import pwd
+if os.name != 'nt':
+    import pwd
 import shutil
 import subprocess
 import tempfile
@@ -43,6 +44,8 @@ def unavailable() -> str | None:
         except ImportError:
             return "PG_TEST_URL is set but psycopg is not installed"
         return None
+    if os.name == "nt":
+        return "Windows requires an external PostgreSQL server (set PG_TEST_URL)"
     if not _bin_dir():
         return "no PostgreSQL server binaries (set PG_TEST_URL or PG_BIN)"
     if os.geteuid() == 0:
@@ -60,6 +63,8 @@ def _start() -> dict:
         if os.environ.get("PG_TEST_URL"):
             _state.update(mode="url", admin=os.environ["PG_TEST_URL"])
             return _state
+        if os.name == "nt":
+            raise RuntimeError("Windows requires PG_TEST_URL")
         bindir, root = _bin_dir(), tempfile.mkdtemp(prefix="cgpg-")
         if os.geteuid() == 0:
             pw = pwd.getpwnam("postgres")

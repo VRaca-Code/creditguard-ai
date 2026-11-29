@@ -61,6 +61,7 @@ def test_pass_interrupts_for_review_and_releases_on_approval(tmp_path):
 def test_agent_stages_produce_the_same_report_as_the_legacy_orchestrator(tmp_path):
     svc, wf = make(tmp_path)
     st = run(wf.start(ATLAS_TASK, DOCS))
+    (tmp_path / "legacy").mkdir(exist_ok=True)
     legacy = UnderwritingService(settings(tmp_path / "legacy", orchestrator="legacy")).assess(ATLAS_TASK, DOCS)
     lg = svc.get(st["report_id"])
     assert lg["text"] == legacy["report"]["text"]

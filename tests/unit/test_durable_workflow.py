@@ -2,6 +2,7 @@
 cancellation, leases and stage idempotency. Runs on SQLite and, with CREDITGUARD_TEST_BACKEND=postgres, on a real
 PostgreSQL server (the restart test then kills a process connected to PostgreSQL)."""
 import json
+import os
 import subprocess
 import sys
 import threading
@@ -71,7 +72,9 @@ def _spec(tmp_path, s, **kw):
     spec = {"db_path": s.db_path, "state": state(), "counter": str(tmp_path / "count.txt"), **kw}
     if s.db_path.startswith("postgresql"):
         u = urlparse(s.db_path)
-        spec["pg"] = {"sock": parse_qs(u.query)["host"][0], "db": u.path.lstrip("/")}
+        socket_host = parse_qs(u.query).get("host")
+        if socket_host:
+            spec["pg"] = {"sock": socket_host[0], "db": u.path.lstrip("/")}
     f = tmp_path / f"spec-{len(list(tmp_path.glob('spec-*')))}.json"
     f.write_text(json.dumps(spec))
     return f
@@ -81,7 +84,8 @@ def test_process_killed_after_a_stage_resumes_without_repeating_any_stage(s, tmp
     ref = fingerprint(S.run_durable(s, state("reference")))
     crash = subprocess.run([sys.executable, str(CHILD), str(_spec(tmp_path, s, crash_after="research_agent"))],
                            capture_output=True, text=True, timeout=120)
-    assert crash.returncode == -9, crash.stderr  # SIGKILL: no cleanup ran
+    expected_exit = 137 if os.name == "nt" else -9
+    assert crash.returncode == expected_exit, crash.stderr
     done = subprocess.run([sys.executable, str(CHILD), str(_spec(tmp_path, s))], capture_output=True, text=True,
                           timeout=120)
     assert done.returncode == 0, done.stderr
