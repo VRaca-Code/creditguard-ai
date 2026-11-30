@@ -44,6 +44,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
       - run: pip install --require-hashes -r requirements-langgraph.lock && pip install ruff pip-audit
       - run: ruff check --select E9,F63,F7,F82 creditguard tests scripts migrations
       - run: pip-audit -r requirements-langgraph.lock
@@ -73,6 +75,7 @@ jobs:
         options: --health-cmd "pg_isready -U cg" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       PG_TEST_URL: postgresql://cg:cg@localhost:5432/postgres
+      CHECKPOINT_DATABASE_URL: postgresql://cg:cg@localhost:5432/checkpoints
       CREDITGUARD_TEST_BACKEND: postgres
       CREDITGUARD_REQUIRE_POSTGRES: "1"
     steps:
@@ -80,6 +83,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install --require-hashes -r requirements-langgraph.lock
+      - name: Create separate checkpoint database
+        run: |
+          python - <<'PY'
+          import os
+          import psycopg
+          with psycopg.connect(os.environ["PG_TEST_URL"], autocommit=True) as conn:
+              conn.execute("CREATE DATABASE checkpoints")
+          PY
       - run: python -m pytest -q -rs tests --ignore=tests/e2e --ignore=tests/live | tee pg.log
       - run: "! grep -E 'SKIPPED.*(postgres|pgvector)' pg.log"
       - run: alembic upgrade head && alembic check
@@ -98,6 +109,7 @@ jobs:
     env:
       CREDITGUARD_REQUIRE_LANGGRAPH: "1"
       CREDITGUARD_REQUIRE_POSTGRES: "1"
+      PG_TEST_URL: postgresql://postgres:cg@localhost:5432/postgres
       CHECKPOINT_DATABASE_URL: postgresql://postgres:cg@localhost:5432/checkpoints
     steps:
       - uses: actions/checkout@v4
