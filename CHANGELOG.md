@@ -2,6 +2,58 @@
 
 All notable changes to CreditGuard AI. Versions follow semantic versioning. Until 1.0 the API may change.
 
+## [Unreleased] - GitHub M0 development
+
+### Added
+
+- Four dependency lockfiles for reproducible dependency installation.
+- PostgreSQL catalogue tests covering SQLAlchemy metadata and
+  pgvector columns.
+- Separate PostgreSQL checkpoint database in CI.
+- GitHub M0 acceptance evidence and updated development statuses.
+
+### Fixed
+
+- Alembic package import path.
+- CI shell failure propagation through pipelines.
+- SQLAlchemy metadata alignment with PostgreSQL migrations.
+- Missing pgvector and JWT dependencies.
+- Windows portability of PostgreSQL test helpers and abrupt
+  process termination tests.
+- LangGraph and standalone acceptance test configuration.
+- Frontend dependency security findings.
+- Next.js type generation and Playwright typing.
+- Browser harness module resolution and build diagnostics.
+
+### Verified
+
+- All nine GitHub Actions jobs passed at commit `9ab0004`.
+- PostgreSQL regression: 545 passed, 1 skipped, 1 warning.
+- Alembic upgrade and schema check passed.
+- LangGraph and standalone acceptance: 43 passed.
+- Browser regression: 21 passed.
+- Next.js production build, component and library tests passed.
+- Docker Compose integrated deployment passed.
+- Standalone deterministic underwriting: 14 of 14 checks passed.
+- Real Next.js Playwright integration: 3 passed.
+- Dependency audit gates passed.
+
+### Remaining
+
+- Successful CI on main after merging PR #1.
+- Live LLM model availability and compatibility verification.
+- Full live underwriting with recorded execution evidence.
+- Further LangGraph recovery assurance.
+- Production security and deployment hardening.
+- Legacy implementation retirement after full acceptance.
+
+Independent validation remains NOT_PERFORMED.
+UAAS integration remains deferred by design.
+
+No release version change. This is not a v1.0 release.
+
+Evidence: [GitHub M0 acceptance results](docs/evidence/github-m0/ACCEPTANCE_RESULTS.md).
+
 ## [0.9.0] — 2026-11-27 — pre-release baseline for the private GitHub repository
 
 This is the first version kept on GitHub. It is **not v1.0** and **not production ready**. Version 1.0 requires:
