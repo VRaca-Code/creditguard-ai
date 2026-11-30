@@ -41,7 +41,11 @@ def main():
     def record(self, run_key, stage, *a, **k):
         ok = original(self, run_key, stage, *a, **k)
         if ok and stage == crash_after:
-            os.kill(os.getpid(), signal.SIGKILL)  # the stage is committed; the process dies before continuing
+            # The stage is committed; terminate without Python cleanup.
+            if os.name == "nt":
+                os.kill(os.getpid(), 137)
+            else:
+                os.kill(os.getpid(), signal.SIGKILL)
         return ok
     WorkflowStateStore.record_stage = record
     settings = Settings(db_path=spec["db_path"], validator_mode="not_performed", app_env="development")

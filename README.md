@@ -18,6 +18,39 @@ independently validated.
 
 All companies, people and figures in this repository are synthetic and marked `DEMO DATA` or `SYNTHETIC`.
 
+## Current GitHub development status - 2026-11-30
+
+The integrated standalone platform has now executed successfully
+on GitHub Actions at commit `9ab0004`.
+
+| Component | Current verification status |
+| --- | --- |
+| Dependency lockfiles | All four committed and installation verified |
+| GitHub Actions | All nine jobs passed on the development branch |
+| FastAPI | Integrated execution passed |
+| PostgreSQL, SQLAlchemy, Alembic | Regression and schema checks passed |
+| pgvector | Regression passed |
+| LangGraph | 43 workflow and acceptance tests passed |
+| PostgreSQL checkpoints | Executed; further recovery assurance pending |
+| Next.js | Production build and component tests passed |
+| Browser regression | 21 tests passed |
+| Docker Compose | Integrated deployment passed |
+| Standalone underwriting | All 14 offline smoke checks passed |
+| Real Next.js Playwright integration | 3 tests passed |
+| Dependency security audits | Audit gates passed |
+| Live LLM underwriting | Pending |
+| Independent UAAS validation | NOT_PERFORMED |
+
+See [GitHub M0 acceptance evidence](docs/evidence/github-m0/ACCEPTANCE_RESULTS.md)
+for detailed results and limitations.
+
+The original v0.9.0 status below is retained for historical
+reference. M0 requires successful CI on main after merging PR #1.
+
+CreditGuard is not yet v1.0 or production ready.
+Live LLM verification and remaining acceptance requirements
+must be completed before the v1.0 release.
+
 ## Status at v0.9.0
 
 | Area | Status |
@@ -83,7 +116,7 @@ for regression tests and offline demos and is never presented as live LLM execut
 ## Live LLM configuration
 
 OpenAI is the primary provider. The model ID is configurable; `gpt-6.2-sol` is the proposed initial model
-(listed in OpenAI's model documentation; compatibility with CreditGuard is not yet verified by a live run).
+(API availability and compatibility with CreditGuard remain to be verified).
 
 ```bash
 export LLM_PROVIDER=langchain_openai LLM_MODEL=gpt-6.2-sol OPENAI_API_KEY=...      # primary
@@ -115,8 +148,8 @@ make test                                             # everything without exter
 CREDITGUARD_TEST_BACKEND=postgres make test           # the same suite on PostgreSQL
 ```
 
-Skips are listed with their reasons (`-rs`) and never counted as passes. Latest recorded results:
-[`docs/evidence/v0.9.0/`](docs/evidence/v0.9.0/). See [`docs/TESTING.md`](docs/TESTING.md).
+Skips are listed with their reasons (`-rs`) and never counted as passes. Original baseline results:
+[`docs/evidence/v0.9.0/`](docs/evidence/v0.9.0/). Current GitHub results: [`docs/evidence/github-m0/`](docs/evidence/github-m0/). See [`docs/TESTING.md`](docs/TESTING.md).
 
 ## Repository layout
 
@@ -125,7 +158,7 @@ Skips are listed with their reasons (`-rs`) and never counted as passes. Latest 
 | `creditguard/` | backend: agents, tools, finance engine, orchestration, persistence, API, security |
 | `creditguard/static/app/` | committed build of the legacy React UI |
 | `frontend/` | legacy React UI source (working; kept until `web/` is verified) |
-| `web/` | Next.js target UI (implemented, build not verified) |
+| `web/` | Next.js target UI (build and integrated browser tests passed) |
 | `migrations/` (Alembic), `creditguard/persistence/sql/` | database migrations |
 | `uaas/` | UAAS integration interfaces: system manifest, provisional schemas |
 | `samples/`, `creditguard/demo_data.py` | synthetic documents and scenarios |

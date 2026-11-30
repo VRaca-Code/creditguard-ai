@@ -1,8 +1,8 @@
 // Real Next.js + real libraries + FastAPI backend (CI and docker compose). The same journeys as the harness test
 // (tests/e2e/test_next_pages_harness.py), plus the React Flow canvas and Recharts drawing.
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-async function signIn(page, name: string) {
+async function signIn(page: Page, name: string) {
   await page.goto("/sign-in");
   await page.getByRole("button", { name }).click();
   await expect(page).toHaveURL(/\/overview$/);

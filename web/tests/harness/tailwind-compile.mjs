@@ -1,7 +1,9 @@
 // Compile web/app/globals.css with the real Tailwind v4 compiler and the class candidates found in the sources.
 //   node tailwind-compile.mjs <web dir> <out.css>   (TAILWIND_DIR: the tailwindcss package directory)
 const tw = process.env.TAILWIND_DIR ?? "/opt/npm-tools/node_modules/tailwindcss";
-const { compile } = await import(tw + "/dist/lib.mjs");
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+const { compile } = await import(pathToFileURL(resolve(tw, "dist/lib.mjs")).href);
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 const web = process.argv[2];

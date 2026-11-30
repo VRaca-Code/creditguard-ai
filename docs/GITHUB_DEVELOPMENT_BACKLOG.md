@@ -18,6 +18,27 @@ Priorities:
 
 No item here involves UAAS validation. UAAS remains deferred by design (`VALIDATOR_MODE=not_performed`).
 
+
+## GitHub verification update - 2026-11-30
+
+CI runs #11 and #12 passed all nine jobs at commit `9ab0004`.
+The integrated stack executed successfully with the deterministic
+offline provider and synthetic data.
+
+Current evidence:
+[GitHub M0 acceptance results](evidence/github-m0/ACCEPTANCE_RESULTS.md).
+
+The descriptions below preserve the original v0.9.0 baseline
+context. Updated implementation statuses reflect subsequent
+GitHub verification.
+
+A passed test suite does not establish production readiness.
+Full recovery assurance, live LLM execution and remaining
+security requirements are still outstanding.
+
+M0 remains pending successful CI on main after PR #1 is merged.
+M1 remains open. UAAS validation remains deferred by design.
+
 ## Milestones
 
 | Milestone | Meaning | Items |
@@ -31,23 +52,23 @@ No item here involves UAAS validation. UAAS remains deferred by design (`VALIDAT
 
 | ID | Priority | Title | Blocker type | Status |
 | --- | --- | --- | --- | --- |
-| ENV-01 | P0 | Generate and commit hashed lockfiles | environmental | open |
-| ENV-02 | P0 | First CI run on GitHub | environmental | open |
-| ENV-03 | P1 | Dependency audit (pip-audit, npm audit) | environmental | configured, not executed |
-| LG-01 | P0 | Execute the LangGraph case workflow | environmental | implemented, not executed |
-| LG-02 | P0 | Execute LangGraph PostgreSQL checkpoints | environmental | implemented, not executed |
+| ENV-01 | P0 | Generate and commit hashed lockfiles | environmental | verified on development branch |
+| ENV-02 | P0 | First CI run on GitHub | environmental | CI passed on branch; main pending |
+| ENV-03 | P1 | Dependency audit (pip-audit, npm audit) | environmental | audit gates passed |
+| LG-01 | P0 | Execute the LangGraph case workflow | environmental | executed; acceptance tests passed |
+| LG-02 | P0 | Execute LangGraph PostgreSQL checkpoints | environmental | executed; recovery assurance pending |
 | LG-03 | P2 | Remove the legacy in-process graph | dependent on LG-01 | open |
-| API-01 | P0 | Execute the FastAPI application | environmental | implemented, not executed |
-| DB-01 | P0 | Execute SQLAlchemy models and Alembic migrations with psycopg | environmental | implemented, not executed |
-| VEC-01 | P0 | Execute pgvector semantic retrieval | environmental | implemented, not executed |
+| API-01 | P0 | Execute the FastAPI application | environmental | integrated execution passed |
+| DB-01 | P0 | Execute SQLAlchemy models and Alembic migrations with psycopg | environmental | PostgreSQL and Alembic checks passed |
+| VEC-01 | P0 | Execute pgvector semantic retrieval | environmental | pgvector regression passed |
 | LLM-01 | P0 | Verify gpt-6.2-sol compatibility (OpenAI primary) | environmental (no key) | configured, not executed |
 | LLM-02 | P0 | First live LLM underwriting run with recorded evidence | environmental (no key) | configured, not executed |
 | LLM-03 | P1 | Live run with the Anthropic alternative; quality comparison | environmental (no key) | configured, not executed |
 | LLM-04 | P2 | Retire the direct HTTP providers | dependent on LLM-02, LLM-03 | open |
-| WEB-01 | P0 | `npm ci` and `next build` for the Next.js frontend | environmental | implemented, not executed |
-| WEB-02 | P1 | Vitest component tests and real Playwright against `next start` | environmental | implemented, not executed |
+| WEB-01 | P0 | `npm ci` and `next build` for the Next.js frontend | environmental | verified |
+| WEB-02 | P1 | Vitest component tests and real Playwright against `next start` | environmental | verified for current test coverage |
 | WEB-03 | P2 | Retire the legacy React UI | dependent on WEB-01, WEB-02 | open |
-| DOCK-01 | P0 | Build and run the Docker Compose stack | environmental | implemented, not executed |
+| DOCK-01 | P0 | Build and run the Docker Compose stack | environmental | integrated offline smoke passed |
 | OPS-01 | P1 | LangSmith tracing with a real project | environmental (no key) | configured, not executed |
 | SEC-01 | P1 | Storage encryption, document store outside the database, egress policy | open work | open |
 | SEC-02 | P2 | Rotate the demo signing key on every deployment; forbid AUTH_MODE=demo outside development | open work | open |
@@ -55,7 +76,7 @@ No item here involves UAAS validation. UAAS remains deferred by design (`VALIDAT
 | UAAS-01 | — | Independent validation by UAAS (Interface B, real validator) | deferred by design | deferred by design |
 
 Defects found and fixed during the v0.9.0 static review are listed in `docs/SECURITY_AND_CLEANUP_REPORT.md`.
-No implementation defect is known to be open.
+Known limitations and outstanding verification requirements are recorded in the GitHub M0 acceptance evidence.
 
 ---
 
@@ -68,7 +89,7 @@ No implementation defect is known to be open.
 - **Affected files:** `requirements.lock`, `requirements-langgraph.lock`, `web/package-lock.json`,
   `frontend/package-lock.json`, `scripts/lock.sh`
 - **Dependencies:** registry access (PyPI, npm)
-- **Implementation status:** open; the script exists, the lockfiles do not
+- **Implementation status:** verified on development branch
 - **Acceptance criteria:**
   - all four files are committed
   - `pip install --require-hashes -r requirements-langgraph.lock` succeeds on Python 3.12
@@ -91,7 +112,7 @@ No implementation defect is known to be open.
   FastAPI, SQLAlchemy, Next.js). Each defect found is recorded and fixed as a new backlog item.
 - **Affected files:** `.github/workflows/ci.yml`
 - **Dependencies:** ENV-01
-- **Implementation status:** open
+- **Implementation status:** CI passed on branch; main pending
 - **Acceptance criteria:**
   - every job passes on `main`
   - no skip in a job that sets `CREDITGUARD_REQUIRE_*`
@@ -102,7 +123,7 @@ No implementation defect is known to be open.
 - **Description:** `pip-audit` and `npm audit --audit-level=high` are defined in `lint-and-scan` and have never run.
 - **Affected files:** `.github/workflows/ci.yml`, the lockfiles
 - **Dependencies:** ENV-01
-- **Implementation status:** configured, not executed
+- **Implementation status:** audit gates passed
 - **Acceptance criteria:** there are no high or critical advisories, or each one is documented with a mitigation.
 - **Verification:** `pip-audit -r requirements-langgraph.lock && (cd web && npm audit --audit-level=high)`
 
@@ -116,7 +137,7 @@ No implementation defect is known to be open.
 - **Affected files:** `creditguard/orchestration/*.py`, `creditguard/api_cases.py`, `tests/lg_workflow/`,
   `tests/acceptance/test_standalone_acceptance.py`
 - **Dependencies:** ENV-01
-- **Implementation status:** implemented, not executed
+- **Implementation status:** executed; acceptance tests passed
 - **Acceptance criteria:**
   - `tests/lg_workflow` and `tests/acceptance` pass with `CREDITGUARD_REQUIRE_LANGGRAPH=1` (no skips)
   - the v2 org-scope rules (`tests/security/test_case_workflow_org_scope.py`) still hold against the real workflow
@@ -132,7 +153,7 @@ No implementation defect is known to be open.
   resume from the last checkpoint without repeating stages, model calls or tool executions.
 - **Affected files:** `creditguard/orchestration/checkpointing.py`, `tests/lg_workflow/`
 - **Dependencies:** LG-01, a PostgreSQL server
-- **Implementation status:** implemented, not executed
+- **Implementation status:** executed; recovery assurance pending
 - **Acceptance criteria:**
   - the PostgreSQL checkpoint tests pass with `CREDITGUARD_REQUIRE_POSTGRES=1`
   - a kill-and-resume test shows no repeated stage
@@ -164,7 +185,7 @@ No implementation defect is known to be open.
   wiring itself has not run.
 - **Affected files:** `creditguard/api/fastapi_app.py`, `tests/unit/test_api_layer.py`
 - **Dependencies:** ENV-01
-- **Implementation status:** implemented, not executed
+- **Implementation status:** integrated execution passed
 - **Acceptance criteria:**
   - `uvicorn --factory creditguard.api.fastapi_app:create_app` serves `/openapi.json`, `/api/v2/me` and
     `/api/v2/assessments`
@@ -186,7 +207,7 @@ No implementation defect is known to be open.
 - **Affected files:** `creditguard/persistence/models.py`, `creditguard/persistence/engine.py`, `migrations/`,
   `alembic.ini`, `tests/postgres/`
 - **Dependencies:** ENV-01, a PostgreSQL server
-- **Implementation status:** implemented, not executed
+- **Implementation status:** PostgreSQL and Alembic checks passed
 - **Acceptance criteria:**
   - `alembic upgrade head` on an empty database produces the same schema as `sql/0001_core.sql`; the
     models-versus-catalogue test passes
@@ -204,7 +225,7 @@ No implementation defect is known to be open.
 - **Affected files:** `creditguard/persistence/retrieval.py`, `creditguard/persistence/sql/0002_pgvector.sql`,
   `tests/postgres/test_business_persistence.py`
 - **Dependencies:** a `pgvector/pgvector:pg16` server
-- **Implementation status:** implemented, not executed
+- **Implementation status:** pgvector regression passed
 - **Acceptance criteria:**
   - the pgvector test passes (no BLOCKED skip)
   - hybrid retrieval returns the expected chunk for the Atlas queries
@@ -294,7 +315,7 @@ No implementation defect is known to be open.
   It has never been installed or built with Next.js.
 - **Affected files:** `web/**`
 - **Dependencies:** ENV-01
-- **Implementation status:** implemented, not executed
+- **Implementation status:** verified
 - **Acceptance criteria:**
   - `npm ci && npm run typecheck && npm run build` succeeds in `web/` with the real `@types/*`
 - **Verification:** `cd web && npm ci && npm run typecheck && npm run build`
@@ -304,7 +325,7 @@ No implementation defect is known to be open.
 - **Description:** The Vitest suites and the Playwright specs in `web/tests` are written but have not run.
 - **Affected files:** `web/tests/**`, `web/vitest.config.ts`, `web/playwright.config.ts`
 - **Dependencies:** WEB-01, a running backend
-- **Implementation status:** implemented, not executed
+- **Implementation status:** verified for current test coverage
 - **Acceptance criteria:** `npm test` and `npx playwright test` pass against `next start` and the real backend.
 - **Verification:** `cd web && npm test && BACKEND_URL=http://localhost:8000 npm start & WEB_URL=http://localhost:3000 npx playwright test`
 
@@ -337,7 +358,7 @@ No implementation defect is known to be open.
 - **Affected files:** `Dockerfile`, `web/Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml` (`docker`
   job)
 - **Dependencies:** ENV-01, WEB-01, a Docker daemon
-- **Implementation status:** implemented, not executed
+- **Implementation status:** integrated offline smoke passed
 - **Acceptance criteria:**
   - `docker compose up --build -d --wait` succeeds
   - the smoke underwriting run succeeds in langgraph mode

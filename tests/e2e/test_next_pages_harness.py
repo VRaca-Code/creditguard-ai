@@ -37,7 +37,7 @@ def site(tmp_path_factory):
     if why:
         pytest.skip(f"BLOCKED: {why}")
     d = tmp_path_factory.mktemp("harness")
-    subprocess.run(["sh", str(HARNESS), str(d / "web")], check=True, capture_output=True, timeout=300)
+    subprocess.run(["sh", str(HARNESS), str(d / "web")], check=True, timeout=300)
     port = _free_port()
     env = {k: v for k, v in os.environ.items() if not k.startswith("UAAS_") and k != "VALIDATOR_MODE"}
     env.update({"APP_ENV": "staging", "CREDITGUARD_UAAS_TOKEN": "t", "AUTH_MODE": "demo", "HARNESS_DIR": str(d / "web"),
