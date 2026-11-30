@@ -1,7 +1,23 @@
-﻿import pytest
+import pytest
 
 from creditguard.config import ConfigError, Settings
 from creditguard.llm import build_provider
+
+@pytest.fixture
+def require_dependency():
+    import importlib
+    import os
+
+    def require(module):
+        try:
+            return importlib.import_module(module)
+        except ModuleNotFoundError as exc:
+            if os.environ.get("CREDITGUARD_REQUIRE_LANGGRAPH") == "1":
+                pytest.fail(f"Required dependency unavailable: {module}: {exc}")
+            pytest.skip(f"Optional dependency unavailable: {module}: {exc}")
+
+    return require
+
 
 
 def test_default_llm_configuration(monkeypatch):
@@ -55,7 +71,8 @@ def test_reasoning_requires_supported_provider():
         settings.validate()
 
 
-def test_openai_responses_configuration(monkeypatch):
+def test_openai_responses_configuration(monkeypatch, require_dependency):
+    require_dependency("langchain_openai")
     monkeypatch.setenv("OPENAI_API_KEY", "unit-test-placeholder")
 
     provider = build_provider(
@@ -74,7 +91,8 @@ def test_openai_responses_configuration(monkeypatch):
     assert provider.chat.temperature is None
 
 
-def test_openai_reasoning_default(monkeypatch):
+def test_openai_reasoning_default(monkeypatch, require_dependency):
+    require_dependency("langchain_openai")
     monkeypatch.setenv("OPENAI_API_KEY", "unit-test-placeholder")
 
     provider = build_provider(
@@ -87,7 +105,8 @@ def test_openai_reasoning_default(monkeypatch):
     assert provider.chat.use_responses_api is True
 
 
-def test_responses_model_does_not_forward_seed(monkeypatch):
+def test_responses_model_does_not_forward_seed(monkeypatch, require_dependency):
+    require_dependency("langchain_openai")
     monkeypatch.setenv("OPENAI_API_KEY", "unit-test-placeholder")
 
     provider = build_provider(
@@ -101,7 +120,8 @@ def test_responses_model_does_not_forward_seed(monkeypatch):
     assert getattr(model, "seed", None) is None
 
 
-def test_anthropic_configuration_is_preserved(monkeypatch):
+def test_anthropic_configuration_is_preserved(monkeypatch, require_dependency):
+    require_dependency("langchain_anthropic")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "unit-test-placeholder")
 
     provider = build_provider(

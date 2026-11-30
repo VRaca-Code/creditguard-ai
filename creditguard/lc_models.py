@@ -160,14 +160,26 @@ class LangChainProvider:
 
     def step(self, system: str, turns: list[dict], tools: list[dict], seed: int | None = None,
              max_tokens: int = 1024) -> StepResult:
+        if isinstance(max_tokens, bool) or not isinstance(max_tokens, int) or max_tokens <= 0:
+            raise ValueError("max_tokens must be a positive integer")
+
         model = self._model(seed)
+
+        # Apply the budget to a request-local model copy before binding tools.
+        # Never mutate the shared provider model during concurrent execution.
+        if not self.is_test_double:
+            model = model.model_copy(update={"max_tokens": max_tokens})
+
         if tools:
             model = model.bind_tools([{"type": "function", "function": {
                 "name": t["name"], "description": t["description"], "parameters": t["schema"]}} for t in tools])
         try:
             from .observability import run_config
 
-            msg = model.invoke(to_messages(system, turns), config=run_config("step", tools=len(tools)))
+            messages = to_messages(system, turns)
+            config = run_config("step", tools=len(tools))
+
+            msg = model.invoke(messages, config=config)
         except LLMError:
             raise
         except Exception as exc:  # noqa: BLE001 - provider SDK errors are mapped, never leaked to the caller
