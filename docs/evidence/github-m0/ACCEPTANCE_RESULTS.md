@@ -1,4 +1,4 @@
-﻿# CreditGuard AI - GitHub M0 acceptance evidence
+# CreditGuard AI - GitHub M0 acceptance evidence
 
 Date: 2026-11-30
 Baseline: v0.9.0 (99a85d7)
@@ -18,8 +18,10 @@ UAAS integration remains deferred by design.
 
 - CI run #11 (push): 9 of 9 jobs passed.
 - CI run #12 (pull request): 9 of 9 jobs passed.
-- Evidence URL:
-  https://github.com/VRaca-Code/creditguard-ai/actions/runs/46306752637
+- CI run #13 (push, 4e7789e): 9 of 9 jobs passed.
+- CI run #14 (pull request, 4e7789e): 9 of 9 jobs passed.
+- Detailed verification evidence URL (run #12):
+  https://github.com/VRaca-Code/creditguard-ai/actions/runs/46489285391
 
 ## Verified results
 
