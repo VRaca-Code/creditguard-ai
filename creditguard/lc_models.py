@@ -123,7 +123,8 @@ def to_messages(system: str, turns: list[dict]):
 class LangChainProvider:
     supports_tools = True
 
-    def __init__(self, provider: str, model: str, temperature: float, chat_model=None, timeout: float = 60.0) -> None:
+    def __init__(self, provider: str, model: str, temperature: float, chat_model=None, timeout: float = 60.0,
+                 reasoning_effort: str | None = None) -> None:
         if provider not in ("anthropic", "openai"):
             raise ValueError(f"unsupported LangChain provider {provider!r}")
         self.provider = provider
@@ -134,6 +135,13 @@ class LangChainProvider:
 
             # retries of transient errors are done by LangGraph's RetryPolicy, so the client retries little
             kw = {"timeout": timeout, "max_retries": 1, "max_tokens": 4096}
+            if provider == "openai":
+                kw["max_retries"] = 0
+                kw["store"] = False
+                if openai_fixed_temperature(provider, model):
+                    kw["use_responses_api"] = True
+                    if reasoning_effort is not None:
+                        kw["reasoning"] = {"effort": reasoning_effort}
             if not openai_fixed_temperature(provider, model):
                 kw["temperature"] = temperature  # OpenAI reasoning models accept only their default temperature
             chat_model = init_chat_model(model, model_provider=provider, **kw)
@@ -144,7 +152,9 @@ class LangChainProvider:
         """The chat model for one call. OpenAI takes the UAAS seed as a model field (a copy, so concurrent runs do
         not share it); Anthropic has no seed parameter, and the seed is still recorded in usage."""
         m = self.chat
-        if seed is not None and self.provider == "openai" and "seed" in getattr(type(m), "model_fields", {}):
+        if (seed is not None and self.provider == "openai"
+                and not openai_fixed_temperature(self.provider, self.model)
+                and "seed" in getattr(type(m), "model_fields", {})):
             m = m.model_copy(update={"seed": seed})
         return m
 

@@ -6,6 +6,7 @@ some combinations illegal, for example the mock validator in production.
 from __future__ import annotations
 
 import os
+import math
 from dataclasses import dataclass, field
 
 
@@ -79,6 +80,8 @@ class Settings:
     llm_provider: str = "deterministic"  # code default for regression tests; live: langchain_openai (primary) | langchain_anthropic | anthropic | openai_compatible
     llm_model: str = "deterministic-offline-v1"
     llm_temperature: float = 0.0
+    llm_timeout_s: float = 120.0
+    llm_reasoning_effort: str | None = None
     llm_extraction: str = "fallback"  # fallback: model reads only what the rule reader missed | always | off
     llm_max_tool_steps: int = 12
     fx_rates_file: str | None = None
@@ -133,6 +136,8 @@ class Settings:
             llm_provider=os.environ.get("LLM_PROVIDER", "deterministic").strip().lower(),
             llm_model=os.environ.get("LLM_MODEL") or _default_model(os.environ.get("LLM_PROVIDER", "deterministic")),
             llm_temperature=float(os.environ.get("LLM_TEMPERATURE", "0")),
+            llm_timeout_s=float(os.environ.get("LLM_TIMEOUT_S", "120")),
+            llm_reasoning_effort=os.environ.get("LLM_REASONING_EFFORT", "").strip().lower() or None,
             llm_extraction=os.environ.get("LLM_EXTRACTION", "fallback").strip().lower(),
             llm_max_tool_steps=int(os.environ.get("LLM_MAX_TOOL_STEPS", "12")),
             fx_rates_file=os.environ.get("FX_RATES_FILE") or None,
@@ -187,6 +192,15 @@ class Settings:
         if self.llm_provider in ("openai_compatible", "langchain_openai") and not os.environ.get("OPENAI_API_KEY"):
             raise ConfigError(f"LLM_PROVIDER={self.llm_provider} needs OPENAI_API_KEY (and OPENAI_BASE_URL for non-OpenAI hosts); "
                               "live execution never falls back to the deterministic provider")
+        if not math.isfinite(self.llm_timeout_s) or self.llm_timeout_s <= 0:
+            raise ConfigError("LLM_TIMEOUT_S must be finite and positive")
+        if self.llm_reasoning_effort not in {None, "medium"}:
+            raise ConfigError("LLM_REASONING_EFFORT must be empty or medium")
+        if self.llm_reasoning_effort is not None:
+            from .llm import openai_fixed_temperature
+
+            if self.llm_provider != "langchain_openai" or not openai_fixed_temperature("openai", self.llm_model):
+                raise ConfigError("LLM_REASONING_EFFORT requires a LangChain OpenAI reasoning model")
         if self.llm_extraction not in {"fallback", "always", "off"}:
             raise ConfigError("LLM_EXTRACTION must be fallback, always or off")
         # production reviewers are authenticated by the identity provider (AUTH_MODE=oidc, checked below)
