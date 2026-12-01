@@ -67,6 +67,46 @@ def test_standalone_review_and_exports(tmp_path):
 
         review = {"action": "approve", "acknowledge_not_validated": True}
 
+        other_analyst = tok("u-other-analyst")
+        other_reviewer = tok("u-other-reviewer")
+        base = f"/api/v2/cases/{thread}"
+
+        for suffix in ("", "/history", "/events"):
+            response = client.get(base + suffix, headers=other_analyst)
+            assert response.status_code == 404, response.text
+            assert rid not in response.text
+
+        for suffix in ("/cancel", "/recover"):
+            response = client.post(base + suffix, headers=other_analyst)
+            assert response.status_code == 404, response.text
+
+        response = client.post(
+            base + "/review", json=review, headers=other_reviewer
+        )
+        assert response.status_code == 404, response.text
+
+        missing = "/api/v2/cases/nonexistent-security-case"
+        for suffix in ("", "/history", "/events"):
+            assert client.get(
+                missing + suffix, headers=analyst
+            ).status_code == 404
+
+        for suffix in ("/cancel", "/recover"):
+            assert client.post(
+                missing + suffix, headers=analyst
+            ).status_code == 404
+
+        assert client.get(
+            base + "/history", headers=auditor
+        ).status_code == 200
+        assert client.get(
+            base + "/events", headers=auditor
+        ).status_code == 200
+
+        after_denials = client.get(base, headers=reviewer)
+        assert after_denials.status_code == 200
+        assert after_denials.json() == state
+
         denied = client.post(
             f"/api/v2/cases/{thread}/review", json=review, headers=analyst
         )

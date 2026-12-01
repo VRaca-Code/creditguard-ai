@@ -54,3 +54,31 @@ def test_authenticated_reviewer_identity(client):
     assert response.status_code == 200
     assert response.json()["sub"] == "u-reviewer"
     assert "report.standalone_approve" in response.json()["permissions"]
+
+
+def test_authenticated_request_audit_subject(client, caplog):
+    import json
+    import logging
+
+    token = client.post("/oidc/token", json={"user": "u-reviewer"})
+    assert token.status_code == 200
+
+    caplog.clear()
+    with caplog.at_level(logging.INFO, logger="creditguard.access"):
+        response = client.get(
+            "/api/v2/me",
+            headers={"Authorization": "Bearer " + token.json()["access_token"]},
+        )
+
+    assert response.status_code == 200
+    records = [
+        json.loads(r.getMessage())
+        for r in caplog.records
+        if r.name == "creditguard.access"
+    ]
+    assert any(
+        r.get("event") == "http.request"
+        and r.get("status") == 200
+        and r.get("sub") == "u-reviewer"
+        for r in records
+    )
