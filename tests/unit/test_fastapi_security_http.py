@@ -86,6 +86,14 @@ def test_authenticated_request_audit_subject(client, caplog):
 
 @pytest.fixture
 def portfolio_client(tmp_path):
+
+    import os
+    from creditguard.orchestration import langgraph_available
+
+    if not langgraph_available():
+        if os.environ.get("CREDITGUARD_REQUIRE_LANGGRAPH") == "1":
+            pytest.fail("LangGraph is required but unavailable")
+        pytest.skip("Optional LangGraph dependencies unavailable")
     s = settings(
         tmp_path,
         portfolio_mode=True,
@@ -198,6 +206,14 @@ def test_portfolio_allowed_reads(portfolio_client, path):
     "u-admin", "u-reviewer", "u-policy", "u-other-analyst",
 ])
 def test_previously_issued_privileged_token_rejected(tmp_path, user):
+
+    import os
+    from creditguard.orchestration import langgraph_available
+
+    if not langgraph_available():
+        if os.environ.get("CREDITGUARD_REQUIRE_LANGGRAPH") == "1":
+            pytest.fail("LangGraph is required but unavailable")
+        pytest.skip("Optional LangGraph dependencies unavailable")
     from dataclasses import replace
 
     s = settings(
