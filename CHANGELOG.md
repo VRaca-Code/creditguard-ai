@@ -2,6 +2,37 @@
 
 All notable changes to CreditGuard AI. Versions follow semantic versioning. Until 1.0 the API may change.
 
+## [Unreleased] - M1 LLM-01 development
+
+### Added
+
+- OpenAI Responses API compatibility.
+- Configurable request timeout and reasoning effort.
+- Request-specific output token budgets.
+- Concurrent provider configuration isolation.
+- Provider compatibility and SDK payload regression tests.
+
+### Verified
+
+- GPT-6.2 Sol live API and LangChain inference.
+- Native strict structured output and live tool calling.
+- Local backend regression: 560 passed.
+- PostgreSQL regression: 573 passed.
+- GitHub CI runs #18 and #19: all 18 checks passed.
+- M0 post-merge CI on main: run #17 passed.
+
+### Remaining
+
+- Full live provider acceptance suite.
+- Full live standalone underwriting (LLM-02).
+- Recovery assurance and external testing security.
+- LLM-01 merge and post-merge verification.
+
+Independent validation remains NOT_PERFORMED.
+UAAS integration remains deferred by design.
+
+Evidence: [LLM-01 verification results](docs/evidence/llm-01/VERIFICATION_RESULTS.md).
+
 ## [Unreleased] - GitHub M0 development
 
 ### Added

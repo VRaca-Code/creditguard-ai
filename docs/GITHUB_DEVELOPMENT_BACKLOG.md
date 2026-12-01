@@ -52,8 +52,8 @@ M1 remains open. UAAS validation remains deferred by design.
 
 | ID | Priority | Title | Blocker type | Status |
 | --- | --- | --- | --- | --- |
-| ENV-01 | P0 | Generate and commit hashed lockfiles | environmental | verified on development branch |
-| ENV-02 | P0 | First CI run on GitHub | environmental | CI passed on branch; main pending |
+| ENV-01 | P0 | Generate and commit hashed lockfiles | environmental | accepted on main |
+| ENV-02 | P0 | First CI run on GitHub | environmental | accepted on main |
 | ENV-03 | P1 | Dependency audit (pip-audit, npm audit) | environmental | audit gates passed |
 | LG-01 | P0 | Execute the LangGraph case workflow | environmental | executed; acceptance tests passed |
 | LG-02 | P0 | Execute LangGraph PostgreSQL checkpoints | environmental | executed; recovery assurance pending |
@@ -61,7 +61,7 @@ M1 remains open. UAAS validation remains deferred by design.
 | API-01 | P0 | Execute the FastAPI application | environmental | integrated execution passed |
 | DB-01 | P0 | Execute SQLAlchemy models and Alembic migrations with psycopg | environmental | PostgreSQL and Alembic checks passed |
 | VEC-01 | P0 | Execute pgvector semantic retrieval | environmental | pgvector regression passed |
-| LLM-01 | P0 | Verify gpt-6.2-sol compatibility (OpenAI primary) | environmental (no key) | configured, not executed |
+| LLM-01 | P0 | Verify gpt-6.2-sol compatibility (OpenAI primary) | live acceptance | provider compatibility verified; full live suite pending |
 | LLM-02 | P0 | First live LLM underwriting run with recorded evidence | environmental (no key) | configured, not executed |
 | LLM-03 | P1 | Live run with the Anthropic alternative; quality comparison | environmental (no key) | configured, not executed |
 | LLM-04 | P2 | Retire the direct HTTP providers | dependent on LLM-02, LLM-03 | open |
@@ -243,11 +243,11 @@ Known limitations and outstanding verification requirements are recorded in the 
 - **Description:** OpenAI is the primary provider (`LLM_PROVIDER=langchain_openai`, default model
   `gpt-6.2-sol`). OpenAI's model documentation lists `gpt-6.2-sol` with Chat Completions, function calling and
   structured outputs, as a reasoning model. CreditGuard omits `temperature` for it and uses
-  `max_completion_tokens` on the direct path. None of this has been exercised with a real key.
+  `max_completion_tokens` on the direct path. Live Responses API inference, strict structured output and tool calling have been verified.
 - **Affected files:** `creditguard/config.py`, `creditguard/llm.py`, `creditguard/lc_models.py`,
   `tests/live/test_live_llm.py`, `.env.example`
 - **Dependencies:** ENV-01, an `OPENAI_API_KEY` with access to the model
-- **Implementation status:** configured, not executed
+- **Implementation status:** provider compatibility verified; full live provider suite pending
 - **Acceptance criteria:**
   - `tests/live/test_live_llm.py` passes for `langchain_openai`
   - the recorded evidence shows `llm_provider=langchain_openai`, `llm_model=gpt-6.2-sol`, real token usage and
@@ -258,6 +258,8 @@ Known limitations and outstanding verification requirements are recorded in the 
   LIVE_LLM=1 LIVE_LLM_PROVIDERS=langchain_openai OPENAI_API_KEY=... python -m pytest -q -rs tests/live/test_live_llm.py
   ls docs/evidence/live-llm/
   ```
+
+Evidence: [LLM-01 verification results](evidence/llm-01/VERIFICATION_RESULTS.md).
 
 ### LLM-02: First live LLM underwriting run with recorded evidence
 - **Priority:** P0 (required for v1.0)
