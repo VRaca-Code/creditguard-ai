@@ -344,8 +344,11 @@ class CaseWorkflow:
 
     def initial(self, task, documents, *, thread_id=None, demo_fault=None, seed=None, organisation_id=None,
                 prepared_by=None, approval_present=False) -> tuple[str, dict]:
-        if demo_fault is not None and self.service.s.is_production:
-            raise PermissionError("fault injection is disabled in production")
+        from ..security.portfolio import enforce_portfolio_inputs
+
+        enforce_portfolio_inputs(self.service.s, task, documents, seed=seed)
+        if demo_fault is not None and not self.service.s.fault_injection_allowed:
+            raise PermissionError("fault injection is disabled in this environment")
         thread_id = thread_id or f"case-{uuid.uuid4().hex[:16]}"
         return thread_id, {
             "thread_id": thread_id, "run_id": f"RUN-{uuid.uuid4().hex[:8].upper()}", "task": task,

@@ -26,7 +26,13 @@ def principal_from_header(settings, verifier, authorization: str | None) -> Prin
         if not token:
             return None
         try:
-            return verifier.verify(token)
+            principal = verifier.verify(token)
+            if settings.portfolio_mode:
+                if principal.sub not in ("u-analyst", "u-auditor"):
+                    return None
+                if principal.org != "org-demo":
+                    return None
+            return principal
         except AuthError:
             return None
     if not settings.api_token:  # legacy development mode without a token

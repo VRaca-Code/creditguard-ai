@@ -166,8 +166,11 @@ class UnderwritingService:
     # -- stages 1-8 -----------------------------------------------------------------
     def assess(self, task: str, documents: list[dict], *, demo_fault: dict | None = None,
                seed: int | None = None, organisation_id: str | None = None, prepared_by: str | None = None) -> dict:
-        if demo_fault is not None and self.s.is_production:
-            raise PermissionError("fault injection is disabled in production")
+        from .security.portfolio import enforce_portfolio_inputs
+
+        enforce_portfolio_inputs(self.s, task, documents, seed=seed)
+        if demo_fault is not None and not self.s.fault_injection_allowed:
+            raise PermissionError("fault injection is disabled in this environment")
         run_id = f"RUN-{uuid.uuid4().hex[:8].upper()}"
         history, prev_id, retries, usage = [], None, 0, []
         version, context = 1, None

@@ -100,6 +100,7 @@ class Settings:
     checkpoint_database_url: str | None = None  # postgresql://... for CHECKPOINTER=postgres
     node_timeout_s: float = 300.0              # per LangGraph node (async nodes)
     # Identity (security/identity.py): legacy | demo | oidc; production requires oidc
+    portfolio_mode: bool = False
     auth_mode: str = "legacy"
     oidc_issuer: str = "http://localhost:8000/oidc"
     oidc_audience: str = "creditguard"
@@ -153,6 +154,7 @@ class Settings:
             checkpoint_path=os.environ.get("CHECKPOINT_PATH", "creditguard-checkpoints.sqlite3"),
             checkpoint_database_url=os.environ.get("CHECKPOINT_DATABASE_URL") or None,
             node_timeout_s=float(os.environ.get("NODE_TIMEOUT_S", "300")),
+            portfolio_mode=_bool("PORTFOLIO_MODE", False),
             auth_mode=os.environ.get("AUTH_MODE", "legacy").strip().lower(),
             oidc_issuer=os.environ.get("OIDC_ISSUER", "http://localhost:8000/oidc").rstrip("/"),
             oidc_audience=os.environ.get("OIDC_AUDIENCE", "creditguard"),
@@ -170,7 +172,22 @@ class Settings:
     def is_production(self) -> bool:
         return self.app_env == "production"
 
+    @property
+    def fault_injection_allowed(self) -> bool:
+        return not self.is_production and not self.portfolio_mode
+
     def validate(self) -> None:
+        if self.portfolio_mode:
+            if self.app_env != "staging":
+                raise ConfigError("PORTFOLIO_MODE requires APP_ENV=staging")
+            if self.auth_mode != "demo":
+                raise ConfigError("PORTFOLIO_MODE requires AUTH_MODE=demo")
+            if self.validator_mode != "not_performed":
+                raise ConfigError("PORTFOLIO_MODE requires VALIDATOR_MODE=not_performed")
+            if self.uaas_test_endpoint:
+                raise ConfigError("PORTFOLIO_MODE requires UAAS_TEST_ENDPOINT=false")
+            if self.orchestrator != "langgraph":
+                raise ConfigError("PORTFOLIO_MODE requires ORCHESTRATOR=langgraph")
         if self.app_env not in {"development", "staging", "production"}:
             raise ConfigError(f"APP_ENV must be development, staging or production, got {self.app_env!r}")
         if self.validator_mode not in VALIDATOR_MODES:

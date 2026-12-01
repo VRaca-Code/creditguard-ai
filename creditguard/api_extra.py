@@ -58,13 +58,21 @@ def extra_routes(settings, service, guard, org_of, metrics, verifier, demo_issue
             return JSONResponse({}, status_code=404)
         from .security.identity import DEMO_USERS
 
-        return JSONResponse([{"sub": k, "name": n, "org": o, "roles": r} for k, (n, o, r) in DEMO_USERS.items()])
+        return JSONResponse([{"sub": k, "name": n, "org": o, "roles": r} for k, (n, o, r) in DEMO_USERS.items()
+                             if not settings.portfolio_mode or k in {"u-analyst", "u-auditor"}])
 
     async def oidc_token(request):
         """Demo sign-in. A real deployment uses its identity provider; this route does not exist there."""
         if not demo_issuer or settings.is_production:
             return JSONResponse({}, status_code=404)
         b = await body_of(request)
+        if settings.portfolio_mode:
+            if b.get("user") not in ("u-analyst", "u-auditor"):
+                return JSONResponse(
+                    {"error": "Identity unavailable in portfolio mode"},
+                    status_code=403,
+                )
+
         from .security.identity import AuthError
 
         try:

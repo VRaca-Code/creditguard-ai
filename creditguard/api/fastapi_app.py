@@ -203,7 +203,10 @@ def create_app(settings: Settings | None = None):
     app.mount("/", legacy)
     from ..security.controls import RequestControls
 
-    wrapped = RequestControls(app, max_bytes=settings.max_request_bytes, per_minute=settings.rate_limit_per_minute,
+    from ..security.portfolio import PortfolioRoutes
+
+    controlled = PortfolioRoutes(app) if settings.portfolio_mode else app
+    wrapped = RequestControls(controlled, max_bytes=settings.max_request_bytes, per_minute=settings.rate_limit_per_minute,
                               metrics=legacy.state.metrics, router=legacy)
     wrapped.state, wrapped.fastapi = app.state, app
     return wrapped
