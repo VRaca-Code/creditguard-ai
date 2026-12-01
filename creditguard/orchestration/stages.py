@@ -89,7 +89,8 @@ def new_bundle(settings, state: dict) -> Bundle:
 
         remediation = Remediator(RemediationContext.model_validate(state["remediation_context"]))
     run = new_run(settings, state["task"], state["documents"], seed=state.get("seed"), fault=fault,
-                  approval_present=bool(state.get("approval_present")), remediation=remediation)
+                  approval_present=bool(state.get("approval_present")), remediation=remediation,
+                  portfolio_thread_id=state["thread_id"])
     b = Bundle(run=run, message=state["task"], key=bundle_key(state), store=durable_store(settings))
     if b.store is not None:
         b.store.start(b.key, state, organisation_id=state.get("organisation_id"))

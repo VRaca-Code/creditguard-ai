@@ -358,21 +358,58 @@ class CaseWorkflow:
             "report_ids": [], "remediations": [], "report_id": None,
         }
 
-    async def start(self, task, documents, **kw) -> dict:
+    def prepare_execution(self, task, documents, **kw):
         thread_id, init = self.initial(task, documents, **kw)
+        settings = self.service.s
+        if settings.portfolio_mode:
+            from ..db import open_database
+            from ..persistence.portfolio_quotas import PortfolioQuotaStore
+
+            store = PortfolioQuotaStore(open_database(settings.db_path))
+            store.admit(
+                thread_id,
+                daily_limit=settings.portfolio_daily_limit,
+                concurrent_limit=settings.portfolio_concurrent_limit,
+            )
+        return thread_id, init
+
+    def finish_execution(self, thread_id):
+        if self.service.s.portfolio_mode:
+            from ..db import open_database
+            from ..persistence.portfolio_quotas import PortfolioQuotaStore
+
+            PortfolioQuotaStore(
+                open_database(self.service.s.db_path)
+            ).finish(thread_id)
+
+    async def start(self, task, documents, **kw) -> dict:
+        thread_id, init = self.prepare_execution(task, documents, **kw)
         await self.graph.ainvoke(init, self.config(thread_id), durability="sync")
-        return await self.status(thread_id)
+        result = await self.status(thread_id)
+        self.finish_execution(thread_id)
+        return result
 
     async def stream(self, task, documents, **kw):
-        """Yield JSON-safe execution events while the workflow runs, then the final status."""
-        thread_id, init = self.initial(task, documents, **kw)
+        """Admit an execution before running its event stream."""
+        prepared = self.prepare_execution(task, documents, **kw)
+        async for event in self.stream_prepared(prepared):
+            yield event
+
+    async def stream_prepared(self, prepared):
+        thread_id, init = prepared
         yield {"type": "started", "thread_id": thread_id}
-        async for mode, chunk in self.graph.astream(init, self.config(thread_id), stream_mode=["updates", "custom"],
-                                                    durability="sync"):
+        async for mode, chunk in self.graph.astream(
+            init, self.config(thread_id),
+            stream_mode=["updates", "custom"], durability="sync"
+        ):
             yield _event(mode, chunk)
-        yield {"type": "status", **(await self.status(thread_id))}
+        result = await self.status(thread_id)
+        self.finish_execution(thread_id)
+        yield {"type": "status", **result}
 
     async def resume(self, thread_id: str, answer: dict) -> dict:
+        if self.service.s.portfolio_mode:
+            raise PermissionError("Review is unavailable in portfolio mode")
         from langgraph.types import Command
 
         snap = await self.graph.aget_state(self.config(thread_id))
@@ -383,6 +420,8 @@ class CaseWorkflow:
 
     async def recover(self, thread_id: str) -> dict:
         """Continue a run that stopped on an error or a crash, from its last checkpoint."""
+        if self.service.s.portfolio_mode:
+            raise PermissionError("Recovery is unavailable in portfolio mode")
         await self.graph.ainvoke(None, self.config(thread_id), durability="sync")
         return await self.status(thread_id)
 

@@ -16,9 +16,12 @@ def error_body(message: str, code: str, correlation_id: str | None = None, detai
 def map_exception(exc: BaseException) -> tuple[int, str, str]:
     """(status, code, message) for the exceptions the use cases raise. Anything else is a 500 without details."""
     from ..llm import LLMError
+    from ..persistence.portfolio_quotas import PortfolioQuotaExceeded
     from ..persistence.workflow_state import WorkflowCancelled, WorkflowConflict
     from ..service import ReviewError
 
+    if isinstance(exc, PortfolioQuotaExceeded):
+        return 429, "portfolio_quota_exceeded", str(exc)
     if isinstance(exc, Unauthenticated):
         return 401, "unauthenticated", str(exc)
     if isinstance(exc, Forbidden):

@@ -358,6 +358,12 @@ class LLMClient:
     seed: int | None = None
     usage: Usage = field(default_factory=Usage)
     truncated: bool = False
+    request_guard: object | None = None
+    max_output_tokens: int | None = None
+
+    def reserve_request(self):
+        if self.request_guard is not None:
+            self.request_guard()
 
     @property
     def is_model(self) -> bool:
@@ -366,6 +372,7 @@ class LLMClient:
     def call(self, agent: str, purpose: str, payload: dict) -> dict:
         """One JSON answer. Invalid JSON is retried once; every API call gets its own llm.call event."""
         if not self.is_model:
+            self.reserve_request()
             res = self.provider.complete(purpose, payload, seed=self.seed)
             self.trace.emit("llm.call", agent)
             self.usage.add(res.prompt_tokens, res.completion_tokens)
@@ -373,6 +380,7 @@ class LLMClient:
         user = payload.get("_prompt") or json.dumps(payload, default=str)
         if hasattr(self.provider, "structured"):
             # LangChain structured output: the reply is parsed into a Pydantic model, never scraped from text
+            self.reserve_request()
             data, p, c = self.provider.structured(purpose, PROMPTS[purpose], user, seed=self.seed)
             self.trace.emit("llm.call", agent)
             self.usage.add(p, c)
@@ -391,6 +399,9 @@ class LLMClient:
         raise LLMError(f"the model did not return valid JSON for {purpose}", 503)
 
     def step(self, agent: str, system: str, turns: list[dict], tools: list[dict], max_tokens: int = 1024) -> StepResult:
+        if self.max_output_tokens is not None:
+            max_tokens = min(max_tokens, self.max_output_tokens)
+        self.reserve_request()
         res = self.provider.step(system, turns, tools, seed=self.seed, max_tokens=max_tokens)
         self.trace.emit("llm.call", agent)
         self.usage.add(res.prompt_tokens, res.completion_tokens)

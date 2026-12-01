@@ -13,6 +13,18 @@ import time
 
 # SQLite equivalents of the normalised tables in sql/0001_core.sql (development store only)
 SQLITE_DDL = """
+CREATE TABLE IF NOT EXISTS portfolio_executions (
+    thread_id TEXT PRIMARY KEY NOT NULL,
+    utc_day TEXT NOT NULL,
+    started_at REAL NOT NULL,
+    finished_at REAL,
+    llm_attempts INTEGER NOT NULL DEFAULT 0,
+    CHECK (llm_attempts >= 0),
+    CHECK (finished_at IS NULL OR finished_at >= started_at)
+);
+CREATE INDEX IF NOT EXISTS portfolio_executions_day
+    ON portfolio_executions (utc_day);
+
 CREATE TABLE IF NOT EXISTS credit_cases (organisation_id TEXT NOT NULL, case_id TEXT NOT NULL, company TEXT,
   period TEXT, currency TEXT, latest_report_id TEXT, created_at REAL NOT NULL, updated_at REAL NOT NULL,
   PRIMARY KEY (organisation_id, case_id));

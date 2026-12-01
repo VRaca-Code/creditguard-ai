@@ -20,6 +20,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from ..config import Settings
+from ..persistence.portfolio_quotas import PortfolioQuotaExceeded
 from . import schemas, usecases
 from .errors import error_body, map_exception, validation_details
 from .security import Forbidden, Unauthenticated, authorise, principal_from_header
@@ -73,6 +74,7 @@ def create_app(settings: Settings | None = None):
         return JSONResponse(error_body("The request is not valid.", "validation_error", cid(request),
                                        validation_details(exc.errors())), status_code=422)
 
+    @app.exception_handler(PortfolioQuotaExceeded)
     @app.exception_handler(KeyError)
     @app.exception_handler(Unauthenticated)
     @app.exception_handler(Forbidden)
@@ -160,7 +162,8 @@ def create_app(settings: Settings | None = None):
         wf = await workflow()
         docs = [d.model_dump() for d in body.documents]
         if stream:
-            return StreamingResponse(workflow_events(wf.stream(body.task, docs, **kw)), media_type="text/event-stream",
+            prepared = wf.prepare_execution(body.task, docs, **kw)
+            return StreamingResponse(workflow_events(wf.stream_prepared(prepared)), media_type="text/event-stream",
                                      headers={"cache-control": "no-store", "x-accel-buffering": "no"})
         return await wf.start(body.task, docs, **kw)
 

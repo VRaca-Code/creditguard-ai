@@ -214,3 +214,18 @@ reviews.append_constraint(CheckConstraint(
 workflow_runs.append_constraint(CheckConstraint(
     "status IN ('running', 'completed', 'failed', 'cancelled')"
 ))
+
+
+# Persistent public portfolio admission and model request accounting.
+portfolio_executions = Table(
+    "portfolio_executions", metadata,
+    Column("thread_id", Text, primary_key=True),
+    Column("utc_day", Text, nullable=False),
+    Column("started_at", Float, nullable=False),
+    Column("finished_at", Float),
+    Column("llm_attempts", Integer, nullable=False, server_default="0"),
+    CheckConstraint("llm_attempts >= 0"),
+    CheckConstraint("finished_at IS NULL OR finished_at >= started_at"),
+)
+
+Index("portfolio_executions_day", portfolio_executions.c.utc_day)

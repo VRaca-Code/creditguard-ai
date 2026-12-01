@@ -101,6 +101,10 @@ class Settings:
     node_timeout_s: float = 300.0              # per LangGraph node (async nodes)
     # Identity (security/identity.py): legacy | demo | oidc; production requires oidc
     portfolio_mode: bool = False
+    portfolio_daily_limit: int = 20
+    portfolio_concurrent_limit: int = 1
+    portfolio_llm_attempt_limit: int = 12
+    portfolio_max_output_tokens: int = 4096
     auth_mode: str = "legacy"
     oidc_issuer: str = "http://localhost:8000/oidc"
     oidc_audience: str = "creditguard"
@@ -155,6 +159,10 @@ class Settings:
             checkpoint_database_url=os.environ.get("CHECKPOINT_DATABASE_URL") or None,
             node_timeout_s=float(os.environ.get("NODE_TIMEOUT_S", "300")),
             portfolio_mode=_bool("PORTFOLIO_MODE", False),
+            portfolio_daily_limit=int(os.getenv("PORTFOLIO_DAILY_LIMIT", "20")),
+            portfolio_concurrent_limit=int(os.getenv("PORTFOLIO_CONCURRENT_LIMIT", "1")),
+            portfolio_llm_attempt_limit=int(os.getenv("PORTFOLIO_LLM_ATTEMPT_LIMIT", "12")),
+            portfolio_max_output_tokens=int(os.getenv("PORTFOLIO_MAX_OUTPUT_TOKENS", "4096")),
             auth_mode=os.environ.get("AUTH_MODE", "legacy").strip().lower(),
             oidc_issuer=os.environ.get("OIDC_ISSUER", "http://localhost:8000/oidc").rstrip("/"),
             oidc_audience=os.environ.get("OIDC_AUDIENCE", "creditguard"),
@@ -178,6 +186,15 @@ class Settings:
 
     def validate(self) -> None:
         if self.portfolio_mode:
+            for name in (
+                "portfolio_daily_limit",
+                "portfolio_concurrent_limit",
+                "portfolio_llm_attempt_limit",
+                "portfolio_max_output_tokens",
+            ):
+                value = getattr(self, name)
+                if type(value) is not int or value < 1:
+                    raise ConfigError(f"{name} must be a positive integer")
             if self.app_env != "staging":
                 raise ConfigError("PORTFOLIO_MODE requires APP_ENV=staging")
             if self.auth_mode != "demo":
@@ -188,6 +205,13 @@ class Settings:
                 raise ConfigError("PORTFOLIO_MODE requires UAAS_TEST_ENDPOINT=false")
             if self.orchestrator != "langgraph":
                 raise ConfigError("PORTFOLIO_MODE requires ORCHESTRATOR=langgraph")
+            if self.embedding_provider != "hashing":
+                raise ConfigError("PORTFOLIO_MODE requires EMBEDDING_PROVIDER=hashing")
+            if self.llm_provider not in ("deterministic", "langchain_openai"):
+                raise ConfigError("PORTFOLIO_MODE requires an approved LLM provider")
+            if not self.durable_workflow:
+                raise ConfigError("PORTFOLIO_MODE requires durable workflow persistence")
+
         if self.app_env not in {"development", "staging", "production"}:
             raise ConfigError(f"APP_ENV must be development, staging or production, got {self.app_env!r}")
         if self.validator_mode not in VALIDATOR_MODES:
