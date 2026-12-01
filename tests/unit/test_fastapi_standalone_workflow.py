@@ -1,5 +1,10 @@
 """Offline HTTP acceptance for standalone LangGraph review and exports."""
 import json
+import os
+
+import pytest
+
+from creditguard.orchestration import langgraph_available
 
 from fastapi.testclient import TestClient
 
@@ -10,6 +15,11 @@ from creditguard.validation.package import payload_sha256
 
 
 def test_standalone_review_and_exports(tmp_path):
+    if not langgraph_available():
+        if os.environ.get("CREDITGUARD_REQUIRE_LANGGRAPH") == "1":
+            pytest.fail("LangGraph is required but unavailable")
+        pytest.skip("Optional LangGraph dependencies unavailable")
+
     s = settings(
         tmp_path,
         validator_mode="not_performed",
