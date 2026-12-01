@@ -49,7 +49,9 @@ def new_run(settings: Settings, message: str, documents: list[dict], *, approval
         seed=seed,
         loop_limit=settings.loop_limit_per_tool * 4,
     )
-    provider = build_provider(settings.llm_provider, settings.llm_model, settings.llm_temperature)
+    provider = build_provider(settings.llm_provider, settings.llm_model, settings.llm_temperature,
+                              timeout=settings.llm_timeout_s,
+                              reasoning_effort=settings.llm_reasoning_effort)
     llm = LLMClient(provider, trace, seed=seed)
     registry = PolicyRegistry(settings.db_path)
     if settings.seed_demo_policy:

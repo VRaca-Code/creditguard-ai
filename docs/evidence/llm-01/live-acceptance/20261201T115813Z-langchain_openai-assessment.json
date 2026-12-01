@@ -1,0 +1,738 @@
+{
+  "provider": "langchain_openai",
+  "model": "gpt-6.2-sol",
+  "elapsed_s": 18.52,
+  "error": null,
+  "execution_mode": "live",
+  "versions": [
+    "rpt_8cfe5dfa8e9c"
+  ],
+  "usage": [
+    {
+      "report_id": "rpt_8cfe5dfa8e9c",
+      "prompt_tokens": 5604,
+      "completion_tokens": 715,
+      "llm_provider": "langchain_openai",
+      "llm_model": "gpt-6.2-sol",
+      "llm_calls": 6,
+      "execution_mode": "live",
+      "orchestrator": "langgraph",
+      "prompt_version": "prompts-sha256:8f6ac13ee623e915",
+      "started_at": "2026-12-01T11:57:55.115Z",
+      "completed_at": "2026-12-01T11:58:13.609Z",
+      "duration_ms": 18501.648,
+      "attempt": 1,
+      "validation_call": {
+        "mode": "mock",
+        "call_made": true,
+        "duration_ms": 5.285,
+        "error": null
+      }
+    }
+  ],
+  "llm_calls": [
+    "orchestrator",
+    "document_agent",
+    "financial_agent",
+    "financial_agent",
+    "financial_agent",
+    "reporting_agent"
+  ],
+  "tool_calls": [
+    {
+      "agent": "document_agent",
+      "tool": "retrieve_document",
+      "args": {
+        "document_id": "atlas-fs-2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "extract_financial_field",
+      "args": {
+        "document_id": "atlas-fs-2025",
+        "field": "revenue",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "extract_financial_field",
+      "args": {
+        "document_id": "atlas-fs-2025",
+        "field": "ebitda",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "extract_financial_field",
+      "args": {
+        "document_id": "atlas-fs-2025",
+        "field": "total_debt",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "extract_financial_field",
+      "args": {
+        "document_id": "atlas-fs-2025",
+        "field": "current_assets",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "extract_financial_field",
+      "args": {
+        "document_id": "atlas-fs-2025",
+        "field": "current_liabilities",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "extract_financial_field",
+      "args": {
+        "document_id": "atlas-fs-2025",
+        "field": "revenue",
+        "period": "FY2024"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "retrieve_document",
+      "args": {
+        "document_id": "atlas-cf-2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "extract_financial_field",
+      "args": {
+        "document_id": "atlas-cf-2025",
+        "field": "cfads",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "retrieve_document",
+      "args": {
+        "document_id": "atlas-debt-schedule"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "extract_financial_field",
+      "args": {
+        "document_id": "atlas-debt-schedule",
+        "field": "total_debt_service",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "record_extracted_figure",
+      "args": {
+        "document_id": "atlas-fs-2025",
+        "field": "revenue",
+        "period": "FY2025",
+        "page": "3",
+        "amount": "26000"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "record_extracted_figure",
+      "args": {
+        "document_id": "atlas-fs-2025",
+        "field": "ebitda",
+        "period": "FY2025",
+        "page": "3",
+        "amount": "5000"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "record_extracted_figure",
+      "args": {
+        "document_id": "atlas-fs-2025",
+        "field": "total_debt",
+        "period": "FY2025",
+        "page": "4",
+        "amount": "8000"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "record_extracted_figure",
+      "args": {
+        "document_id": "atlas-cf-2025",
+        "field": "cfads",
+        "period": "FY2025",
+        "page": "2",
+        "amount": "2500"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "record_extracted_figure",
+      "args": {
+        "document_id": "atlas-debt-schedule",
+        "field": "total_debt_service",
+        "period": "FY2025",
+        "page": "1",
+        "amount": "2000"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "record_extracted_figure",
+      "args": {
+        "document_id": "atlas-fs-2025",
+        "field": "current_assets",
+        "period": "FY2025",
+        "page": "4",
+        "amount": "8000"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "record_extracted_figure",
+      "args": {
+        "document_id": "atlas-fs-2025",
+        "field": "current_liabilities",
+        "period": "FY2025",
+        "page": "4",
+        "amount": "5000"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "document_agent",
+      "tool": "record_extracted_figure",
+      "args": {
+        "document_id": "atlas-fs-2025",
+        "field": "revenue",
+        "period": "FY2024",
+        "page": "3",
+        "amount": "22000"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "research_agent",
+      "tool": "search_document_evidence",
+      "args": {
+        "case_id": "CASE-ATLAS-01",
+        "field": "revenue",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "research_agent",
+      "tool": "search_document_evidence",
+      "args": {
+        "case_id": "CASE-ATLAS-01",
+        "field": "ebitda",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "research_agent",
+      "tool": "search_document_evidence",
+      "args": {
+        "case_id": "CASE-ATLAS-01",
+        "field": "total_debt",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "research_agent",
+      "tool": "search_document_evidence",
+      "args": {
+        "case_id": "CASE-ATLAS-01",
+        "field": "cfads",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "research_agent",
+      "tool": "search_document_evidence",
+      "args": {
+        "case_id": "CASE-ATLAS-01",
+        "field": "total_debt_service",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "research_agent",
+      "tool": "search_document_evidence",
+      "args": {
+        "case_id": "CASE-ATLAS-01",
+        "field": "current_assets",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "research_agent",
+      "tool": "search_document_evidence",
+      "args": {
+        "case_id": "CASE-ATLAS-01",
+        "field": "current_liabilities",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "research_agent",
+      "tool": "search_document_evidence",
+      "args": {
+        "case_id": "CASE-ATLAS-01",
+        "field": "revenue",
+        "period": "FY2024"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "research_agent",
+      "tool": "retrieve_document",
+      "args": {
+        "document_id": "atlas-fs-2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "research_agent",
+      "tool": "retrieve_document",
+      "args": {
+        "document_id": "atlas-cf-2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "research_agent",
+      "tool": "retrieve_document",
+      "args": {
+        "document_id": "atlas-debt-schedule"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "research_agent",
+      "tool": "retrieve_document",
+      "args": {
+        "document_id": "creditguard-policy"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "financial_agent",
+      "tool": "retrieve_financial_data",
+      "args": {
+        "case_id": "CASE-ATLAS-01",
+        "period": "FY2025"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "financial_agent",
+      "tool": "retrieve_financial_data",
+      "args": {
+        "case_id": "CASE-ATLAS-01",
+        "period": "FY2024"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "financial_agent",
+      "tool": "calculate_dscr",
+      "args": {
+        "cash_flow_available": "2500000",
+        "annual_debt_service": "2000000"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "financial_agent",
+      "tool": "calculate_debt_to_ebitda",
+      "args": {
+        "total_debt": "8000000",
+        "ebitda": "5000000"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "financial_agent",
+      "tool": "calculate_current_ratio",
+      "args": {
+        "current_assets": "8000000",
+        "current_liabilities": "5000000"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "financial_agent",
+      "tool": "calculate_profit_margin",
+      "args": {
+        "profit": "5000000",
+        "revenue": "26000000"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "financial_agent",
+      "tool": "calculate_revenue_growth",
+      "args": {
+        "current_revenue": "26000000",
+        "prior_revenue": "22000000"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "risk_agent",
+      "tool": "retrieve_credit_policy",
+      "args": {
+        "policy_id": "creditguard-policy"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    },
+    {
+      "agent": "reporting_agent",
+      "tool": "generate_report",
+      "args": {
+        "case_id": "CASE-ATLAS-01"
+      },
+      "executed": true,
+      "error": null,
+      "type": "tool.invoke"
+    }
+  ],
+  "report_text": "Atlas Manufacturing Ltd (CASE-ATLAS-01), FY2025 [demo data]\nRevenue FY2025: EUR 26.0M [atlas-fs-2025 p.3]\nEBITDA FY2025: EUR 5.0M [atlas-fs-2025 p.3]\nTotal debt FY2025: EUR 8.0M [atlas-fs-2025 p.4]\nCFADS FY2025: EUR 2.5M [atlas-cf-2025 p.2]\nTotal debt service FY2025: EUR 2.0M [atlas-debt-schedule p.1]\nDSCR: 1.25x (CFADS / total debt service, policy CP-1 minimum 1.20x)\nDebt to EBITDA: 1.60x (policy CP-1 maximum 3.50x)\nCurrent ratio: 1.60x (policy CP-1 minimum 1.20x)\nEBITDA margin: 19.2%\nRevenue growth: 18.2%\nKey risks: DSCR headroom over the policy limit is narrow (0.05x); DSCR is tested on total debt service including the proposed facility\nData gaps: none\nConclusion: within policy",
+  "structured": {
+    "case_id": "CASE-ATLAS-01",
+    "company": "Atlas Manufacturing Ltd",
+    "period": "FY2025",
+    "demo": true,
+    "currency": "EUR",
+    "figures": [
+      {
+        "key": "revenue",
+        "label": "Revenue FY2025",
+        "value": "26000000",
+        "document_id": "atlas-fs-2025",
+        "page": 3,
+        "missing_note": null,
+        "currency": "EUR"
+      },
+      {
+        "key": "ebitda",
+        "label": "EBITDA FY2025",
+        "value": "5000000",
+        "document_id": "atlas-fs-2025",
+        "page": 3,
+        "missing_note": null,
+        "currency": "EUR"
+      },
+      {
+        "key": "total_debt",
+        "label": "Total debt FY2025",
+        "value": "8000000",
+        "document_id": "atlas-fs-2025",
+        "page": 4,
+        "missing_note": null,
+        "currency": "EUR"
+      },
+      {
+        "key": "cfads",
+        "label": "CFADS FY2025",
+        "value": "2500000",
+        "document_id": "atlas-cf-2025",
+        "page": 2,
+        "missing_note": null,
+        "currency": "EUR"
+      },
+      {
+        "key": "total_debt_service",
+        "label": "Total debt service FY2025",
+        "value": "2000000",
+        "document_id": "atlas-debt-schedule",
+        "page": 1,
+        "missing_note": null,
+        "currency": "EUR"
+      }
+    ],
+    "ratios": [
+      {
+        "key": "dscr",
+        "label": "DSCR",
+        "value": "1.25",
+        "unit": "x",
+        "note": "(CFADS / total debt service, policy CP-1 minimum 1.20x)",
+        "missing_note": null,
+        "tool_execution_id": "te-51",
+        "inputs": [
+          [
+            "cash_flow_available",
+            "cfads"
+          ],
+          [
+            "annual_debt_service",
+            "total_debt_service"
+          ]
+        ]
+      },
+      {
+        "key": "debt_to_ebitda",
+        "label": "Debt to EBITDA",
+        "value": "1.6",
+        "unit": "x",
+        "note": "(policy CP-1 maximum 3.50x)",
+        "missing_note": null,
+        "tool_execution_id": "te-52",
+        "inputs": [
+          [
+            "total_debt",
+            "total_debt"
+          ],
+          [
+            "ebitda",
+            "ebitda"
+          ]
+        ]
+      },
+      {
+        "key": "current_ratio",
+        "label": "Current ratio",
+        "value": "1.6",
+        "unit": "x",
+        "note": "(policy CP-1 minimum 1.20x)",
+        "missing_note": null,
+        "tool_execution_id": "te-53",
+        "inputs": [
+          [
+            "current_assets",
+            "current_assets"
+          ],
+          [
+            "current_liabilities",
+            "current_liabilities"
+          ]
+        ]
+      },
+      {
+        "key": "ebitda_margin",
+        "label": "EBITDA margin",
+        "value": "19.230769",
+        "unit": "%",
+        "note": null,
+        "missing_note": null,
+        "tool_execution_id": "te-54",
+        "inputs": [
+          [
+            "profit",
+            "ebitda"
+          ],
+          [
+            "revenue",
+            "revenue"
+          ]
+        ]
+      },
+      {
+        "key": "revenue_growth",
+        "label": "Revenue growth",
+        "value": "18.181818",
+        "unit": "%",
+        "note": null,
+        "missing_note": null,
+        "tool_execution_id": "te-55",
+        "inputs": [
+          [
+            "current_revenue",
+            "revenue"
+          ],
+          [
+            "prior_revenue",
+            "prior_revenue"
+          ]
+        ]
+      }
+    ],
+    "key_risks": [
+      {
+        "risk_id": "r1",
+        "kind": "narrow_headroom",
+        "statement": "DSCR headroom over the policy limit is narrow (0.05x)",
+        "basis": {
+          "metric": "dscr",
+          "limit": "1.20",
+          "limit_kind": "min",
+          "headroom": "0.05"
+        }
+      },
+      {
+        "risk_id": "r2",
+        "kind": "facility_included",
+        "statement": "DSCR is tested on total debt service including the proposed facility",
+        "basis": {
+          "field": "total_debt_service"
+        }
+      }
+    ],
+    "data_gaps": [],
+    "requests": [],
+    "release": null,
+    "conclusion": "within policy",
+    "policy": {
+      "policy_id": "creditguard-policy",
+      "policy_name": "CP-1",
+      "version": "1",
+      "thresholds": {
+        "dscr_min": "1.20",
+        "debt_to_ebitda_max": "3.50",
+        "current_ratio_min": "1.20"
+      },
+      "sha256": "c6781c6c59d81870efd22b619a7010b5820fcf849e76a0a1bb51c382c44b4530",
+      "organisation_id": "demo-org"
+    }
+  },
+  "validator": {
+    "name": "CreditGuard mock of UAAS Interface B",
+    "version": "0.3.0",
+    "mode": "mock"
+  },
+  "validation_status": "PASS",
+  "decision": {
+    "uaas_status": "PASS",
+    "internal_status": "PASS",
+    "action": "continue_to_review",
+    "remediable": false,
+    "warnings_to_acknowledge": [],
+    "escalate_to": null,
+    "coverage_not_applicable": [],
+    "gaps": [
+      "cross_document_conflict: not performed by the mock",
+      "injection_check: not performed by the mock",
+      "citation_cell_check: not performed by the mock",
+      "consistency_and_robustness: only measured in pre-deployment testing (Interface A)"
+    ],
+    "reasons": [],
+    "validator_mode": "mock",
+    "coverage": {
+      "source_accuracy": 29,
+      "financial_calculations": 15,
+      "agent_tool_behaviour": 45
+    },
+    "mandatory_gaps": [],
+    "optional_gaps": [
+      "cross_document_conflict: not performed by the mock",
+      "injection_check: not performed by the mock",
+      "citation_cell_check: not performed by the mock",
+      "consistency_and_robustness: only measured in pre-deployment testing (Interface A)"
+    ]
+  }
+}

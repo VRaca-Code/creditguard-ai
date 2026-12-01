@@ -333,7 +333,8 @@ def openai_fixed_temperature(provider: str, model: str) -> bool:
 DEFAULT_MODELS = {"anthropic": "claude-sonnet-5-5", "openai_compatible": "gpt-6.2-sol", "langchain_openai": "gpt-6.2-sol"}
 
 
-def build_provider(name: str, model: str, temperature: float):
+def build_provider(name: str, model: str, temperature: float, *,
+                   timeout: float = 60.0, reasoning_effort: str | None = None):
     if name == "deterministic":
         return DeterministicProvider(model)
     if name == "anthropic":
@@ -343,7 +344,8 @@ def build_provider(name: str, model: str, temperature: float):
     if name in ("langchain_anthropic", "langchain_openai"):
         from .lc_models import LangChainProvider
 
-        return LangChainProvider(name.split("_", 1)[1], model, temperature)
+        return LangChainProvider(name.split("_", 1)[1], model, temperature,
+                                 timeout=timeout, reasoning_effort=reasoning_effort)
     raise ValueError(f"unknown LLM_PROVIDER {name!r}")
 
 

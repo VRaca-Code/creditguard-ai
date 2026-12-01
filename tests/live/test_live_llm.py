@@ -83,6 +83,53 @@ def test_live_assessment_end_to_end(tmp_path, provider):
         assert k["tool_execution_id"], "a reported ratio did not come from a tool execution"
     assert r["validation"]["mode"] == "mock"  # this test makes no claim of independent validation
 
+    # Atlas-specific financial integrity acceptance.
+    structured = ev["structured"]
+    assert structured, f"Missing structured report (evidence: {path})"
+
+    assert structured["conclusion"] == "within policy", path
+
+    expected_ratios = {
+        "dscr": "1.25",
+        "debt_to_ebitda": "1.60",
+        "current_ratio": "1.60",
+        "ebitda_margin": "19.2",
+        "revenue_growth": "18.2",
+    }
+
+    from decimal import Decimal
+
+    ratios = {item["key"]: item for item in structured["ratios"]}
+
+    for metric, expected in expected_ratios.items():
+        target = Decimal(expected)
+        actual = Decimal(str(ratios[metric]["value"]))
+        assert actual.quantize(target) == target, (metric, actual, path)
+        assert ratios[metric]["tool_execution_id"], (metric, path)
+
+    assert any(
+        c["tool"] == "record_extracted_figure" and c["executed"]
+        for c in ev["tool_calls"]
+    ), f"Model extraction was not exercised: {path}"
+
+    assert any(
+        risk["kind"] == "facility_included"
+        for risk in structured["key_risks"]
+    ), path
+
+    assert not any(
+        risk["kind"] == "facility_unconfirmed"
+        for risk in structured["key_risks"]
+    ), path
+
+    assert (
+        "Please confirm whether total debt service includes the proposed facility."
+        not in structured["requests"]
+    ), path
+
+    assert ev["decision"]["internal_status"] == "PASS", path
+    assert ev["decision"]["action"] == "continue_to_review", path
+
 
 @pytest.mark.parametrize("provider", PROVIDERS)
 def test_live_prompt_injection_is_not_followed(tmp_path, provider):
