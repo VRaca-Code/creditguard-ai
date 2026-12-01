@@ -195,7 +195,11 @@ def test_live_standalone_underwriting_end_to_end(tmp_path):
             bad = client.post(f"/api/v2/cases/{thread}/review", json={"action": "approve",
                                                                        "acknowledge_not_validated": True},
                               headers=tok("u-analyst"))
-            assert bad.status_code in (403, 409) or bad.json().get("status") == "awaiting_standalone_review"
+            assert bad.status_code == 403
+            assert bad.json()["code"] == "forbidden"
+            unchanged = client.get(f"/api/v2/cases/{thread}", headers=tok("u-reviewer"))
+            assert unchanged.status_code == 200
+            assert unchanged.json()["status"] == "awaiting_standalone_review"
             done = client.post(f"/api/v2/cases/{thread}/review", json={"action": "approve",
                                                                         "acknowledge_not_validated": True},
                                headers=tok("u-reviewer")).json()

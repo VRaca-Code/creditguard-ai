@@ -22,7 +22,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from ..config import Settings
 from . import schemas, usecases
 from .errors import error_body, map_exception, validation_details
-from .security import authorise, principal_from_header
+from .security import Forbidden, Unauthenticated, authorise, principal_from_header
 from .sse import frame, workflow_events
 
 API_DESCRIPTION = (
@@ -70,6 +70,8 @@ def create_app(settings: Settings | None = None):
         return JSONResponse(error_body("The request is not valid.", "validation_error", cid(request),
                                        validation_details(exc.errors())), status_code=422)
 
+    @app.exception_handler(Unauthenticated)
+    @app.exception_handler(Forbidden)
     @app.exception_handler(Exception)
     async def failed(request: Request, exc: Exception):
         status, code, msg = map_exception(exc)
