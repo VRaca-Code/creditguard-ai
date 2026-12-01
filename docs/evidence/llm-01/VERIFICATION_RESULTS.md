@@ -152,3 +152,22 @@ Latest corrections require GitHub CI and post-merge verification.
 Independent validation: NOT_PERFORMED.
 UAAS integration remains deferred.
 Full standalone live PostgreSQL underwriting remains LLM-02.
+
+
+## Final GitHub acceptance - 2026-12-01
+
+Status: ACCEPTED ON MAIN.
+
+- Final implementation and evidence commit: `b615bc0`.
+- CI runs #22 and #23: all 18 checks passed.
+- PostgreSQL regression: 583 passed, 1 skipped, 1 warning.
+- Pull request #2 merged at `0a9ff6b`.
+- Post-merge CI #24 passed.
+- Original v0.9.0 baseline tag preserved.
+- Earlier pending acceptance statements are historical.
+- Full standalone live underwriting subsequently passed LLM-02.
+
+Independent validation: NOT_PERFORMED.
+UAAS remains deferred by design.
+
+See [LLM-02 acceptance](../llm-02/ACCEPTANCE_RESULTS.md).

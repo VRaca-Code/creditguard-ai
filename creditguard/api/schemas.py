@@ -15,8 +15,23 @@ class Strict(BaseModel):
 
 
 class DocumentIn(Strict):
+    # Preserve source document text for evidence and policy hash integrity.
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=False)
+
     id: str = Field(min_length=1, max_length=200, pattern=r"^[A-Za-z0-9._:-]+$")
     text: str = Field(min_length=1, max_length=2_000_000)
+
+    @field_validator("id", mode="before")
+    @classmethod
+    def normalize_id(cls, v):
+        return v.strip() if isinstance(v, str) else v
+
+    @field_validator("text")
+    @classmethod
+    def preserve_document_text(cls, v):
+        if not v.strip():
+            raise ValueError("document text must not be blank")
+        return v
 
 
 class DemoFault(Strict):

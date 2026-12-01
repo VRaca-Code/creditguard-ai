@@ -19,7 +19,7 @@ Priorities:
 No item here involves UAAS validation. UAAS remains deferred by design (`VALIDATOR_MODE=not_performed`).
 
 
-## GitHub verification update - 2026-11-30
+## GitHub verification update - 2026-12-01
 
 CI runs #11 and #12 passed all nine jobs at commit `9ab0004`.
 The integrated stack executed successfully with the deterministic
@@ -33,11 +33,19 @@ context. Updated implementation statuses reflect subsequent
 GitHub verification.
 
 A passed test suite does not establish production readiness.
-Full recovery assurance, live LLM execution and remaining
-security requirements are still outstanding.
+Live standalone underwriting has passed. Full recovery assurance
+and remaining security requirements are still outstanding.
 
-M0 remains pending successful CI on main after PR #1 is merged.
+M0 is accepted on main (PR #1, commit `71632aa`, CI #17).
+LLM-01 is accepted on main (PR #2, commit `0a9ff6b`, CI #24).
+LLM-02 passed live workflow #4 at commit `6a3ef0f`; repository
+finalization and merge remain pending.
 M1 remains open. UAAS validation remains deferred by design.
+
+Evidence: [LLM-02 acceptance results](evidence/llm-02/ACCEPTANCE_RESULTS.md).
+
+The next delivery objective is a restricted synthetic-data public
+portfolio demonstration, not production banking deployment.
 
 ## Milestones
 
@@ -61,8 +69,8 @@ M1 remains open. UAAS validation remains deferred by design.
 | API-01 | P0 | Execute the FastAPI application | environmental | integrated execution passed |
 | DB-01 | P0 | Execute SQLAlchemy models and Alembic migrations with psycopg | environmental | PostgreSQL and Alembic checks passed |
 | VEC-01 | P0 | Execute pgvector semantic retrieval | environmental | pgvector regression passed |
-| LLM-01 | P0 | Verify gpt-6.2-sol compatibility (OpenAI primary) | live acceptance | technical acceptance passed; GitHub acceptance pending |
-| LLM-02 | P0 | First live LLM underwriting run with recorded evidence | environmental (no key) | configured, not executed |
+| LLM-01 | P0 | Verify gpt-6.2-sol compatibility (OpenAI primary) | live acceptance | accepted on main |
+| LLM-02 | P0 | First live LLM underwriting run with recorded evidence | repository finalization | technical acceptance passed; merge pending |
 | LLM-03 | P1 | Live run with the Anthropic alternative; quality comparison | environmental (no key) | configured, not executed |
 | LLM-04 | P2 | Retire the direct HTTP providers | dependent on LLM-02, LLM-03 | open |
 | WEB-01 | P0 | `npm ci` and `next build` for the Next.js frontend | environmental | verified |
@@ -112,7 +120,7 @@ Known limitations and outstanding verification requirements are recorded in the 
   FastAPI, SQLAlchemy, Next.js). Each defect found is recorded and fixed as a new backlog item.
 - **Affected files:** `.github/workflows/ci.yml`
 - **Dependencies:** ENV-01
-- **Implementation status:** CI passed on branch; main pending
+- **Implementation status:** accepted on main; CI #17 passed
 - **Acceptance criteria:**
   - every job passes on `main`
   - no skip in a job that sets `CREDITGUARD_REQUIRE_*`
@@ -247,7 +255,7 @@ Known limitations and outstanding verification requirements are recorded in the 
 - **Affected files:** `creditguard/config.py`, `creditguard/llm.py`, `creditguard/lc_models.py`,
   `tests/live/test_live_llm.py`, `.env.example`
 - **Dependencies:** ENV-01, an `OPENAI_API_KEY` with access to the model
-- **Implementation status:** technical acceptance passed; GitHub acceptance pending
+- **Implementation status:** accepted on main
 - **Acceptance criteria:**
   - `tests/live/test_live_llm.py` passes for `langchain_openai`
   - the recorded evidence shows `llm_provider=langchain_openai`, `llm_model=gpt-6.2-sol`, real token usage and
@@ -267,7 +275,7 @@ Evidence: [LLM-01 verification results](evidence/llm-01/VERIFICATION_RESULTS.md)
   evidence export committed after review. This is the gate for labelling a release v1.0.
 - **Affected files:** `tests/live/test_standalone_live.py`, `docs/evidence/live-standalone/`
 - **Dependencies:** LLM-01, LG-01, LG-02, API-01, DB-01, DOCK-01
-- **Implementation status:** configured, not executed
+- **Implementation status:** live technical acceptance passed; merge pending
 - **Acceptance criteria:**
   - `tests/live/test_standalone_live.py` passes
   - the evidence export lists the real provider, model ID, token usage, tool executions and any errors
@@ -279,6 +287,8 @@ Evidence: [LLM-01 verification results](evidence/llm-01/VERIFICATION_RESULTS.md)
     DATABASE_URL=postgresql://... CHECKPOINT_DATABASE_URL=postgresql://... \
     python -m pytest -q -rs tests/live/test_standalone_live.py
   ```
+
+Evidence: [LLM-02 acceptance results](evidence/llm-02/ACCEPTANCE_RESULTS.md).
 
 ### LLM-03: Live run with the Anthropic alternative; quality comparison
 - **Priority:** P1

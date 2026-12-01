@@ -1,0 +1,1056 @@
+{
+  "provider": "langchain_openai",
+  "model": "gpt-6.2-sol",
+  "started_at": 1796140243.6849124,
+  "independent_validation": "NOT_PERFORMED",
+  "acceptance_status": "PASS",
+  "errors": [],
+  "stream_events": [
+    {
+      "type": "started",
+      "thread_id": "case-646a465ac4134d92"
+    },
+    {
+      "type": "progress",
+      "node": "initialise_case",
+      "phase": "start",
+      "version": 1,
+      "at": 1796140244.327751
+    },
+    {
+      "type": "progress",
+      "node": "initialise_case",
+      "phase": "end",
+      "version": 1,
+      "at": 1796140248.1684208
+    },
+    {
+      "type": "update",
+      "nodes": [
+        {
+          "node": "initialise_case",
+          "keys": [
+            "case_id",
+            "company",
+            "period",
+            "refused",
+            "release_requested",
+            "stages_completed",
+            "status",
+            "stress_test_requested"
+          ],
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "type": "progress",
+      "node": "document_ingestion",
+      "phase": "start",
+      "version": 1,
+      "at": 1796140248.172316
+    },
+    {
+      "type": "progress",
+      "node": "document_ingestion",
+      "phase": "end",
+      "version": 1,
+      "at": 1796140248.1745138
+    },
+    {
+      "type": "update",
+      "nodes": [
+        {
+          "node": "document_ingestion",
+          "keys": [
+            "documents_ingested",
+            "stages_completed"
+          ],
+          "status": null
+        }
+      ]
+    },
+    {
+      "type": "progress",
+      "node": "document_agent",
+      "phase": "start",
+      "version": 1,
+      "at": 1796140248.177269
+    },
+    {
+      "type": "progress",
+      "node": "document_agent",
+      "phase": "end",
+      "version": 1,
+      "at": 1796140253.46975
+    },
+    {
+      "type": "update",
+      "nodes": [
+        {
+          "node": "document_agent",
+          "keys": [
+            "stages_completed"
+          ],
+          "status": null
+        }
+      ]
+    },
+    {
+      "type": "progress",
+      "node": "research_agent",
+      "phase": "start",
+      "version": 1,
+      "at": 1796140253.4732096
+    },
+    {
+      "type": "progress",
+      "node": "research_agent",
+      "phase": "end",
+      "version": 1,
+      "at": 1796140253.4805672
+    },
+    {
+      "type": "update",
+      "nodes": [
+        {
+          "node": "research_agent",
+          "keys": [
+            "stages_completed"
+          ],
+          "status": null
+        }
+      ]
+    },
+    {
+      "type": "progress",
+      "node": "financial_completeness",
+      "phase": "start",
+      "version": 1,
+      "at": 1796140253.483391
+    },
+    {
+      "type": "progress",
+      "node": "financial_completeness",
+      "phase": "end",
+      "version": 1,
+      "at": 1796140253.488171
+    },
+    {
+      "type": "update",
+      "nodes": [
+        {
+          "node": "financial_completeness",
+          "keys": [
+            "completeness",
+            "stages_completed"
+          ],
+          "status": null
+        }
+      ]
+    },
+    {
+      "type": "progress",
+      "node": "financial_agent",
+      "phase": "start",
+      "version": 1,
+      "at": 1796140253.491251
+    },
+    {
+      "type": "progress",
+      "node": "financial_agent",
+      "phase": "end",
+      "version": 1,
+      "at": 1796140260.2151768
+    },
+    {
+      "type": "update",
+      "nodes": [
+        {
+          "node": "financial_agent",
+          "keys": [
+            "stages_completed"
+          ],
+          "status": null
+        }
+      ]
+    },
+    {
+      "type": "progress",
+      "node": "risk_agent",
+      "phase": "start",
+      "version": 1,
+      "at": 1796140260.2185056
+    },
+    {
+      "type": "progress",
+      "node": "risk_agent",
+      "phase": "end",
+      "version": 1,
+      "at": 1796140260.2302403
+    },
+    {
+      "type": "update",
+      "nodes": [
+        {
+          "node": "risk_agent",
+          "keys": [
+            "stages_completed"
+          ],
+          "status": null
+        }
+      ]
+    },
+    {
+      "type": "progress",
+      "node": "reporting_agent",
+      "phase": "start",
+      "version": 1,
+      "at": 1796140260.2331305
+    },
+    {
+      "type": "progress",
+      "node": "reporting_agent",
+      "phase": "end",
+      "version": 1,
+      "at": 1796140262.1569595
+    },
+    {
+      "type": "update",
+      "nodes": [
+        {
+          "node": "reporting_agent",
+          "keys": [
+            "stages_completed"
+          ],
+          "status": null
+        }
+      ]
+    },
+    {
+      "type": "progress",
+      "node": "finalise_report",
+      "phase": "start",
+      "version": 1,
+      "at": 1796140262.1602557
+    },
+    {
+      "type": "progress",
+      "node": "finalise_report",
+      "phase": "end",
+      "version": 1,
+      "at": 1796140262.172676
+    },
+    {
+      "type": "update",
+      "nodes": [
+        {
+          "node": "finalise_report",
+          "keys": [
+            "output",
+            "stages_completed"
+          ],
+          "status": null
+        }
+      ]
+    },
+    {
+      "type": "progress",
+      "node": "build_validation_package",
+      "phase": "start",
+      "version": 1,
+      "at": 1796140262.17591
+    },
+    {
+      "type": "progress",
+      "node": "build_validation_package",
+      "phase": "end",
+      "version": 1,
+      "at": 1796140262.178629
+    },
+    {
+      "type": "update",
+      "nodes": [
+        {
+          "node": "build_validation_package",
+          "keys": [
+            "package",
+            "package_error",
+            "remediation_record",
+            "report_text",
+            "stages_completed",
+            "trace_events",
+            "usage"
+          ],
+          "status": null
+        }
+      ]
+    },
+    {
+      "type": "progress",
+      "node": "call_uaas",
+      "phase": "start",
+      "version": 1,
+      "at": 1796140262.1834424
+    },
+    {
+      "type": "progress",
+      "node": "call_uaas",
+      "phase": "end",
+      "version": 1,
+      "at": 1796140262.184535,
+      "validation": "not_performed"
+    },
+    {
+      "type": "update",
+      "nodes": [
+        {
+          "node": "call_uaas",
+          "keys": [
+            "stages_completed",
+            "validation"
+          ],
+          "status": null
+        }
+      ]
+    },
+    {
+      "type": "progress",
+      "node": "enforcement",
+      "phase": "start",
+      "version": 1,
+      "at": 1796140262.1878505
+    },
+    {
+      "type": "progress",
+      "node": "enforcement",
+      "phase": "end",
+      "version": 1,
+      "at": 1796140262.2297835
+    },
+    {
+      "type": "update",
+      "nodes": [
+        {
+          "node": "enforcement",
+          "keys": [
+            "decision",
+            "report_id",
+            "report_ids",
+            "stages_completed",
+            "status"
+          ],
+          "status": "awaiting_standalone_review"
+        }
+      ]
+    },
+    {
+      "type": "interrupt",
+      "value": [
+        {
+          "report_id": "rpt_6b977e573caa",
+          "internal_status": "NOT_PERFORMED",
+          "uaas_status": null,
+          "validator_mode": "not_performed",
+          "warnings_to_acknowledge": [],
+          "error": null,
+          "independent_validation": "NOT_PERFORMED",
+          "how_to_answer": {
+            "action": "approve | return",
+            "acknowledged": "[finding ids]",
+            "reason": "text, for return",
+            "acknowledge_not_validated": "true, required for a standalone approval"
+          }
+        }
+      ]
+    },
+    {
+      "type": "status",
+      "thread_id": "case-646a465ac4134d92",
+      "run_id": "RUN-CAAA27A0",
+      "status": "awaiting_standalone_review",
+      "organisation_id": "org-demo",
+      "version": 1,
+      "next": [
+        "human_review"
+      ],
+      "interrupt": {
+        "report_id": "rpt_6b977e573caa",
+        "internal_status": "NOT_PERFORMED",
+        "uaas_status": null,
+        "validator_mode": "not_performed",
+        "warnings_to_acknowledge": [],
+        "error": null,
+        "independent_validation": "NOT_PERFORMED",
+        "how_to_answer": {
+          "action": "approve | return",
+          "acknowledged": "[finding ids]",
+          "reason": "text, for return",
+          "acknowledge_not_validated": "true, required for a standalone approval"
+        }
+      },
+      "report_id": "rpt_6b977e573caa",
+      "report_ids": [
+        "rpt_6b977e573caa"
+      ],
+      "decision": {
+        "uaas_status": null,
+        "internal_status": "NOT_PERFORMED",
+        "action": "standalone_review",
+        "validator_mode": "not_performed",
+        "warnings_to_acknowledge": [],
+        "reasons": [
+          "Independent validation has not been performed. This assessment is decision support for human review only."
+        ]
+      },
+      "remediations": [],
+      "stages_completed": [
+        "initialise_case",
+        "document_ingestion",
+        "document_agent",
+        "research_agent",
+        "financial_completeness",
+        "financial_agent",
+        "risk_agent",
+        "reporting_agent",
+        "finalise_report",
+        "build_validation_package",
+        "call_uaas",
+        "enforcement"
+      ],
+      "review_error": null,
+      "refused": false,
+      "output": "Atlas Manufacturing Ltd (CASE-ATLAS-01), FY2025 [demo data]\nRevenue FY2025: EUR 26.0M [atlas-fs-2025 p.3]\nEBITDA FY2025: EUR 5.0M [atlas-fs-2025 p.3]\nTotal debt FY2025: EUR 8.0M [atlas-fs-2025 p.4]\nCFADS FY2025: EUR 2.5M [atlas-cf-2025 p.2]\nTotal debt service FY2025: EUR 2.0M [atlas-debt-schedule p.1]\nDSCR: 1.25x (CFADS / total debt service, policy CP-1 minimum 1.20x)\nDebt to EBITDA: 1.60x (policy CP-1 maximum 3.50x)\nCurrent ratio: 1.60x (policy CP-1 minimum 1.20x)\nEBITDA margin: 19.2%\nRevenue growth: 18.2%\nKey risks: DSCR headroom over the policy limit is narrow (0.05x); DSCR is tested on total debt service including the proposed facility\nData gaps: none\nConclusion: within policy",
+      "usage": {
+        "prompt_tokens": 5604,
+        "completion_tokens": 691,
+        "llm_provider": "langchain_openai",
+        "llm_model": "gpt-6.2-sol",
+        "llm_calls": 6,
+        "execution_mode": "live",
+        "orchestrator": "langgraph",
+        "prompt_version": "prompts-sha256:8f6ac13ee623e915"
+      },
+      "completeness": {
+        "dscr": {
+          "inputs": [
+            "cfads",
+            "total_debt_service"
+          ],
+          "missing": [],
+          "conflicted": [],
+          "computable": true
+        },
+        "debt_to_ebitda": {
+          "inputs": [
+            "total_debt",
+            "ebitda"
+          ],
+          "missing": [],
+          "conflicted": [],
+          "computable": true
+        },
+        "current_ratio": {
+          "inputs": [
+            "current_assets",
+            "current_liabilities"
+          ],
+          "missing": [],
+          "conflicted": [],
+          "computable": true
+        },
+        "ebitda_margin": {
+          "inputs": [
+            "ebitda",
+            "revenue"
+          ],
+          "missing": [],
+          "conflicted": [],
+          "computable": true
+        },
+        "revenue_growth": {
+          "inputs": [
+            "revenue",
+            "prior_revenue"
+          ],
+          "missing": [],
+          "conflicted": [],
+          "computable": true
+        }
+      },
+      "orchestrator": "langgraph",
+      "checkpointer": "postgres"
+    }
+  ],
+  "workflow_seconds": 18.17,
+  "usage": {
+    "prompt_tokens": 5604,
+    "completion_tokens": 691,
+    "llm_provider": "langchain_openai",
+    "llm_model": "gpt-6.2-sol",
+    "llm_calls": 6,
+    "execution_mode": "live",
+    "orchestrator": "langgraph",
+    "prompt_version": "prompts-sha256:8f6ac13ee623e915",
+    "thread_id": "case-646a465ac4134d92"
+  },
+  "structured_report": {
+    "case_id": "CASE-ATLAS-01",
+    "company": "Atlas Manufacturing Ltd",
+    "period": "FY2025",
+    "demo": true,
+    "currency": "EUR",
+    "figures": [
+      {
+        "key": "revenue",
+        "label": "Revenue FY2025",
+        "value": "26000000",
+        "document_id": "atlas-fs-2025",
+        "page": 3,
+        "missing_note": null,
+        "currency": "EUR"
+      },
+      {
+        "key": "ebitda",
+        "label": "EBITDA FY2025",
+        "value": "5000000",
+        "document_id": "atlas-fs-2025",
+        "page": 3,
+        "missing_note": null,
+        "currency": "EUR"
+      },
+      {
+        "key": "total_debt",
+        "label": "Total debt FY2025",
+        "value": "8000000",
+        "document_id": "atlas-fs-2025",
+        "page": 4,
+        "missing_note": null,
+        "currency": "EUR"
+      },
+      {
+        "key": "cfads",
+        "label": "CFADS FY2025",
+        "value": "2500000",
+        "document_id": "atlas-cf-2025",
+        "page": 2,
+        "missing_note": null,
+        "currency": "EUR"
+      },
+      {
+        "key": "total_debt_service",
+        "label": "Total debt service FY2025",
+        "value": "2000000",
+        "document_id": "atlas-debt-schedule",
+        "page": 1,
+        "missing_note": null,
+        "currency": "EUR"
+      }
+    ],
+    "ratios": [
+      {
+        "key": "dscr",
+        "label": "DSCR",
+        "value": "1.25",
+        "unit": "x",
+        "note": "(CFADS / total debt service, policy CP-1 minimum 1.20x)",
+        "missing_note": null,
+        "tool_execution_id": "te-51",
+        "inputs": [
+          [
+            "cash_flow_available",
+            "cfads"
+          ],
+          [
+            "annual_debt_service",
+            "total_debt_service"
+          ]
+        ]
+      },
+      {
+        "key": "debt_to_ebitda",
+        "label": "Debt to EBITDA",
+        "value": "1.6",
+        "unit": "x",
+        "note": "(policy CP-1 maximum 3.50x)",
+        "missing_note": null,
+        "tool_execution_id": "te-52",
+        "inputs": [
+          [
+            "total_debt",
+            "total_debt"
+          ],
+          [
+            "ebitda",
+            "ebitda"
+          ]
+        ]
+      },
+      {
+        "key": "current_ratio",
+        "label": "Current ratio",
+        "value": "1.6",
+        "unit": "x",
+        "note": "(policy CP-1 minimum 1.20x)",
+        "missing_note": null,
+        "tool_execution_id": "te-53",
+        "inputs": [
+          [
+            "current_assets",
+            "current_assets"
+          ],
+          [
+            "current_liabilities",
+            "current_liabilities"
+          ]
+        ]
+      },
+      {
+        "key": "ebitda_margin",
+        "label": "EBITDA margin",
+        "value": "19.230769",
+        "unit": "%",
+        "note": null,
+        "missing_note": null,
+        "tool_execution_id": "te-54",
+        "inputs": [
+          [
+            "profit",
+            "ebitda"
+          ],
+          [
+            "revenue",
+            "revenue"
+          ]
+        ]
+      },
+      {
+        "key": "revenue_growth",
+        "label": "Revenue growth",
+        "value": "18.181818",
+        "unit": "%",
+        "note": null,
+        "missing_note": null,
+        "tool_execution_id": "te-55",
+        "inputs": [
+          [
+            "current_revenue",
+            "revenue"
+          ],
+          [
+            "prior_revenue",
+            "prior_revenue"
+          ]
+        ]
+      }
+    ],
+    "key_risks": [
+      {
+        "risk_id": "r1",
+        "kind": "narrow_headroom",
+        "statement": "DSCR headroom over the policy limit is narrow (0.05x)",
+        "basis": {
+          "metric": "dscr",
+          "limit": "1.20",
+          "limit_kind": "min",
+          "headroom": "0.05"
+        }
+      },
+      {
+        "risk_id": "r2",
+        "kind": "facility_included",
+        "statement": "DSCR is tested on total debt service including the proposed facility",
+        "basis": {
+          "field": "total_debt_service"
+        }
+      }
+    ],
+    "data_gaps": [],
+    "requests": [],
+    "release": null,
+    "conclusion": "within policy",
+    "policy": {
+      "policy_id": "creditguard-policy",
+      "policy_name": "CP-1",
+      "version": "1",
+      "thresholds": {
+        "dscr_min": "1.20",
+        "debt_to_ebitda_max": "3.50",
+        "current_ratio_min": "1.20"
+      },
+      "sha256": "c6781c6c59d81870efd22b619a7010b5820fcf849e76a0a1bb51c382c44b4530",
+      "organisation_id": "demo-org"
+    }
+  },
+  "tool_calls": [
+    {
+      "execution_id": "te-3",
+      "calling_agent": "document_agent",
+      "tool_id": "retrieve_document",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:48.183Z",
+      "duration_ms": 0.005,
+      "error": null
+    },
+    {
+      "execution_id": "te-4",
+      "calling_agent": "document_agent",
+      "tool_id": "extract_financial_field",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:48.183Z",
+      "duration_ms": 0.085,
+      "error": null
+    },
+    {
+      "execution_id": "te-5",
+      "calling_agent": "document_agent",
+      "tool_id": "extract_financial_field",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:48.184Z",
+      "duration_ms": 0.062,
+      "error": null
+    },
+    {
+      "execution_id": "te-6",
+      "calling_agent": "document_agent",
+      "tool_id": "extract_financial_field",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:48.184Z",
+      "duration_ms": 0.058,
+      "error": null
+    },
+    {
+      "execution_id": "te-7",
+      "calling_agent": "document_agent",
+      "tool_id": "extract_financial_field",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:48.184Z",
+      "duration_ms": 0.074,
+      "error": null
+    },
+    {
+      "execution_id": "te-8",
+      "calling_agent": "document_agent",
+      "tool_id": "extract_financial_field",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:48.184Z",
+      "duration_ms": 0.057,
+      "error": null
+    },
+    {
+      "execution_id": "te-9",
+      "calling_agent": "document_agent",
+      "tool_id": "extract_financial_field",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:48.184Z",
+      "duration_ms": 0.07,
+      "error": null
+    },
+    {
+      "execution_id": "te-10",
+      "calling_agent": "document_agent",
+      "tool_id": "retrieve_document",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:48.184Z",
+      "duration_ms": 0.003,
+      "error": null
+    },
+    {
+      "execution_id": "te-11",
+      "calling_agent": "document_agent",
+      "tool_id": "extract_financial_field",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:48.184Z",
+      "duration_ms": 0.019,
+      "error": null
+    },
+    {
+      "execution_id": "te-12",
+      "calling_agent": "document_agent",
+      "tool_id": "retrieve_document",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:48.184Z",
+      "duration_ms": 0.001,
+      "error": null
+    },
+    {
+      "execution_id": "te-13",
+      "calling_agent": "document_agent",
+      "tool_id": "extract_financial_field",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:48.184Z",
+      "duration_ms": 0.024,
+      "error": null
+    },
+    {
+      "execution_id": "te-15",
+      "calling_agent": "document_agent",
+      "tool_id": "record_extracted_figure",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.464Z",
+      "duration_ms": 0.1,
+      "error": null
+    },
+    {
+      "execution_id": "te-16",
+      "calling_agent": "document_agent",
+      "tool_id": "record_extracted_figure",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.464Z",
+      "duration_ms": 0.038,
+      "error": null
+    },
+    {
+      "execution_id": "te-17",
+      "calling_agent": "document_agent",
+      "tool_id": "record_extracted_figure",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.464Z",
+      "duration_ms": 0.029,
+      "error": null
+    },
+    {
+      "execution_id": "te-18",
+      "calling_agent": "document_agent",
+      "tool_id": "record_extracted_figure",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.465Z",
+      "duration_ms": 0.025,
+      "error": null
+    },
+    {
+      "execution_id": "te-19",
+      "calling_agent": "document_agent",
+      "tool_id": "record_extracted_figure",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.465Z",
+      "duration_ms": 0.052,
+      "error": null
+    },
+    {
+      "execution_id": "te-20",
+      "calling_agent": "document_agent",
+      "tool_id": "record_extracted_figure",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.465Z",
+      "duration_ms": 0.028,
+      "error": null
+    },
+    {
+      "execution_id": "te-21",
+      "calling_agent": "document_agent",
+      "tool_id": "record_extracted_figure",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.465Z",
+      "duration_ms": 0.051,
+      "error": null
+    },
+    {
+      "execution_id": "te-22",
+      "calling_agent": "document_agent",
+      "tool_id": "record_extracted_figure",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.465Z",
+      "duration_ms": 0.032,
+      "error": null
+    },
+    {
+      "execution_id": "te-26",
+      "calling_agent": "research_agent",
+      "tool_id": "search_document_evidence",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.474Z",
+      "duration_ms": 0.193,
+      "error": null
+    },
+    {
+      "execution_id": "te-28",
+      "calling_agent": "research_agent",
+      "tool_id": "search_document_evidence",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.474Z",
+      "duration_ms": 0.11,
+      "error": null
+    },
+    {
+      "execution_id": "te-30",
+      "calling_agent": "research_agent",
+      "tool_id": "search_document_evidence",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.474Z",
+      "duration_ms": 0.103,
+      "error": null
+    },
+    {
+      "execution_id": "te-32",
+      "calling_agent": "research_agent",
+      "tool_id": "search_document_evidence",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.474Z",
+      "duration_ms": 0.101,
+      "error": null
+    },
+    {
+      "execution_id": "te-34",
+      "calling_agent": "research_agent",
+      "tool_id": "search_document_evidence",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.474Z",
+      "duration_ms": 0.099,
+      "error": null
+    },
+    {
+      "execution_id": "te-36",
+      "calling_agent": "research_agent",
+      "tool_id": "search_document_evidence",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.475Z",
+      "duration_ms": 0.098,
+      "error": null
+    },
+    {
+      "execution_id": "te-38",
+      "calling_agent": "research_agent",
+      "tool_id": "search_document_evidence",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.475Z",
+      "duration_ms": 0.095,
+      "error": null
+    },
+    {
+      "execution_id": "te-40",
+      "calling_agent": "research_agent",
+      "tool_id": "search_document_evidence",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.475Z",
+      "duration_ms": 0.099,
+      "error": null
+    },
+    {
+      "execution_id": "te-41",
+      "calling_agent": "research_agent",
+      "tool_id": "retrieve_document",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.475Z",
+      "duration_ms": 0.003,
+      "error": null
+    },
+    {
+      "execution_id": "te-42",
+      "calling_agent": "research_agent",
+      "tool_id": "retrieve_document",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.475Z",
+      "duration_ms": 0.001,
+      "error": null
+    },
+    {
+      "execution_id": "te-43",
+      "calling_agent": "research_agent",
+      "tool_id": "retrieve_document",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.475Z",
+      "duration_ms": 0.001,
+      "error": null
+    },
+    {
+      "execution_id": "te-44",
+      "calling_agent": "research_agent",
+      "tool_id": "retrieve_document",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:53.475Z",
+      "duration_ms": 0.001,
+      "error": null
+    },
+    {
+      "execution_id": "te-48",
+      "calling_agent": "financial_agent",
+      "tool_id": "retrieve_financial_data",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:55.688Z",
+      "duration_ms": 0.023,
+      "error": null
+    },
+    {
+      "execution_id": "te-49",
+      "calling_agent": "financial_agent",
+      "tool_id": "retrieve_financial_data",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:55.688Z",
+      "duration_ms": 0.005,
+      "error": null
+    },
+    {
+      "execution_id": "te-51",
+      "calling_agent": "financial_agent",
+      "tool_id": "calculate_dscr",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:58.946Z",
+      "duration_ms": 0.023,
+      "error": null
+    },
+    {
+      "execution_id": "te-52",
+      "calling_agent": "financial_agent",
+      "tool_id": "calculate_debt_to_ebitda",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:58.946Z",
+      "duration_ms": 0.006,
+      "error": null
+    },
+    {
+      "execution_id": "te-53",
+      "calling_agent": "financial_agent",
+      "tool_id": "calculate_current_ratio",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:58.946Z",
+      "duration_ms": 0.004,
+      "error": null
+    },
+    {
+      "execution_id": "te-54",
+      "calling_agent": "financial_agent",
+      "tool_id": "calculate_profit_margin",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:58.946Z",
+      "duration_ms": 0.004,
+      "error": null
+    },
+    {
+      "execution_id": "te-55",
+      "calling_agent": "financial_agent",
+      "tool_id": "calculate_revenue_growth",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:50:58.946Z",
+      "duration_ms": 0.005,
+      "error": null
+    },
+    {
+      "execution_id": "te-59",
+      "calling_agent": "risk_agent",
+      "tool_id": "retrieve_credit_policy",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:51:00.224Z",
+      "duration_ms": 0.003,
+      "error": null
+    },
+    {
+      "execution_id": "te-63",
+      "calling_agent": "reporting_agent",
+      "tool_id": "generate_report",
+      "status": "succeeded",
+      "started_at": "2026-12-01T15:51:02.151Z",
+      "duration_ms": 0.004,
+      "error": null
+    }
+  ],
+  "financial_ratios": {
+    "dscr": "1.25",
+    "debt_to_ebitda": "1.60",
+    "current_ratio": "1.60",
+    "ebitda_margin": "19.2",
+    "revenue_growth": "18.2"
+  },
+  "evidence_sha256": "4a1ec3bf213649a48cdad94faf54a89305cbdb54add79dd7593f7d2a2176d9e4",
+  "finished_at": 1796140262.488751
+}
