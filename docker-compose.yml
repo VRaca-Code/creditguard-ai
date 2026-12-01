@@ -34,6 +34,15 @@ services:
       migrate: {condition: service_completed_successfully}
     environment:
       APP_ENV: staging
+      PORTFOLIO_MODE: ${PORTFOLIO_MODE:-false}
+      PORTFOLIO_DAILY_LIMIT: ${PORTFOLIO_DAILY_LIMIT:-10}
+      PORTFOLIO_CONCURRENT_LIMIT: ${PORTFOLIO_CONCURRENT_LIMIT:-1}
+      PORTFOLIO_LLM_ATTEMPT_LIMIT: ${PORTFOLIO_LLM_ATTEMPT_LIMIT:-12}
+      PORTFOLIO_MAX_OUTPUT_TOKENS: ${PORTFOLIO_MAX_OUTPUT_TOKENS:-4096}
+      UAAS_TEST_ENDPOINT: ${UAAS_TEST_ENDPOINT:-false}
+      MAX_REQUEST_BYTES: ${MAX_REQUEST_BYTES:-262144}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-120}
+
       DATABASE_URL: postgresql://creditguard:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/creditguard
       CHECKPOINT_DATABASE_URL: postgresql://creditguard:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/creditguard
       ORCHESTRATOR: langgraph
@@ -53,7 +62,7 @@ services:
       LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
       LANGSMITH_PROJECT: ${LANGSMITH_PROJECT:-creditguard}
     volumes: [apidata:/data]
-    ports: ["8000:8000"]
+    ports: ["127.0.0.1:8000:8000"]
 
   web:
     build:
