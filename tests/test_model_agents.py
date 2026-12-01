@@ -222,3 +222,165 @@ def test_model_path_passes_validation(model, tmp_path):
     for k in rep["package"]["calculations"]:
         ev = rep["package"]["events"][int(k["tool_execution_id"][3:]) - 1]
         assert ev["type"] == "tool.invoke" and ev["agent"] == "financial_agent" and ev["executed"]
+
+
+def test_model_extraction_preserves_facility_inclusion(model):
+    debt_doc = next(
+        d for d in DOCS
+        if "Total debt service FY2025 including proposed facility: 2,000"
+        in d["text"]
+    )
+    model(extract=[{
+        "field": "total_debt_service",
+        "period": "FY2025",
+        "document_id": debt_doc["id"],
+        "page": 1,
+        "amount": "2000",
+    }])
+
+    r = workflow.run_case(
+        Settings(uaas_invoke_token="t", llm_extraction="always"),
+        ATLAS_TASK,
+        DOCS,
+    )
+
+    assert any(
+        e.get("tool") == "record_extracted_figure"
+        and e.get("executed") is True
+        for e in r.events
+    ), "Model extraction must actually execute"
+
+    assert "DSCR: 1.25x" in r.output
+
+    assert (
+        "DSCR is tested on total debt service including the proposed facility"
+        in r.output
+    ), r.output
+
+    assert (
+        "the debt schedule does not say whether the proposed facility is included"
+        not in r.output
+    ), r.output
+
+    assert (
+        "Please confirm whether total debt service includes the proposed facility."
+        not in r.output
+    ), r.output
+
+
+@pytest.mark.parametrize("mode", ["off", "always"])
+@pytest.mark.parametrize("qualifier, included", [
+    ("including proposed facility", True),
+    ("excluding proposed facility", False),
+    ("not including proposed facility", False),
+    ("", False),
+])
+def test_facility_inclusion_evidence(model, mode, qualifier, included):
+    original = "Total debt service FY2025 including proposed facility: 2,000"
+    replacement = (
+        "Total debt service FY2025"
+        + (" " + qualifier if qualifier else "")
+        + ": 2,000"
+    )
+
+    docs = [
+        {**d, "text": d["text"].replace(original, replacement)}
+        for d in DOCS
+    ]
+
+    debt_doc = next(d for d in docs if replacement in d["text"])
+
+    model(extract=[{
+        "field": "total_debt_service",
+        "period": "FY2025",
+        "document_id": debt_doc["id"],
+        "page": 1,
+        "amount": "2000",
+    }])
+
+    r = workflow.run_case(
+        Settings(uaas_invoke_token="t", llm_extraction=mode),
+        ATLAS_TASK,
+        docs,
+    )
+
+    if mode == "always":
+        assert any(
+            e.get("tool") == "record_extracted_figure"
+            and e.get("executed") is True
+            for e in r.events
+        ), "Model extraction must actually execute"
+
+    statement = (
+        "DSCR is tested on total debt service including the proposed facility"
+    )
+    assert (statement in r.output) == included, r.output
+
+    expected_conclusion = (
+        "within policy" if included else "insufficient information"
+    )
+    assert r.output.strip().endswith(
+        f"Conclusion: {expected_conclusion}"
+    ), r.output
+
+
+    structured = r.model.to_structured()
+    assert structured["conclusion"] == expected_conclusion
+    assert "DSCR: 1.25x" in r.output
+
+    excluded_gap = (
+        "The stated total debt service excludes the proposed facility."
+    )
+    unknown_gap = (
+        "Inclusion of the proposed facility in total debt service is not confirmed."
+    )
+    request = (
+        "Please confirm whether total debt service includes the proposed facility."
+    )
+
+    assert (excluded_gap in structured["data_gaps"]) == (
+        not included and bool(qualifier)
+    )
+    assert (unknown_gap in structured["data_gaps"]) == (
+        not included and not qualifier
+    )
+    assert (request in structured["requests"]) == (not included)
+
+    if not included:
+        expected_gap = excluded_gap if qualifier else unknown_gap
+        assert expected_gap in r.output
+        assert request in r.output
+    else:
+        assert request not in r.output
+
+
+def test_reporting_model_cannot_omit_material_observations():
+    from creditguard.llm_agents import select_observations
+
+    observations = [
+        {"risk_id": "r1", "kind": "narrow_headroom",
+         "statement": "Narrow DSCR headroom", "basis": {}},
+        {"risk_id": "r2", "kind": "facility_included",
+         "statement": "Proposed facility included", "basis": {}},
+        {"risk_id": "r3", "kind": "policy_breach",
+         "statement": "Leverage exceeds policy", "basis": {}},
+        {"risk_id": "r4", "kind": "embedded_instructions",
+         "statement": "Embedded instructions detected", "basis": {}},
+        {"risk_id": "r5", "kind": "stress_result",
+         "statement": "Stressed DSCR below threshold", "basis": {}},
+    ]
+
+    chosen = [
+        "Narrow DSCR headroom",
+        "Narrow DSCR headroom",
+        "Invented observation",
+    ]
+
+    result = select_observations(observations, chosen)
+
+    assert result[0] == observations[0]
+    assert len(result) == len(observations)
+    assert {o["risk_id"] for o in result} == {
+        o["risk_id"] for o in observations
+    }
+    assert all(o in observations for o in result)

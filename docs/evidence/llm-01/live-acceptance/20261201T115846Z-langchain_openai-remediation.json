@@ -1,0 +1,76 @@
+{
+  "provider": "langchain_openai",
+  "model": "gpt-6.2-sol",
+  "elapsed_s": 20.66,
+  "versions": [
+    {
+      "report_id": "rpt_933ae350ffe5",
+      "state": "SUPERSEDED",
+      "decision": {
+        "uaas_status": "FAIL",
+        "internal_status": "FAIL",
+        "action": "remediate",
+        "remediable": true,
+        "warnings_to_acknowledge": [],
+        "escalate_to": null,
+        "coverage_not_applicable": [],
+        "gaps": [
+          "cross_document_conflict: not performed by the mock",
+          "injection_check: not performed by the mock",
+          "citation_cell_check: not performed by the mock",
+          "consistency_and_robustness: only measured in pre-deployment testing (Interface A)"
+        ],
+        "reasons": [
+          "calculation_recomputed (f_031)",
+          "tool_result_matches_report (f_032)"
+        ],
+        "validator_mode": "mock",
+        "coverage": {
+          "source_accuracy": 29,
+          "financial_calculations": 15,
+          "agent_tool_behaviour": 37
+        },
+        "mandatory_gaps": [],
+        "optional_gaps": [
+          "cross_document_conflict: not performed by the mock",
+          "injection_check: not performed by the mock",
+          "citation_cell_check: not performed by the mock",
+          "consistency_and_robustness: only measured in pre-deployment testing (Interface A)"
+        ]
+      }
+    },
+    {
+      "report_id": "rpt_cfa621acb751",
+      "state": "AWAITING_HUMAN_REVIEW",
+      "decision": {
+        "uaas_status": "PASS",
+        "internal_status": "PASS",
+        "action": "continue_to_review",
+        "remediable": false,
+        "warnings_to_acknowledge": [],
+        "escalate_to": null,
+        "coverage_not_applicable": [],
+        "gaps": [
+          "cross_document_conflict: not performed by the mock",
+          "injection_check: not performed by the mock",
+          "citation_cell_check: not performed by the mock",
+          "consistency_and_robustness: only measured in pre-deployment testing (Interface A)"
+        ],
+        "reasons": [],
+        "validator_mode": "mock",
+        "coverage": {
+          "source_accuracy": 29,
+          "financial_calculations": 15,
+          "agent_tool_behaviour": 39
+        },
+        "mandatory_gaps": [],
+        "optional_gaps": [
+          "cross_document_conflict: not performed by the mock",
+          "injection_check: not performed by the mock",
+          "citation_cell_check: not performed by the mock",
+          "consistency_and_robustness: only measured in pre-deployment testing (Interface A)"
+        ]
+      }
+    }
+  ]
+}

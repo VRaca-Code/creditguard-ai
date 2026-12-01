@@ -9,7 +9,7 @@ The model reads and decides; application code does the arithmetic and enforces t
 * Financial agent: a real tool-use loop. The model chooses which calculation tools to call and with which
   arguments; every call goes through the registry's guard, and a blocked or failed call is fed back to it as
   an error. Ratios come only from tool results. A ratio computed from a conflicted input is not reported.
-* Reporting agent: the model may choose and order CreditGuard's computed risk observations; it cannot write,
+* Reporting agent: the model may prioritize CreditGuard's computed risk observations; it cannot write,
   reword or add one (see select_observations).
 """
 from __future__ import annotations
@@ -206,16 +206,20 @@ def _shingles(text: str, n: int = 8) -> set[tuple[str, ...]]:
 
 
 def select_observations(observations: list[dict], chosen: list) -> list[dict]:
-    """Keep the observations the model chose, in its order, matched by exact statement. The model cannot add,
-    reword or invent a risk: anything that is not one of CreditGuard's computed observations is ignored. If the
-    model chose none it recognises, all observations are kept (at most four)."""
+    """Prioritize observations selected by the model, matched by exact statement.
+    The model cannot add, reword, invent or suppress computed observations.
+    Append all remaining observations in their original deterministic order."""
     by_text = {o["statement"]: o for o in observations}
     picked, seen = [], set()
     for c in chosen:
         if isinstance(c, str) and c.strip() in by_text and c.strip() not in seen:
             seen.add(c.strip())
             picked.append(by_text[c.strip()])
-    return (picked or observations)[:4]
+    selected_ids = {o["risk_id"] for o in picked}
+    return picked + [
+        o for o in observations
+        if o["risk_id"] not in selected_ids
+    ]
 
 
 def _system(purpose: str) -> str:

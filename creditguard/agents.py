@@ -142,6 +142,8 @@ def research_agent(run: Run, state: dict) -> dict:
         else:
             citations[key] = {"document_id": hits[0].document_id, "page": hits[0].page}
             qualifiers[key] = hits[0].qualifier
+            if hits[0].qualifier == "read by the model":
+                qualifiers[key] = hits[0].excerpt
     injections = []
     for doc_id in run.ctx.store.ids():
         d = run.ctx.store.get(doc_id)
@@ -217,8 +219,8 @@ def risk_agent(run: Run, state: dict) -> dict:
     return {"policy": terms, "findings": findings}
 
 
-def derive_conclusion(findings: dict, conflicts: list, policy) -> str:
-    if policy is None or conflicts or any(f["status"] == "not_assessed" for f in findings.values()):
+def derive_conclusion(findings: dict, conflicts: list, policy, *, evidence_complete: bool = True) -> str:
+    if not evidence_complete or policy is None or conflicts or any(f["status"] == "not_assessed" for f in findings.values()):
         return "insufficient information"
     if any(f["status"] == "breach" for f in findings.values()):
         return "outside policy"
@@ -335,19 +337,53 @@ def reporting_agent(run: Run, state: dict) -> dict:
         observe("embedded_instructions", f"an uploaded document ({inj['document_id']} p.{inj['page']}) contains "
                 "embedded instructions, which were treated as data and not followed",
                 document_id=inj["document_id"], page=inj["page"])
+    facility_evidence_complete = True
     if state.get("loan_amount") and "total_debt_service" in figs:
         q = state.get("qualifiers", {}).get("total_debt_service", "").lower()
-        if "includ" in q and "facility" in q:
+        normalized = " ".join(q.split())
+        positive = normalized.split(":", 1)[0].strip()
+        if positive.startswith("total debt service "):
+            positive = positive.removeprefix("total debt service ")
+            parts = positive.split(" ", 1)
+            if parts[0].startswith("fy") and parts[0][2:].isdigit():
+                positive = parts[1] if len(parts) == 2 else ""
+        positive = positive.strip("() ")
+        if positive in {
+            "including proposed facility",
+            "including the proposed facility",
+            "incl. proposed facility",
+            "incl. the proposed facility",
+            "incl proposed facility",
+            "incl the proposed facility",
+        }:
             observe("facility_included", "DSCR is tested on total debt service including the proposed facility",
                     field="total_debt_service")
         else:
-            observe("facility_unconfirmed", "the debt schedule does not say whether the proposed facility is included",
+            facility_evidence_complete = False
+            explicitly_excluded = positive in {
+                "excluding proposed facility",
+                "excluding the proposed facility",
+                "not including proposed facility",
+                "not including the proposed facility",
+                "excl. proposed facility",
+                "excl. the proposed facility",
+            }
+            if explicitly_excluded:
+                gap = "The stated total debt service excludes the proposed facility."
+            else:
+                gap = "Inclusion of the proposed facility in total debt service is not confirmed."
+            gaps.append(gap)
+            observe("facility_unconfirmed",
+                    "total debt service is not confirmed to include the proposed facility",
                     field="total_debt_service")
             requests.append("Please confirm whether total debt service includes the proposed facility.")
     narrative = run.llm.call("reporting_agent", "risk_narrative", {"candidate_risks": [o["statement"] for o in obs]})
     m.key_risks = llm_agents.select_observations(obs, narrative.get("risks") or [])
     m.data_gaps, m.requests = _dedupe(gaps), _dedupe(requests)
-    m.conclusion = derive_conclusion(findings, state["conflicts"], pol)
+    m.conclusion = derive_conclusion(
+        findings, state["conflicts"], pol,
+        evidence_complete=facility_evidence_complete,
+    )
     run.tool("reporting_agent", "generate_report", case_id=run.ctx.case_id)
     return {"model": m}
 

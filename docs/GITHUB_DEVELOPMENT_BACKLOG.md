@@ -61,7 +61,7 @@ M1 remains open. UAAS validation remains deferred by design.
 | API-01 | P0 | Execute the FastAPI application | environmental | integrated execution passed |
 | DB-01 | P0 | Execute SQLAlchemy models and Alembic migrations with psycopg | environmental | PostgreSQL and Alembic checks passed |
 | VEC-01 | P0 | Execute pgvector semantic retrieval | environmental | pgvector regression passed |
-| LLM-01 | P0 | Verify gpt-6.2-sol compatibility (OpenAI primary) | live acceptance | provider compatibility verified; full live suite pending |
+| LLM-01 | P0 | Verify gpt-6.2-sol compatibility (OpenAI primary) | live acceptance | technical acceptance passed; GitHub acceptance pending |
 | LLM-02 | P0 | First live LLM underwriting run with recorded evidence | environmental (no key) | configured, not executed |
 | LLM-03 | P1 | Live run with the Anthropic alternative; quality comparison | environmental (no key) | configured, not executed |
 | LLM-04 | P2 | Retire the direct HTTP providers | dependent on LLM-02, LLM-03 | open |
@@ -247,7 +247,7 @@ Known limitations and outstanding verification requirements are recorded in the 
 - **Affected files:** `creditguard/config.py`, `creditguard/llm.py`, `creditguard/lc_models.py`,
   `tests/live/test_live_llm.py`, `.env.example`
 - **Dependencies:** ENV-01, an `OPENAI_API_KEY` with access to the model
-- **Implementation status:** provider compatibility verified; full live provider suite pending
+- **Implementation status:** technical acceptance passed; GitHub acceptance pending
 - **Acceptance criteria:**
   - `tests/live/test_live_llm.py` passes for `langchain_openai`
   - the recorded evidence shows `llm_provider=langchain_openai`, `llm_model=gpt-6.2-sol`, real token usage and

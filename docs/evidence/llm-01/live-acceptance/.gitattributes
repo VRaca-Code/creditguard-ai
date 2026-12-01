@@ -1,0 +1,2 @@
+# Preserve original evidence bytes.
+*.json -text whitespace=cr-at-eol

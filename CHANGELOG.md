@@ -21,9 +21,26 @@ All notable changes to CreditGuard AI. Versions follow semantic versioning. Unti
 - GitHub CI runs #18 and #19: all 18 checks passed.
 - M0 post-merge CI on main: run #17 passed.
 
+### Corrected
+
+- Preserve source-backed facility inclusion evidence.
+- Reject negated or unconfirmed facility inclusion.
+- Record material facility evidence gaps in structured reports.
+- Prevent model selection from suppressing deterministic observations.
+- Strengthen live financial integrity acceptance tests.
+
+### Final LLM-01 technical verification
+
+- Targeted offline regression: 10 passed.
+- Full local offline regression: 570 passed.
+- Live OpenAI regression: 3 passed in 51.14 seconds.
+- Normal Atlas assessment: 18.52 seconds, all five ratios correct.
+- Successful live evidence archived with SHA-256 fingerprints.
+- GitHub acceptance of the latest corrections remains pending.
+
 ### Remaining
 
-- Full live provider acceptance suite.
+
 - Full live standalone underwriting (LLM-02).
 - Recovery assurance and external testing security.
 - LLM-01 merge and post-merge verification.
