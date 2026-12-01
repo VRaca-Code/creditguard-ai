@@ -20,6 +20,7 @@ import asyncio
 import json
 import os
 import time
+from uuid import uuid4
 from decimal import Decimal
 from pathlib import Path
 
@@ -62,10 +63,9 @@ if BLOCKERS:
     pytest.skip("BLOCKED: " + "; ".join(BLOCKERS), allow_module_level=True)
 
 
-def _record(data: dict) -> Path:
-    EVIDENCE.mkdir(parents=True, exist_ok=True)
-    p = EVIDENCE / f"{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}-atlas.json"
-    p.write_text(json.dumps(data, indent=2, default=str))
+def _record(data: dict, directory: Path) -> Path:
+    p = directory / "execution-summary.json"
+    p.write_text(json.dumps(data, indent=2, default=str), encoding="utf-8")
     return p
 
 
@@ -78,89 +78,162 @@ def test_live_standalone_underwriting_end_to_end(tmp_path):
     from creditguard.persistence.migrate import migrate
     from creditguard.persistence.pg import PgDatabase
 
-    db_url = os.environ["DATABASE_URL"]
-    migrate(PgDatabase.for_url(db_url))
-    settings = Settings(
-        app_env="staging", db_path=db_url, validator_mode="not_performed", orchestrator="langgraph",
-        checkpointer="postgres", checkpoint_database_url=os.environ["CHECKPOINT_DATABASE_URL"],
-        llm_provider=os.environ["LLM_PROVIDER"], llm_model=os.environ["LLM_MODEL"], auth_mode="demo",
-        demo_key_path=str(tmp_path / "k.pem"), uaas_invoke_token="interface-a-token-not-used-here",
-        api_token="unused-in-demo-mode")
-    app = create_app(settings)
-    record: dict = {"provider": settings.llm_provider, "model": settings.llm_model, "started_at": time.time(),
-                    "independent_validation": "NOT_PERFORMED", "errors": []}
-    with TestClient(app) as client:
-        tok = lambda u: {"authorization": "Bearer " + client.post("/oidc/token", json={"user": u}).json()[  # noqa
-            "access_token"]}
-        docs = [{"id": d["id"], "text": d["text"]} for d in ATLAS_DOCS]
-        t0 = time.monotonic()
-        events = []
-        with client.stream("POST", "/api/v2/cases?stream=true", json={"task": ATLAS_TASK, "documents": docs},
-                           headers=tok("u-analyst")) as resp:
-            assert resp.status_code == 200 and resp.headers["content-type"].startswith("text/event-stream")
-            for line in resp.iter_lines():
-                if line.startswith("data: "):
-                    events.append(json.loads(line[6:]))
-        record["workflow_seconds"] = round(time.monotonic() - t0, 2)
-        record["stream_events"] = events
-        thread = next(e["thread_id"] for e in events if e.get("type") == "started")
-        ended = {e["node"] for e in events if e.get("phase") == "end"}
-        for node in ("document_agent", "research_agent", "financial_agent", "risk_agent", "reporting_agent",
-                     "build_validation_package", "call_uaas", "enforcement"):
-            assert node in ended, f"{node} did not run"
-        assert not any(e.get("type") == "error" for e in events), [e for e in events if e.get("type") == "error"]
+    directory = EVIDENCE / (
+        time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + uuid4().hex[:8]
+    )
+    directory.mkdir(parents=True, exist_ok=False)
+    record: dict = {
+        "provider": os.environ["LLM_PROVIDER"],
+        "model": os.environ["LLM_MODEL"],
+        "started_at": time.time(),
+        "independent_validation": "NOT_PERFORMED",
+        "acceptance_status": "RUNNING",
+        "errors": [],
+    }
+    _record(record, directory)
+    try:
+        db_url = os.environ["DATABASE_URL"]
+        migrate(PgDatabase.for_url(db_url))
+        settings = Settings(
+            app_env="staging", db_path=db_url, validator_mode="not_performed", orchestrator="langgraph",
+            checkpointer="postgres", checkpoint_database_url=os.environ["CHECKPOINT_DATABASE_URL"],
+            llm_provider=os.environ["LLM_PROVIDER"], llm_model=os.environ["LLM_MODEL"], auth_mode="demo",
+            demo_key_path=str(tmp_path / "k.pem"),
+            llm_extraction="always",
+            llm_timeout_s=120.0,
+            llm_reasoning_effort=None,
+            durable_workflow=True,
+            uaas_test_endpoint=False,
+            uaas_invoke_token=None,
+            uaas_validate_token=None,
+            api_token="unused-in-demo-mode")
+        app = create_app(settings)
+        with TestClient(app) as client:
+            tok = lambda u: {"authorization": "Bearer " + client.post("/oidc/token", json={"user": u}).json()[  # noqa
+                "access_token"]}
+            docs = [{"id": d["id"], "text": d["text"]} for d in ATLAS_DOCS]
+            t0 = time.monotonic()
+            events = []
+            record["stream_events"] = events
+            with client.stream("POST", "/api/v2/cases?stream=true", json={"task": ATLAS_TASK, "documents": docs},
+                               headers=tok("u-analyst")) as resp:
+                assert resp.status_code == 200 and resp.headers["content-type"].startswith("text/event-stream")
+                for line in resp.iter_lines():
+                    if line.startswith("data: "):
+                        events.append(json.loads(line[6:]))
+            record["workflow_seconds"] = round(time.monotonic() - t0, 2)
+            record["stream_events"] = events
+            thread = next(e["thread_id"] for e in events if e.get("type") == "started")
+            ended = {e["node"] for e in events if e.get("phase") == "end"}
+            for node in ("document_agent", "research_agent", "financial_agent", "risk_agent", "reporting_agent",
+                         "build_validation_package", "call_uaas", "enforcement"):
+                assert node in ended, f"{node} did not run"
+            assert not any(e.get("type") == "error" for e in events), [e for e in events if e.get("type") == "error"]
 
-        st = client.get(f"/api/v2/cases/{thread}", headers=tok("u-reviewer")).json()
-        assert st["status"] == "awaiting_standalone_review" and st["next"] == ["human_review"]  # native interrupt
-        assert st["interrupt"]["independent_validation"] == "NOT_PERFORMED"
-        rid = st["report_id"]
+            st = client.get(f"/api/v2/cases/{thread}", headers=tok("u-reviewer")).json()
+            assert st["status"] == "awaiting_standalone_review" and st["next"] == ["human_review"]  # native interrupt
+            assert st["interrupt"]["independent_validation"] == "NOT_PERFORMED"
+            rid = st["report_id"]
 
-        r = client.get(f"/api/v2/reports/{rid}", headers=tok("u-reviewer")).json()
-        usage, pkg = r["usage"], r["package"]
-        record["usage"], record["structured_report"] = usage, pkg["report"]["structured"]
-        record["tool_calls"] = [{k: t.get(k) for k in ("execution_id", "calling_agent", "tool_id", "status",
-                                                       "started_at", "duration_ms", "error")}
-                                for t in pkg["tool_executions"]]
-        assert usage["execution_mode"] == "live" and usage["orchestrator"] == "langgraph"
-        assert usage["llm_model"] == settings.llm_model and usage["llm_calls"] > 0
-        assert usage["prompt_tokens"] > 0 and usage["completion_tokens"] > 0
-        assert usage["thread_id"] == thread and r["validation"]["mode"] == "not_performed"
-        llm_agents = {e["agent"] for e in pkg["events"] if e["type"] == "llm.call"}
-        assert {"document_agent", "financial_agent", "reporting_agent"} <= llm_agents  # the model did the work
-        # the model selected tools; the guard executed them; arithmetic stayed deterministic
-        assert any(t["status"] == "succeeded" for t in pkg["tool_executions"])
-        calcs = {k["metric"]: Decimal(str(k["result"])) for k in pkg["calculations"]}
-        assert calcs.get("dscr") == Decimal("1.25") and calcs.get("debt_to_ebitda") == Decimal("1.60")
-        for c in pkg["claims"]:  # every extracted figure is cited to a page that contains its excerpt
-            page = next(p["text"] for d in pkg["documents"] if d["document_id"] == c["citation"]["document_id"]
-                        for p in d["pages"] if p["page"] == c["citation"]["page"])
-            assert c["citation"]["excerpt"] in page
+            r = client.get(f"/api/v2/reports/{rid}", headers=tok("u-reviewer")).json()
+            usage, pkg = r["usage"], r["package"]
+            record["usage"], record["structured_report"] = usage, pkg["report"]["structured"]
+            record["tool_calls"] = [{k: t.get(k) for k in ("execution_id", "calling_agent", "tool_id", "status",
+                                                           "started_at", "duration_ms", "error")}
+                                    for t in pkg["tool_executions"]]
+            assert usage["execution_mode"] == "live" and usage["orchestrator"] == "langgraph"
+            assert usage["llm_model"] == settings.llm_model and usage["llm_calls"] > 0
+            assert usage["prompt_tokens"] > 0 and usage["completion_tokens"] > 0
+            assert usage["thread_id"] == thread and r["validation"]["mode"] == "not_performed"
+            llm_agents = {e["agent"] for e in pkg["events"] if e["type"] == "llm.call"}
+            assert {"document_agent", "financial_agent", "reporting_agent"} <= llm_agents  # the model did the work
+            # the model selected tools; the guard executed them; arithmetic stayed deterministic
+            assert any(t["status"] == "succeeded" for t in pkg["tool_executions"])
+            calcs = {k["metric"]: Decimal(str(k["result"])) for k in pkg["calculations"]}
+            expected_ratios = {
+                "dscr": ("1.25", "0.01"),
+                "debt_to_ebitda": ("1.60", "0.01"),
+                "current_ratio": ("1.60", "0.01"),
+                "ebitda_margin": ("19.2", "0.1"),
+                "revenue_growth": ("18.2", "0.1"),
+            }
+            for metric, (expected, precision) in expected_ratios.items():
+                assert metric in calcs, f"Missing calculation: {metric}"
+                assert calcs[metric].quantize(Decimal(precision)) == Decimal(expected), metric
 
-        # authenticated human review through the LangGraph interrupt; the preparer cannot approve
-        bad = client.post(f"/api/v2/cases/{thread}/review", json={"action": "approve",
-                                                                   "acknowledge_not_validated": True},
-                          headers=tok("u-analyst"))
-        assert bad.status_code in (403, 409) or bad.json().get("status") == "awaiting_standalone_review"
-        done = client.post(f"/api/v2/cases/{thread}/review", json={"action": "approve",
-                                                                    "acknowledge_not_validated": True},
-                           headers=tok("u-reviewer")).json()
-        assert done["status"] == "standalone_approved"
-        final = client.get(f"/api/v2/reports/{rid}", headers=tok("u-reviewer")).json()
-        assert final["state"] == "STANDALONE_APPROVED" and not final["released"]
+            record["financial_ratios"] = {
+                metric: str(calcs[metric]) for metric in expected_ratios
+            }
 
-        pdf = client.get(f"/api/v1/reports/{rid}/export.pdf", headers=tok("u-reviewer"))
-        js = client.get(f"/api/v1/reports/{rid}/export.json", headers=tok("u-reviewer")).json()
-        assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
-        assert js["validation_banner"].startswith("Independent validation: Not performed.")
-        ev = client.get(f"/api/v2/evidence-exports/{rid}", headers=tok("u-auditor")).json()
-        assert ev["is_validation_report"] is False and ev["model"]["live_llm_execution"] is True
-        assert ev["model"]["model_id"] == settings.llm_model and ev["thread_id"] == thread
-        assert all(t["started_at"] and t["completed_at"] for t in ev["tool_executions"])
-        record["evidence_sha256"] = ev["integrity"]["evidence_sha256"]
+            for calculation in pkg["calculations"]:
+                assert calculation["tool_execution_id"]
 
-        db = PgDatabase.for_url(db_url)
-        n = db.execute("SELECT count(*) FROM tool_executions WHERE report_id=?", (rid,)).fetchone()[0]
-        assert n == len(pkg["tool_executions"])
-        assert db.execute("SELECT kind FROM reviews WHERE report_id=?", (rid,)).fetchone()[0] == "standalone_approval"
-    record["finished_at"] = time.time()
-    print("evidence:", _record(record))
+            assert any(
+                t["tool_id"] == "record_extracted_figure"
+                and t["status"] == "succeeded"
+                for t in pkg["tool_executions"]
+            ), "No successful model-grounded figure extraction"
+
+            structured = pkg["report"]["structured"]
+            assert structured["conclusion"] == "within policy"
+            assert not structured["data_gaps"]
+            assert not structured["requests"]
+            assert any(
+                risk["kind"] == "facility_included"
+                for risk in structured["key_risks"]
+            )
+            assert not any(
+                risk["kind"] == "facility_unconfirmed"
+                for risk in structured["key_risks"]
+            )
+            for c in pkg["claims"]:  # every extracted figure is cited to a page that contains its excerpt
+                page = next(p["text"] for d in pkg["documents"] if d["document_id"] == c["citation"]["document_id"]
+                            for p in d["pages"] if p["page"] == c["citation"]["page"])
+                assert c["citation"]["excerpt"] in page
+
+            # authenticated human review through the LangGraph interrupt; the preparer cannot approve
+            bad = client.post(f"/api/v2/cases/{thread}/review", json={"action": "approve",
+                                                                       "acknowledge_not_validated": True},
+                              headers=tok("u-analyst"))
+            assert bad.status_code in (403, 409) or bad.json().get("status") == "awaiting_standalone_review"
+            done = client.post(f"/api/v2/cases/{thread}/review", json={"action": "approve",
+                                                                        "acknowledge_not_validated": True},
+                               headers=tok("u-reviewer")).json()
+            assert done["status"] == "standalone_approved"
+            final = client.get(f"/api/v2/reports/{rid}", headers=tok("u-reviewer")).json()
+            assert final["state"] == "STANDALONE_APPROVED" and not final["released"]
+
+            pdf = client.get(f"/api/v1/reports/{rid}/export.pdf", headers=tok("u-reviewer"))
+            js_response = client.get(f"/api/v1/reports/{rid}/export.json", headers=tok("u-reviewer"))
+            assert js_response.status_code == 200
+            (directory / "report.json").write_bytes(js_response.content)
+            js = js_response.json()
+            assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
+            (directory / "report.pdf").write_bytes(pdf.content)
+            assert js["validation_banner"].startswith("Independent validation: Not performed.")
+            ev_response = client.get(f"/api/v2/evidence-exports/{rid}", headers=tok("u-auditor"))
+            assert ev_response.status_code == 200
+            (directory / "execution-evidence.json").write_bytes(ev_response.content)
+            ev = ev_response.json()
+            assert ev["is_validation_report"] is False and ev["model"]["live_llm_execution"] is True
+            assert ev["model"]["model_id"] == settings.llm_model and ev["thread_id"] == thread
+            assert all(t["started_at"] and t["completed_at"] for t in ev["tool_executions"])
+            from creditguard.validation.package import payload_sha256
+
+            assert ev["independent_validation"]["status"] == "NOT_PERFORMED"
+            body = {k: v for k, v in ev.items() if k != "integrity"}
+            assert ev["integrity"]["evidence_sha256"] == payload_sha256(body)
+            record["evidence_sha256"] = ev["integrity"]["evidence_sha256"]
+
+            db = PgDatabase.for_url(db_url)
+            n = db.execute("SELECT count(*) FROM tool_executions WHERE report_id=?", (rid,)).fetchone()[0]
+            assert n == len(pkg["tool_executions"])
+            assert db.execute("SELECT kind FROM reviews WHERE report_id=?", (rid,)).fetchone()[0] == "standalone_approval"
+        record["acceptance_status"] = "PASS"
+    except BaseException as exc:
+        record["acceptance_status"] = "FAIL"
+        record["errors"].append({"exception_type": type(exc).__name__})
+        raise
+    finally:
+        record["finished_at"] = time.time()
+        print("evidence:", _record(record, directory))
