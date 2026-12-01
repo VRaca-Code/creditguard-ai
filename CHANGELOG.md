@@ -2,6 +2,40 @@
 
 All notable changes to CreditGuard AI. Versions follow semantic versioning. Until 1.0 the API may change.
 
+## [Unreleased] - M1 LLM-02 standalone live acceptance
+
+### Fixed
+
+- Preserve original source document text and policy hash integrity.
+- Return expected authentication and authorization errors through FastAPI.
+- Verify unauthorized approval rejection and unchanged workflow state.
+- Respect optional LangGraph dependencies in base CI.
+
+### Verified
+
+- Local offline regression: 589 passed, 14 skipped, 11 warnings.
+- All 18 GitHub CI checks passed at commit `6a3ef0f`.
+- Live workflow #4 passed in 1 minute 16 seconds.
+- Real OpenAI underwriting through LangChain and LangGraph.
+- PostgreSQL business persistence and checkpoints.
+- All five financial ratios independently recalculated correctly.
+- 40 successful governed tool executions; no recorded errors.
+- Authenticated standalone human approval and PDF/JSON exports.
+- Execution evidence integrity hash independently recomputed.
+- Original evidence files archived with SHA-256 fingerprints.
+
+### Remaining
+
+- LLM-02 merge and post-merge verification.
+- Restricted synthetic-data portfolio deployment.
+- Deployment security, audit attribution and recovery assurance.
+
+Independent validation: NOT_PERFORMED.
+UAAS remains deferred by design.
+No release version change.
+
+Evidence: [LLM-02 acceptance results](docs/evidence/llm-02/ACCEPTANCE_RESULTS.md).
+
 ## [Unreleased] - M1 LLM-01 development
 
 ### Added
@@ -36,14 +70,15 @@ All notable changes to CreditGuard AI. Versions follow semantic versioning. Unti
 - Live OpenAI regression: 3 passed in 51.14 seconds.
 - Normal Atlas assessment: 18.52 seconds, all five ratios correct.
 - Successful live evidence archived with SHA-256 fingerprints.
-- GitHub acceptance of the latest corrections remains pending.
+- Final GitHub CI runs #22 and #23 passed all 18 checks.
+- PostgreSQL regression: 583 passed, 1 skipped.
+- PR #2 merged at `0a9ff6b`; post-merge CI #24 passed.
 
 ### Remaining
 
 
-- Full live standalone underwriting (LLM-02).
+- LLM-02 tracked in the subsequent entry above.
 - Recovery assurance and external testing security.
-- LLM-01 merge and post-merge verification.
 
 Independent validation remains NOT_PERFORMED.
 UAAS integration remains deferred by design.
@@ -88,7 +123,7 @@ Evidence: [LLM-01 verification results](docs/evidence/llm-01/VERIFICATION_RESULT
 
 ### Remaining
 
-- Successful CI on main after merging PR #1.
+- M0 accepted on main at `71632aa`; post-merge CI #17 passed.
 - Live LLM model availability and compatibility verification.
 - Full live underwriting with recorded execution evidence.
 - Further LangGraph recovery assurance.

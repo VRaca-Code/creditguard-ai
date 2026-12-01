@@ -18,15 +18,16 @@ independently validated.
 
 All companies, people and figures in this repository are synthetic and marked `DEMO DATA` or `SYNTHETIC`.
 
-## Current GitHub development status - 2026-11-30
+## Current GitHub development status - 2026-12-01
 
-The integrated standalone platform has now executed successfully
-on GitHub Actions at commit `9ab0004`.
+The integrated standalone platform has passed offline and live
+underwriting acceptance on GitHub Actions. M0 and LLM-01 are
+accepted on main. LLM-02 passed live acceptance at commit `6a3ef0f`.
 
 | Component | Current verification status |
 | --- | --- |
 | Dependency lockfiles | All four committed and installation verified |
-| GitHub Actions | All nine jobs passed on the development branch |
+| GitHub Actions | M0 and LLM-01 accepted on main; LLM-02 passed all 18 branch checks |
 | FastAPI | Integrated execution passed |
 | PostgreSQL, SQLAlchemy, Alembic | Regression and schema checks passed |
 | pgvector | Regression passed |
@@ -38,18 +39,21 @@ on GitHub Actions at commit `9ab0004`.
 | Standalone underwriting | All 14 offline smoke checks passed |
 | Real Next.js Playwright integration | 3 tests passed |
 | Dependency security audits | Audit gates passed |
-| Live LLM underwriting | Pending |
+| Live LLM underwriting | OpenAI live standalone acceptance passed |
 | Independent UAAS validation | NOT_PERFORMED |
 
 See [GitHub M0 acceptance evidence](docs/evidence/github-m0/ACCEPTANCE_RESULTS.md)
 for detailed results and limitations.
 
-The original v0.9.0 status below is retained for historical
-reference. M0 requires successful CI on main after merging PR #1.
+Live verification: [LLM-01](docs/evidence/llm-01/VERIFICATION_RESULTS.md)
+and [LLM-02](docs/evidence/llm-02/ACCEPTANCE_RESULTS.md).
+
+The original v0.9.0 status below is retained for historical reference.
 
 CreditGuard is not yet v1.0 or production ready.
-Live LLM verification and remaining acceptance requirements
-must be completed before the v1.0 release.
+LLM-02 repository finalization, recovery assurance and remaining
+acceptance requirements must be completed before the v1.0 release.
+A restricted synthetic-data portfolio deployment is the next objective.
 
 ## Status at v0.9.0
 
@@ -115,8 +119,9 @@ for regression tests and offline demos and is never presented as live LLM execut
 
 ## Live LLM configuration
 
-OpenAI is the primary provider. The model ID is configurable; `gpt-6.2-sol` is the proposed initial model
-(API availability and compatibility with CreditGuard remain to be verified).
+OpenAI is the primary provider. The configurable model `gpt-6.2-sol`
+has passed live compatibility and standalone underwriting acceptance.
+Live Anthropic verification remains pending.
 
 ```bash
 export LLM_PROVIDER=langchain_openai LLM_MODEL=gpt-6.2-sol OPENAI_API_KEY=...      # primary

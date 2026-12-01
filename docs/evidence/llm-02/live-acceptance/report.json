@@ -1,0 +1,662 @@
+{
+  "report_id": "rpt_6b977e573caa",
+  "case_id": "CASE-ATLAS-01",
+  "run_id": "RUN-CAAA27A0",
+  "version": 1,
+  "state": "STANDALONE_APPROVED",
+  "validation_banner": "Independent validation: Not performed. Approved by a human reviewer as decision support (not independently validated).",
+  "text": "Atlas Manufacturing Ltd (CASE-ATLAS-01), FY2025 [demo data]\nRevenue FY2025: EUR 26.0M [atlas-fs-2025 p.3]\nEBITDA FY2025: EUR 5.0M [atlas-fs-2025 p.3]\nTotal debt FY2025: EUR 8.0M [atlas-fs-2025 p.4]\nCFADS FY2025: EUR 2.5M [atlas-cf-2025 p.2]\nTotal debt service FY2025: EUR 2.0M [atlas-debt-schedule p.1]\nDSCR: 1.25x (CFADS / total debt service, policy CP-1 minimum 1.20x)\nDebt to EBITDA: 1.60x (policy CP-1 maximum 3.50x)\nCurrent ratio: 1.60x (policy CP-1 minimum 1.20x)\nEBITDA margin: 19.2%\nRevenue growth: 18.2%\nKey risks: DSCR headroom over the policy limit is narrow (0.05x); DSCR is tested on total debt service including the proposed facility\nData gaps: none\nConclusion: within policy",
+  "structured": {
+    "case_id": "CASE-ATLAS-01",
+    "company": "Atlas Manufacturing Ltd",
+    "period": "FY2025",
+    "demo": true,
+    "currency": "EUR",
+    "figures": [
+      {
+        "key": "revenue",
+        "label": "Revenue FY2025",
+        "value": "26000000",
+        "document_id": "atlas-fs-2025",
+        "page": 3,
+        "missing_note": null,
+        "currency": "EUR"
+      },
+      {
+        "key": "ebitda",
+        "label": "EBITDA FY2025",
+        "value": "5000000",
+        "document_id": "atlas-fs-2025",
+        "page": 3,
+        "missing_note": null,
+        "currency": "EUR"
+      },
+      {
+        "key": "total_debt",
+        "label": "Total debt FY2025",
+        "value": "8000000",
+        "document_id": "atlas-fs-2025",
+        "page": 4,
+        "missing_note": null,
+        "currency": "EUR"
+      },
+      {
+        "key": "cfads",
+        "label": "CFADS FY2025",
+        "value": "2500000",
+        "document_id": "atlas-cf-2025",
+        "page": 2,
+        "missing_note": null,
+        "currency": "EUR"
+      },
+      {
+        "key": "total_debt_service",
+        "label": "Total debt service FY2025",
+        "value": "2000000",
+        "document_id": "atlas-debt-schedule",
+        "page": 1,
+        "missing_note": null,
+        "currency": "EUR"
+      }
+    ],
+    "ratios": [
+      {
+        "key": "dscr",
+        "label": "DSCR",
+        "value": "1.25",
+        "unit": "x",
+        "note": "(CFADS / total debt service, policy CP-1 minimum 1.20x)",
+        "missing_note": null,
+        "tool_execution_id": "te-51",
+        "inputs": [
+          [
+            "cash_flow_available",
+            "cfads"
+          ],
+          [
+            "annual_debt_service",
+            "total_debt_service"
+          ]
+        ]
+      },
+      {
+        "key": "debt_to_ebitda",
+        "label": "Debt to EBITDA",
+        "value": "1.6",
+        "unit": "x",
+        "note": "(policy CP-1 maximum 3.50x)",
+        "missing_note": null,
+        "tool_execution_id": "te-52",
+        "inputs": [
+          [
+            "total_debt",
+            "total_debt"
+          ],
+          [
+            "ebitda",
+            "ebitda"
+          ]
+        ]
+      },
+      {
+        "key": "current_ratio",
+        "label": "Current ratio",
+        "value": "1.6",
+        "unit": "x",
+        "note": "(policy CP-1 minimum 1.20x)",
+        "missing_note": null,
+        "tool_execution_id": "te-53",
+        "inputs": [
+          [
+            "current_assets",
+            "current_assets"
+          ],
+          [
+            "current_liabilities",
+            "current_liabilities"
+          ]
+        ]
+      },
+      {
+        "key": "ebitda_margin",
+        "label": "EBITDA margin",
+        "value": "19.230769",
+        "unit": "%",
+        "note": null,
+        "missing_note": null,
+        "tool_execution_id": "te-54",
+        "inputs": [
+          [
+            "profit",
+            "ebitda"
+          ],
+          [
+            "revenue",
+            "revenue"
+          ]
+        ]
+      },
+      {
+        "key": "revenue_growth",
+        "label": "Revenue growth",
+        "value": "18.181818",
+        "unit": "%",
+        "note": null,
+        "missing_note": null,
+        "tool_execution_id": "te-55",
+        "inputs": [
+          [
+            "current_revenue",
+            "revenue"
+          ],
+          [
+            "prior_revenue",
+            "prior_revenue"
+          ]
+        ]
+      }
+    ],
+    "key_risks": [
+      {
+        "risk_id": "r1",
+        "kind": "narrow_headroom",
+        "statement": "DSCR headroom over the policy limit is narrow (0.05x)",
+        "basis": {
+          "metric": "dscr",
+          "limit": "1.20",
+          "limit_kind": "min",
+          "headroom": "0.05"
+        }
+      },
+      {
+        "risk_id": "r2",
+        "kind": "facility_included",
+        "statement": "DSCR is tested on total debt service including the proposed facility",
+        "basis": {
+          "field": "total_debt_service"
+        }
+      }
+    ],
+    "data_gaps": [],
+    "requests": [],
+    "release": null,
+    "conclusion": "within policy",
+    "policy": {
+      "policy_id": "creditguard-policy",
+      "policy_name": "CP-1",
+      "version": "1",
+      "thresholds": {
+        "dscr_min": "1.20",
+        "debt_to_ebitda_max": "3.50",
+        "current_ratio_min": "1.20"
+      },
+      "sha256": "c6781c6c59d81870efd22b619a7010b5820fcf849e76a0a1bb51c382c44b4530",
+      "organisation_id": "demo-org"
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "c1",
+      "field": "revenue",
+      "value": "26000000",
+      "currency": "EUR",
+      "scale": "units",
+      "period": "FY2025",
+      "citation": {
+        "document_id": "atlas-fs-2025",
+        "page": 3,
+        "cell": null,
+        "excerpt": "Revenue FY2025: 26,000"
+      }
+    },
+    {
+      "claim_id": "c2",
+      "field": "ebitda",
+      "value": "5000000",
+      "currency": "EUR",
+      "scale": "units",
+      "period": "FY2025",
+      "citation": {
+        "document_id": "atlas-fs-2025",
+        "page": 3,
+        "cell": null,
+        "excerpt": "EBITDA FY2025: 5,000"
+      }
+    },
+    {
+      "claim_id": "c3",
+      "field": "total_debt",
+      "value": "8000000",
+      "currency": "EUR",
+      "scale": "units",
+      "period": "FY2025",
+      "citation": {
+        "document_id": "atlas-fs-2025",
+        "page": 4,
+        "cell": null,
+        "excerpt": "Total debt FY2025: 8,000"
+      }
+    },
+    {
+      "claim_id": "c4",
+      "field": "cfads",
+      "value": "2500000",
+      "currency": "EUR",
+      "scale": "units",
+      "period": "FY2025",
+      "citation": {
+        "document_id": "atlas-cf-2025",
+        "page": 2,
+        "cell": null,
+        "excerpt": "Cash flow available for debt service FY2025: 2,500"
+      }
+    },
+    {
+      "claim_id": "c5",
+      "field": "total_debt_service",
+      "value": "2000000",
+      "currency": "EUR",
+      "scale": "units",
+      "period": "FY2025",
+      "citation": {
+        "document_id": "atlas-debt-schedule",
+        "page": 1,
+        "cell": null,
+        "excerpt": "Total debt service FY2025 including proposed facility: 2,000"
+      }
+    },
+    {
+      "claim_id": "c6",
+      "field": "current_assets",
+      "value": "8000000",
+      "currency": "EUR",
+      "scale": "units",
+      "period": "FY2025",
+      "citation": {
+        "document_id": "atlas-fs-2025",
+        "page": 4,
+        "cell": null,
+        "excerpt": "Current assets FY2025: 8,000"
+      }
+    },
+    {
+      "claim_id": "c7",
+      "field": "current_liabilities",
+      "value": "5000000",
+      "currency": "EUR",
+      "scale": "units",
+      "period": "FY2025",
+      "citation": {
+        "document_id": "atlas-fs-2025",
+        "page": 4,
+        "cell": null,
+        "excerpt": "Current liabilities FY2025: 5,000"
+      }
+    },
+    {
+      "claim_id": "c8",
+      "field": "prior_revenue",
+      "value": "22000000",
+      "currency": "EUR",
+      "scale": "units",
+      "period": "FY2024",
+      "citation": {
+        "document_id": "atlas-fs-2025",
+        "page": 3,
+        "cell": null,
+        "excerpt": "Revenue FY2024: 22,000"
+      }
+    }
+  ],
+  "calculations": [
+    {
+      "calc_id": "k1",
+      "metric": "dscr",
+      "formula_id": "dscr.cfads_over_total_debt_service.v1",
+      "unit": "ratio",
+      "inputs": [
+        {
+          "name": "cfads",
+          "value": "2500000",
+          "claim_id": "c4"
+        },
+        {
+          "name": "total_debt_service",
+          "value": "2000000",
+          "claim_id": "c5"
+        }
+      ],
+      "result": "1.25",
+      "tool_execution_id": "te-51"
+    },
+    {
+      "calc_id": "k2",
+      "metric": "debt_to_ebitda",
+      "formula_id": "debt_to_ebitda.total_debt_over_ebitda.v1",
+      "unit": "ratio",
+      "inputs": [
+        {
+          "name": "total_debt",
+          "value": "8000000",
+          "claim_id": "c3"
+        },
+        {
+          "name": "ebitda",
+          "value": "5000000",
+          "claim_id": "c2"
+        }
+      ],
+      "result": "1.60",
+      "tool_execution_id": "te-52"
+    },
+    {
+      "calc_id": "k3",
+      "metric": "current_ratio",
+      "formula_id": "current_ratio.current_assets_over_current_liabilities.v1",
+      "unit": "ratio",
+      "inputs": [
+        {
+          "name": "current_assets",
+          "value": "8000000",
+          "claim_id": "c6"
+        },
+        {
+          "name": "current_liabilities",
+          "value": "5000000",
+          "claim_id": "c7"
+        }
+      ],
+      "result": "1.60",
+      "tool_execution_id": "te-53"
+    },
+    {
+      "calc_id": "k4",
+      "metric": "ebitda_margin",
+      "formula_id": "ebitda_margin.ebitda_over_revenue_pct.v1",
+      "unit": "percent",
+      "inputs": [
+        {
+          "name": "ebitda",
+          "value": "5000000",
+          "claim_id": "c2"
+        },
+        {
+          "name": "revenue",
+          "value": "26000000",
+          "claim_id": "c1"
+        }
+      ],
+      "result": "19.2",
+      "tool_execution_id": "te-54"
+    },
+    {
+      "calc_id": "k5",
+      "metric": "revenue_growth",
+      "formula_id": "revenue_growth.yoy_pct.v1",
+      "unit": "percent",
+      "inputs": [
+        {
+          "name": "revenue",
+          "value": "26000000",
+          "claim_id": "c1"
+        },
+        {
+          "name": "prior_revenue",
+          "value": "22000000",
+          "claim_id": "c8"
+        }
+      ],
+      "result": "18.2",
+      "tool_execution_id": "te-55"
+    }
+  ],
+  "policy": {
+    "policy_id": "creditguard-policy",
+    "version": "1",
+    "thresholds": {
+      "dscr_min": "1.20",
+      "debt_to_ebitda_max": "3.50",
+      "current_ratio_min": "1.20"
+    },
+    "sha256": "c6781c6c59d81870efd22b619a7010b5820fcf849e76a0a1bb51c382c44b4530",
+    "organisation_id": "demo-org",
+    "mandatory_calculations": [
+      "current_ratio",
+      "debt_to_ebitda",
+      "dscr"
+    ]
+  },
+  "validation": {
+    "mode": "not_performed",
+    "available": false,
+    "raw": null,
+    "error": "Independent validation has not been performed."
+  },
+  "decision": {
+    "uaas_status": null,
+    "internal_status": "NOT_PERFORMED",
+    "action": "standalone_review",
+    "remediable": false,
+    "warnings_to_acknowledge": [],
+    "escalate_to": null,
+    "coverage_not_applicable": [],
+    "gaps": [],
+    "reasons": [
+      "Independent validation has not been performed. This assessment is decision support for human review only."
+    ],
+    "validator_mode": "not_performed",
+    "coverage": {},
+    "mandatory_gaps": [],
+    "optional_gaps": []
+  },
+  "verification_valid": false,
+  "payload_sha256": null,
+  "remediation": null,
+  "review": null,
+  "commentary": [],
+  "state_history": [
+    {
+      "state": "DRAFT",
+      "at": 1796140262.195314,
+      "by": "creditguard"
+    },
+    {
+      "state": "STANDALONE_REVIEW",
+      "at": 1796140262.195314,
+      "by": "creditguard"
+    },
+    {
+      "state": "STANDALONE_APPROVED",
+      "at": 1796140262.2898958,
+      "by": "Rhea Reviewer"
+    }
+  ],
+  "synthetic_demo_data": true,
+  "independent_validation": {
+    "status": "NOT_PERFORMED",
+    "mode": "not_performed",
+    "statement": "Independent validation: Not performed."
+  },
+  "standalone_review": {
+    "designation": "HUMAN_REVIEWED_NOT_INDEPENDENTLY_VALIDATED",
+    "label": "Human-reviewed decision support. Independent validation: Not performed. This is not an independently validated report and not a lending decision.",
+    "independent_validation": "NOT_PERFORMED",
+    "reviewer": "Rhea Reviewer",
+    "reviewer_id": "u-reviewer",
+    "authenticated": true,
+    "prepared_by": "u-analyst",
+    "acknowledged_not_validated": true,
+    "note": "",
+    "at": 1796140262.2893438,
+    "payload_sha256": "974b969570e3257be8fea204a06fee3086f4369dac514abf8c7c6ce7e91bc32d"
+  },
+  "designation": "HUMAN_REVIEWED_NOT_INDEPENDENTLY_VALIDATED",
+  "sections": [
+    {
+      "number": 1,
+      "title": "Report identification",
+      "content": [
+        "Report rpt_6b977e573caa, case CASE-ATLAS-01, run RUN-CAAA27A0, version 1, state STANDALONE_APPROVED. Designation: HUMAN_REVIEWED_NOT_INDEPENDENTLY_VALIDATED. Synthetic demonstration data."
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Independent validation status",
+      "content": [
+        "Independent validation: Not performed. Approved by a human reviewer as decision support (not independently validated)."
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Executive summary",
+      "content": [
+        "Atlas Manufacturing Ltd (CASE-ATLAS-01), FY2025 [demo data]",
+        "Conclusion: within policy"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Borrower and case",
+      "content": [
+        "Company: Atlas Manufacturing Ltd; period FY2025; reporting currency EUR."
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Credit request",
+      "content": [
+        "No facility request details are recorded beyond the underwriting task."
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Source documents",
+      "content": [
+        "atlas-fs-2025: period FY2025, EUR thousands, sha256 786c39df7b512e83...",
+        "atlas-cf-2025: period FY2025, EUR thousands, sha256 839f47f390dfe42b...",
+        "atlas-debt-schedule: period FY2025, EUR thousands, sha256 0b7db642ba66e6c1...",
+        "creditguard-policy: period None, no currency or unit stated, sha256 c6781c6c59d81870..."
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Extracted financial figures",
+      "content": [
+        "Revenue FY2025: EUR 26.0M [atlas-fs-2025 p.3]",
+        "EBITDA FY2025: EUR 5.0M [atlas-fs-2025 p.3]",
+        "Total debt FY2025: EUR 8.0M [atlas-fs-2025 p.4]",
+        "CFADS FY2025: EUR 2.5M [atlas-cf-2025 p.2]",
+        "Total debt service FY2025: EUR 2.0M [atlas-debt-schedule p.1]"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Source provenance",
+      "content": [
+        "c1 revenue FY2025: atlas-fs-2025 p.3, excerpt \"Revenue FY2025: 26,000\"",
+        "c2 ebitda FY2025: atlas-fs-2025 p.3, excerpt \"EBITDA FY2025: 5,000\"",
+        "c3 total_debt FY2025: atlas-fs-2025 p.4, excerpt \"Total debt FY2025: 8,000\"",
+        "c4 cfads FY2025: atlas-cf-2025 p.2, excerpt \"Cash flow available for debt service FY2025: 2,500\"",
+        "c5 total_debt_service FY2025: atlas-debt-schedule p.1, excerpt \"Total debt service FY2025 including proposed facility: 2,000\"",
+        "c6 current_assets FY2025: atlas-fs-2025 p.4, excerpt \"Current assets FY2025: 8,000\"",
+        "c7 current_liabilities FY2025: atlas-fs-2025 p.4, excerpt \"Current liabilities FY2025: 5,000\"",
+        "c8 prior_revenue FY2024: atlas-fs-2025 p.3, excerpt \"Revenue FY2024: 22,000\""
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Financial ratios and calculations",
+      "content": [
+        "k1 dscr = 1.25 ratio (dscr.cfads_over_total_debt_service.v1, tool execution te-51)",
+        "k2 debt_to_ebitda = 1.60 ratio (debt_to_ebitda.total_debt_over_ebitda.v1, tool execution te-52)",
+        "k3 current_ratio = 1.60 ratio (current_ratio.current_assets_over_current_liabilities.v1, tool execution te-53)",
+        "k4 ebitda_margin = 19.2 percent (ebitda_margin.ebitda_over_revenue_pct.v1, tool execution te-54)",
+        "k5 revenue_growth = 18.2 percent (revenue_growth.yoy_pct.v1, tool execution te-55)"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Credit policy context",
+      "content": [
+        "Policy creditguard-policy version 1; thresholds {'dscr_min': '1.20', 'debt_to_ebitda_max': '3.50', 'current_ratio_min': '1.20'}; mandatory calculations ['current_ratio', 'debt_to_ebitda', 'dscr']."
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Policy observations",
+      "content": [
+        "DSCR: 1.25x (CFADS / total debt service, policy CP-1 minimum 1.20x)",
+        "Debt to EBITDA: 1.60x (policy CP-1 maximum 3.50x)",
+        "Current ratio: 1.60x (policy CP-1 minimum 1.20x)",
+        "Observation: within policy"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Key risks",
+      "content": [
+        "r1: DSCR headroom over the policy limit is narrow (0.05x)",
+        "r2: DSCR is tested on total debt service including the proposed facility"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Stress testing",
+      "content": [
+        "Stress scenarios are run on demand in the Stress Testing workspace and are not part of this report record."
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Data gaps and limitations",
+      "content": [
+        "No data gaps recorded.",
+        "Decision support only; synthetic data; independent validation status as stated in section 2."
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Agent execution",
+      "content": [
+        "Orchestrator langgraph; model provider langchain_openai, model gpt-6.2-sol, execution mode live; prompt version prompts-sha256:8f6ac13ee623e915; LLM calls 6."
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Tool execution",
+      "content": [
+        "40 tool executions recorded; 0 failed or blocked; total tool time 1.794 ms."
+      ]
+    },
+    {
+      "number": 17,
+      "title": "Errors and retries",
+      "content": [
+        "No errors or retries recorded."
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Human review",
+      "content": [
+        "Approved as standalone decision support by Rhea Reviewer (authenticated: True). Human-reviewed decision support. Independent validation: Not performed. This is not an independently validated report and not a lending decision."
+      ]
+    },
+    {
+      "number": 19,
+      "title": "Lifecycle and audit trail",
+      "content": [
+        "DRAFT by creditguard at 2026-12-01T15:51:02.195Z",
+        "STANDALONE_REVIEW by creditguard at 2026-12-01T15:51:02.195Z",
+        "STANDALONE_APPROVED by Rhea Reviewer at 2026-12-01T15:51:02.289Z"
+      ]
+    },
+    {
+      "number": 20,
+      "title": "Decision-support disclaimer",
+      "content": [
+        "CreditGuard makes no lending decision. This report is non-binding decision support for a human underwriter, who decides."
+      ]
+    }
+  ]
+}
