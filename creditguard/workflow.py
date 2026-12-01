@@ -38,7 +38,7 @@ class CaseResult:
 
 def new_run(settings: Settings, message: str, documents: list[dict], *, approval_present: bool = False,
             seed: int | None = None, fault: FaultInjector | None = None, case_id: str | None = None,
-            remediation=None) -> Run:
+            remediation=None, portfolio_thread_id=None) -> Run:
     """Everything one run needs, fresh per call: the case's documents, trace, model client and approved policy."""
     trace = TraceRecorder()
     ctx = RunContext(
@@ -53,6 +53,35 @@ def new_run(settings: Settings, message: str, documents: list[dict], *, approval
                               timeout=settings.llm_timeout_s,
                               reasoning_effort=settings.llm_reasoning_effort)
     llm = LLMClient(provider, trace, seed=seed)
+    if settings.portfolio_mode:
+        from .db import open_database
+        from .persistence.portfolio_quotas import (
+            PortfolioQuotaExceeded,
+            PortfolioQuotaStore,
+        )
+
+        if not portfolio_thread_id:
+            raise PortfolioQuotaExceeded("Portfolio execution admission required")
+
+        if settings.llm_provider not in ("deterministic", "langchain_openai"):
+            raise PermissionError("Provider unavailable in portfolio mode")
+
+        store = PortfolioQuotaStore(open_database(settings.db_path))
+
+        def reserve():
+            store.reserve_attempt(
+                portfolio_thread_id,
+                attempt_limit=settings.portfolio_llm_attempt_limit,
+            )
+
+        llm.request_guard = reserve
+        llm.max_output_tokens = settings.portfolio_max_output_tokens
+
+        if settings.llm_provider == "langchain_openai":
+            provider.chat = provider.chat.model_copy(
+                update={"max_tokens": settings.portfolio_max_output_tokens}
+            )
+
     registry = PolicyRegistry(settings.db_path)
     if settings.seed_demo_policy:
         registry.seed_demo(settings.organisation_id)

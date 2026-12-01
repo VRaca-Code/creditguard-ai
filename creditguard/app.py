@@ -109,7 +109,7 @@ def create_app(settings: Settings | None = None) -> Starlette:
             "app_env": settings.app_env, "validator_mode": settings.validator_mode,
             "llm_provider": settings.llm_provider, "llm_model": settings.llm_model,
             "max_agent_retries": settings.max_agent_retries,
-            "fault_injection_allowed": not settings.is_production, "agents": list(AGENT_IDS),
+            "fault_injection_allowed": settings.fault_injection_allowed, "agents": list(AGENT_IDS),
             "auth_required": bool(settings.api_token) or verifier is not None,
             "auth_mode": identity_mode,
             "reviewer_auth_required": settings.is_production or bool(settings.reviewer_tokens),
@@ -420,7 +420,10 @@ def create_app(settings: Settings | None = None) -> Starlette:
     inner.state.settings = settings
     inner.state.metrics = metrics
     # request controls wrap everything: correlation ids, logs, security headers, size limit, rate limit, metrics
-    app = RequestControls(inner, max_bytes=settings.max_request_bytes, per_minute=settings.rate_limit_per_minute,
+    from .security.portfolio import PortfolioRoutes
+
+    controlled = PortfolioRoutes(inner) if settings.portfolio_mode else inner
+    app = RequestControls(controlled, max_bytes=settings.max_request_bytes, per_minute=settings.rate_limit_per_minute,
                           metrics=metrics, router=inner)
     app.state = inner.state
     return app

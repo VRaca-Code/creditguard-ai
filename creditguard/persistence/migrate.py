@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 SQL_DIR = Path(__file__).with_name("sql")
-CORE = ("0001_core",)
+CORE = ("0001_core", "0003_portfolio_quotas")
 VECTOR = ("0002_pgvector",)
 
 
@@ -28,7 +28,7 @@ def applied(db) -> set[str]:
 
 def migrate(db, *, with_pgvector: bool = False) -> list[str]:
     done, ran = applied(db), []
-    for v in CORE + (VECTOR if with_pgvector else ()):
+    for v in sorted(CORE + (VECTOR if with_pgvector else ())):
         if v in done:
             continue
         with db.tx():

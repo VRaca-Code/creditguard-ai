@@ -20,6 +20,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from ..config import Settings
+from ..persistence.portfolio_quotas import PortfolioQuotaExceeded
 from . import schemas, usecases
 from .errors import error_body, map_exception, validation_details
 from .security import Forbidden, Unauthenticated, authorise, principal_from_header
@@ -50,8 +51,11 @@ def create_app(settings: Settings | None = None):
     app.state.settings, app.state.service = settings, service
 
     # -- dependency injection ---------------------------------------------------------------------------------
-    def current_principal(authorization: Annotated[str | None, Header()] = None):
-        return principal_from_header(settings, verifier, authorization)
+    def current_principal(request: Request, authorization: Annotated[str | None, Header()] = None):
+        principal = principal_from_header(settings, verifier, authorization)
+        if principal is not None:
+            request.state.principal_sub = principal.sub
+        return principal
 
     def require(permission: str | None = None):
         def dep(principal=Depends(current_principal)):
@@ -70,6 +74,8 @@ def create_app(settings: Settings | None = None):
         return JSONResponse(error_body("The request is not valid.", "validation_error", cid(request),
                                        validation_details(exc.errors())), status_code=422)
 
+    @app.exception_handler(PortfolioQuotaExceeded)
+    @app.exception_handler(KeyError)
     @app.exception_handler(Unauthenticated)
     @app.exception_handler(Forbidden)
     @app.exception_handler(Exception)
@@ -138,6 +144,17 @@ def create_app(settings: Settings | None = None):
         if "cm" in _wf:
             await _wf["cm"].__aexit__(None, None, None)
 
+    async def owned_case(thread_id, principal):
+        """Check ownership before reading or mutating a workflow."""
+        wf = await workflow()
+        try:
+            state = await wf.status(thread_id)
+        except KeyError:
+            raise KeyError("No case workflow with that id.") from None
+        if identity_enabled and state.get("organisation_id") != principal.org:
+            raise KeyError("No case workflow with that id.")
+        return wf, state
+
     @app.post("/api/v2/cases", tags=["workflows"], responses=errs)
     async def start_case(body: schemas.CaseStartIn, principal=Depends(require("case.prepare")),
                          stream: bool = False):
@@ -145,38 +162,43 @@ def create_app(settings: Settings | None = None):
         wf = await workflow()
         docs = [d.model_dump() for d in body.documents]
         if stream:
-            return StreamingResponse(workflow_events(wf.stream(body.task, docs, **kw)), media_type="text/event-stream",
+            prepared = wf.prepare_execution(body.task, docs, **kw)
+            return StreamingResponse(workflow_events(wf.stream_prepared(prepared)), media_type="text/event-stream",
                                      headers={"cache-control": "no-store", "x-accel-buffering": "no"})
         return await wf.start(body.task, docs, **kw)
 
     @app.get("/api/v2/cases/{thread_id}", tags=["workflows"], responses=errs)
     async def case_status(thread_id: str, _p=Depends(require("report.read"))):
-        return await (await workflow()).status(thread_id)
+        _, state = await owned_case(thread_id, _p)
+        return state
 
     @app.get("/api/v2/cases/{thread_id}/history", tags=["workflows"], responses=errs)
     async def case_history(thread_id: str, _p=Depends(require("report.read"))):
-        return await (await workflow()).history(thread_id)
+        wf, _ = await owned_case(thread_id, _p)
+        return await wf.history(thread_id)
 
     @app.post("/api/v2/cases/{thread_id}/review", tags=["workflows"], responses=errs)
     async def case_review(thread_id: str, body: schemas.CaseReviewIn,
                           principal=Depends(require("report.standalone_approve"))):
-        return await (await workflow()).resume(thread_id, usecases.review_answer(principal, body))
+        wf, _ = await owned_case(thread_id, principal)
+        return await wf.resume(thread_id, usecases.review_answer(principal, body))
 
     @app.post("/api/v2/cases/{thread_id}/cancel", tags=["workflows"], responses=errs)
     async def case_cancel(thread_id: str, _p=Depends(require("case.prepare"))):
-        wf = await workflow()
+        wf, _ = await owned_case(thread_id, _p)
         wf.cancel(thread_id)
         return await wf.status(thread_id)
 
     @app.post("/api/v2/cases/{thread_id}/recover", tags=["workflows"], responses=errs)
     async def case_recover(thread_id: str, _p=Depends(require("case.prepare"))):
-        return await (await workflow()).recover(thread_id)
+        wf, _ = await owned_case(thread_id, _p)
+        return await wf.recover(thread_id)
 
     @app.get("/api/v2/cases/{thread_id}/events", tags=["workflows"], responses=errs)
     async def case_events(thread_id: str, _p=Depends(require("report.read"))):
         """A one-shot status event for clients that reconnect to a running thread (the live stream is POST
         /api/v2/cases?stream=true)."""
-        st = await (await workflow()).status(thread_id)
+        _, st = await owned_case(thread_id, _p)
         return StreamingResponse(iter([frame({"type": "status", **st}, event="status", id=1)]),
                                  media_type="text/event-stream")
 
@@ -184,7 +206,10 @@ def create_app(settings: Settings | None = None):
     app.mount("/", legacy)
     from ..security.controls import RequestControls
 
-    wrapped = RequestControls(app, max_bytes=settings.max_request_bytes, per_minute=settings.rate_limit_per_minute,
+    from ..security.portfolio import PortfolioRoutes
+
+    controlled = PortfolioRoutes(app) if settings.portfolio_mode else app
+    wrapped = RequestControls(controlled, max_bytes=settings.max_request_bytes, per_minute=settings.rate_limit_per_minute,
                               metrics=legacy.state.metrics, router=legacy)
     wrapped.state, wrapped.fastapi = app.state, app
     return wrapped

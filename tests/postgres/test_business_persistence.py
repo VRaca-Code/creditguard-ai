@@ -40,6 +40,7 @@ def child_args(url):
 def test_migrations_apply_once_and_are_recorded(pg_url):
     db = PgDatabase.for_url(pg_url)
     assert "0001_core" in applied(db)
+    assert "0003_portfolio_quotas" in applied(db)
     assert migrate(db) == []  # idempotent
     tables = {r["table_name"] for r in db.execute(
         "SELECT table_name FROM information_schema.tables WHERE table_schema='public'").fetchall()}
@@ -235,3 +236,48 @@ def test_sqlalchemy_models_match_pgvector_catalogue(pg_url):
     assert "chunks_embedding_hnsw" in {
         index.name for index in document_chunks.indexes
     }
+
+
+def test_portfolio_postgres_concurrency(pg_url):
+    from concurrent.futures import ThreadPoolExecutor
+    from creditguard.persistence.portfolio_quotas import (
+        PortfolioQuotaExceeded,
+        PortfolioQuotaStore,
+    )
+
+    db = PgDatabase.for_url(pg_url)
+    store = PortfolioQuotaStore(db)
+
+    def admit(i):
+        local = PortfolioQuotaStore(PgDatabase.for_url(pg_url))
+        thread = f"portfolio-test-{i}"
+        try:
+            local.admit(
+                thread, daily_limit=20, concurrent_limit=1
+            )
+            return thread
+        except PortfolioQuotaExceeded:
+            return None
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(admit, range(16)))
+
+    admitted = [r for r in results if r is not None]
+    assert len(admitted) == 1
+    thread = admitted[0]
+
+    def reserve(i):
+        local = PortfolioQuotaStore(PgDatabase.for_url(pg_url))
+        try:
+            local.reserve_attempt(thread, attempt_limit=3)
+            return True
+        except PortfolioQuotaExceeded:
+            return False
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(reserve, range(16)))
+
+    assert sum(results) == 3
+    assert store.execution(thread)["llm_attempts"] == 3
+    store.finish(thread)
+    assert store.execution(thread)["finished_at"] is not None

@@ -260,3 +260,67 @@ def test_anthropic_request_token_budget(budget, require_dependency):
 
     assert len(captured) == 1
     assert captured[0]["max_tokens"] == budget
+
+
+@pytest.mark.parametrize("budget", [256, 1024, 4096])
+def test_structured_request_token_budget(budget, require_dependency):
+    ChatOpenAI = require_dependency("langchain_openai").ChatOpenAI
+    from pydantic import BaseModel
+    from creditguard.lc_models import LangChainProvider
+    from creditguard.llm import LLMError
+
+    class SyntheticResult(BaseModel):
+        revenue: int
+
+    captured = []
+
+    def intercept(request):
+        captured.append({
+            "path": request.url.path,
+            "body": json.loads(request.content),
+        })
+        return httpx.Response(
+            400,
+            json={"error": {
+                "message": "Intentional offline interception",
+                "type": "invalid_request_error",
+            }},
+        )
+
+    with httpx.Client(
+        transport=httpx.MockTransport(intercept)
+    ) as client:
+        model = ChatOpenAI(
+            model="gpt-6.2-sol",
+            api_key="unit-test-placeholder",
+            use_responses_api=True,
+            store=False,
+            max_tokens=4096,
+            max_retries=0,
+            http_client=client,
+        )
+
+        provider = LangChainProvider(
+            "openai", "gpt-6.2-sol", 0.0,
+            chat_model=model,
+        )
+
+        provider.chat = provider.chat.model_copy(
+            update={"max_tokens": budget}
+        )
+
+        structured = provider.chat.with_structured_output(
+            SyntheticResult,
+            method="json_schema",
+            include_raw=True,
+        )
+
+        with pytest.raises(Exception):
+            structured.invoke("Return synthetic revenue of 26000000.")
+
+    assert len(captured) == 1
+    request = captured[0]
+    assert request["path"].endswith("/responses")
+    assert request["body"]["max_output_tokens"] == budget
+    assert request["body"]["store"] is False
+    assert model.max_tokens == 4096
